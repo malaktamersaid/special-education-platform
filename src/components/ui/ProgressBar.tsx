@@ -7,12 +7,13 @@ interface ProgressBarProps {
 
 export function ProgressBar({ value, label, caption, className = "" }: ProgressBarProps) {
   const normalizedValue = Math.max(0, Math.min(100, value));
+  const localizedValue = String(normalizedValue).replace(/[0-9]/g, (digit) => "٠١٢٣٤٥٦٧٨٩"[Number(digit)]);
 
   return (
     <div className={`progress-block ${className}`}>
       <div className="progress-block__heading">
         <span>{label}</span>
-        <strong>{normalizedValue}%</strong>
+        <strong>{localizedValue}٪</strong>
       </div>
       <div
         className="progress-track"
