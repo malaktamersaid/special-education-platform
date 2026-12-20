@@ -1565,3 +1565,230 @@ a {
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Phase 3 review refinements — preserve the approved palette and size guardrails. */
+.student-welcome {
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.student-welcome__identity {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.student-welcome__details {
+  min-width: 0;
+}
+.student-welcome h1 {
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+.student-name {
+  white-space: nowrap;
+}
+.student-welcome__tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+.student-quick-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: rgba(255,255,255,.88);
+}
+.student-quick-stars {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.student-quick-stars .star-reward__stars {
+  gap: 1px;
+}
+.student-quick-stars .star-reward__stars svg {
+  width: 17px;
+  height: 17px;
+}
+.student-quick-bar {
+  width: 112px;
+  gap: 4px;
+}
+.student-quick-bar .progress-block__heading {
+  font-size: 11px;
+}
+.student-quick-bar .progress-track {
+  height: 8px;
+}
+.student-section-heading {
+  align-items: center;
+  margin: 12px 0 12px;
+}
+.student-section-heading h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.student-section-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.student-section-card .visual-card {
+  min-width: 0;
+  min-height: 176px;
+  padding: 12px 10px;
+  gap: 5px;
+}
+.section-illustration {
+  display: grid;
+  width: 76px;
+  height: 72px;
+  place-items: center;
+}
+.section-illustration svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.student-section-card .visual-card__icon {
+  min-height: 72px;
+}
+.student-section-card .visual-card__title {
+  font-size: 19px;
+}
+.student-section-card .visual-card__description {
+  font-size: 12px;
+  line-height: 1.45;
+}
+.student-home-note {
+  margin: 10px 0 0;
+  color: var(--color-muted);
+  font-size: 12px;
+  text-align: center;
+}
+.pin-display {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  min-height: 52px;
+  color: #56796B;
+  font-family: Arial, sans-serif;
+  font-size: 30px;
+  line-height: 1.4;
+}
+.pin-display span {
+  min-width: 24px;
+  text-align: center;
+}
+.pin-display .is-filled {
+  color: #315640;
+}
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  direction: ltr;
+}
+.pin-key {
+  min-width: 0;
+  min-height: 72px;
+  border: 1px solid #D5E2D9;
+  border-radius: 16px;
+  background: #F7FAF7;
+  color: #26342F;
+  font-size: 27px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pin-key:hover {
+  background: #E8F1EB;
+}
+.pin-key--utility {
+  background: #F1F4F1;
+  color: #53645C;
+  font-size: 17px;
+}
+@media (max-width: 640px) {
+  .student-welcome {
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .student-welcome__identity {
+    gap: 7px;
+  }
+  .student-welcome__identity .student-avatar {
+    width: 54px;
+    height: 54px;
+  }
+  .student-welcome h1 {
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .student-welcome .section-kicker {
+    font-size: 11px;
+  }
+  .student-welcome__tools {
+    gap: 5px;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .student-quick-progress {
+    gap: 6px;
+    padding: 4px 6px;
+  }
+  .student-quick-stars {
+    font-size: 10px;
+  }
+  .student-quick-stars .star-reward__stars svg {
+    width: 13px;
+    height: 13px;
+  }
+  .student-quick-bar {
+    width: 66px;
+  }
+  .student-quick-bar .progress-block__heading {
+    font-size: 9px;
+  }
+  .exit-button {
+    min-height: 48px;
+  }
+  .student-section-heading {
+    flex-direction: row;
+    align-items: center;
+    margin: 8px 0;
+  }
+  .student-section-heading h2 {
+    font-size: 18px;
+  }
+  .student-section-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .student-section-card .visual-card {
+    min-height: 176px;
+    padding: 9px 6px;
+    gap: 4px;
+  }
+  .section-illustration {
+    width: 62px;
+    height: 62px;
+  }
+  .student-section-card .visual-card__icon {
+    min-height: 62px;
+  }
+  .student-section-card .visual-card__title {
+    font-size: 16px;
+  }
+  .student-section-card .visual-card__description {
+    font-size: 11px;
+  }
+  .pin-key {
+    min-height: 72px;
+  }
+}
