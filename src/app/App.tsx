@@ -9,18 +9,8 @@ import { Icon } from "../components/ui/Icon";
 import type { AdultRole, DemoScreen, DemoStudent } from "../types/ui";
 
 const demoStudents: DemoStudent[] = [
-  {
-    id: "demo-student-1",
-    displayName: "طالب تجريبي ١",
-    gradeLabel: "الصف الأول الابتدائي — بيانات افتراضية",
-    avatarTone: "mint",
-  },
-  {
-    id: "demo-student-2",
-    displayName: "طالب تجريبي ٢",
-    gradeLabel: "الصف الأول الابتدائي — بيانات افتراضية",
-    avatarTone: "blue",
-  },
+  { id: "demo-student-1", displayName: "طالب تجريبي ١", gradeLabel: "الصف الأول الابتدائي — بيانات افتراضية", avatarTone: "mint" },
+  { id: "demo-student-2", displayName: "طالب تجريبي ٢", gradeLabel: "الصف الأول الابتدائي — بيانات افتراضية", avatarTone: "blue" },
 ];
 
 const previewScreens: { id: DemoScreen; label: string }[] = [
@@ -35,93 +25,45 @@ function App() {
   const [screen, setScreen] = useState<DemoScreen>("adult-login");
   const [adultRole, setAdultRole] = useState<AdultRole>("teacher");
   const [selectedStudentId, setSelectedStudentId] = useState(demoStudents[0].id);
-
   const selectedStudent = demoStudents.find((student) => student.id === selectedStudentId) ?? demoStudents[0];
 
   function continueFromAdultLogin() {
     setScreen(adultRole === "admin" ? "adult-dashboard" : "student-picker");
   }
 
+  function selectStudent(studentId: string) {
+    setSelectedStudentId(studentId);
+    setScreen("student-unlock");
+  }
+
   return (
     <div className="app-shell" dir="rtl">
       <DemoNotice />
-
       <header className="site-header">
         <div className="site-brand">
           <span className="brand-mark"><Icon name="school" size={24} /></span>
-          <span className="site-brand__text">
-            <strong>منصة التربية الخاصة</strong>
-            <small>واجهة عربية مبسطة</small>
-          </span>
+          <span className="site-brand__text"><strong>منصة التربية الخاصة</strong><small>واجهة عربية مبسطة</small></span>
         </div>
         <span className="site-header__tag">نموذج واجهات — لا يحفظ بيانات</span>
       </header>
-
       <nav className="preview-navigation" aria-label="التنقل بين شاشات المعاينة">
         <span className="preview-navigation__label">معاينة الشاشات</span>
         <div className="preview-navigation__links">
           {previewScreens.map((item, index) => (
-            <button
-              type="button"
-              key={item.id}
-              className={screen === item.id ? "is-active" : ""}
-              aria-pressed={screen === item.id}
-              onClick={() => setScreen(item.id)}
-            >
-              <span>{index + 1}</span>
-              {item.label}
+            <button type="button" key={item.id} className={screen === item.id ? "is-active" : ""} aria-pressed={screen === item.id} onClick={() => setScreen(item.id)}>
+              <span>{["١", "٢", "٣", "٤", "٥"][index]}</span>{item.label}
             </button>
           ))}
         </div>
       </nav>
-
       <main className="app-main">
-        {screen === "adult-login" ? (
-          <AdultLoginPage
-            role={adultRole}
-            onRoleChange={setAdultRole}
-            onContinue={continueFromAdultLogin}
-          />
-        ) : null}
-
-        {screen === "student-picker" ? (
-          <StudentPickerPage
-            students={demoStudents}
-            selectedStudentId={selectedStudentId}
-            onSelect={setSelectedStudentId}
-            onContinue={() => setScreen("student-unlock")}
-            onBack={() => setScreen("adult-login")}
-          />
-        ) : null}
-
-        {screen === "student-unlock" ? (
-          <StudentUnlockPage
-            student={selectedStudent}
-            onUnlock={() => setScreen("student-home")}
-            onBack={() => setScreen("student-picker")}
-          />
-        ) : null}
-
-        {screen === "student-home" ? (
-          <StudentHomePage
-            student={selectedStudent}
-            onExit={() => setScreen("adult-login")}
-          />
-        ) : null}
-
-        {screen === "adult-dashboard" ? (
-          <AdultDashboardPage
-            role={adultRole}
-            onRoleChange={setAdultRole}
-            onExit={() => setScreen("adult-login")}
-          />
-        ) : null}
+        {screen === "adult-login" ? <AdultLoginPage role={adultRole} onRoleChange={setAdultRole} onContinue={continueFromAdultLogin} /> : null}
+        {screen === "student-picker" ? <StudentPickerPage students={demoStudents} selectedStudentId={selectedStudentId} onSelect={selectStudent} onBack={() => setScreen("adult-login")} /> : null}
+        {screen === "student-unlock" ? <StudentUnlockPage student={selectedStudent} onUnlock={() => setScreen("student-home")} onBack={() => setScreen("student-picker")} /> : null}
+        {screen === "student-home" ? <StudentHomePage student={selectedStudent} onExit={() => setScreen("adult-login")} /> : null}
+        {screen === "adult-dashboard" ? <AdultDashboardPage role={adultRole} onRoleChange={setAdultRole} onExit={() => setScreen("adult-login")} /> : null}
       </main>
-
-      <footer className="site-footer">
-        <span>تصميم تجريبي للمراجعة فقط</span>
-        <span>لا يوجد اتصال بـ Firebase أو حسابات حقيقية</span>
-      </footer>
+      <footer className="site-footer"><span>تصميم تجريبي للمراجعة فقط</span><span>لا يوجد اتصال بـ Firebase أو حسابات حقيقية</span></footer>
     </div>
   );
 }
