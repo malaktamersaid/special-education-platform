@@ -1,7 +1,5 @@
 import type { DemoStudent } from "../../../types/ui";
-import { AudioButton } from "../../../components/ui/AudioButton";
 import { BigButton } from "../../../components/ui/BigButton";
-import { FeedbackMessage } from "../../../components/ui/FeedbackMessage";
 import { Icon } from "../../../components/ui/Icon";
 import { ProgressBar } from "../../../components/ui/ProgressBar";
 import { StarReward } from "../../../components/ui/StarReward";
@@ -13,35 +11,32 @@ interface StudentHomePageProps {
   onExit: () => void;
 }
 
+function SectionIllustration({ kind }: { kind: "hands" | "letter" | "number" | "talk" }) {
+  if (kind === "hands") return (
+    <svg viewBox="0 0 120 100" role="img" aria-label="يدان تحت الماء والصابون">
+      <path d="M17 23c13-12 25-11 35-2M68 15c12-8 25-5 34 5" fill="none" stroke="#78A9C9" strokeWidth="5" strokeLinecap="round"/>
+      <path d="M25 53c-2-8 3-13 9-12l8 8-1-25c0-7 10-8 11-1l2 19 1-29c0-7 11-7 11 0l1 28 2-20c1-7 11-6 11 1l-1 26 5-12c3-6 12-2 10 5l-8 26c-3 11-12 17-25 16l-20-2c-10-1-16-10-16-23z" fill="#F2C9A8" stroke="#9A705A" strokeWidth="2.5" strokeLinejoin="round"/>
+      <path d="M16 78c10 8 19 10 30 8M89 82c7-1 12-4 17-9" fill="none" stroke="#78A9C9" strokeWidth="4" strokeLinecap="round"/>
+      <circle cx="19" cy="40" r="4" fill="#A8D4E8"/><circle cx="99" cy="38" r="5" fill="#A8D4E8"/>
+    </svg>
+  );
+  if (kind === "letter") return <svg viewBox="0 0 120 100" role="img" aria-label="حرف الألف"><text x="60" y="82" textAnchor="middle" fontSize="92" fontWeight="700" fill="#527D9A" fontFamily="Noto Sans Arabic, sans-serif">أ</text></svg>;
+  if (kind === "number") return <svg viewBox="0 0 120 100" role="img" aria-label="الرقم ثلاثة"><text x="60" y="82" textAnchor="middle" fontSize="94" fontWeight="700" fill="#B4872C" fontFamily="Noto Sans Arabic, sans-serif">٣</text></svg>;
+  return (
+    <svg viewBox="0 0 120 100" role="img" aria-label="وجه يتكلم">
+      <path d="M26 17h52a13 13 0 0 1 13 13v29a13 13 0 0 1-13 13H55L38 88V72h-12a13 13 0 0 1-13-13V30a13 13 0 0 1 13-13z" fill="#DCD5EF" stroke="#8575A8" strokeWidth="3" strokeLinejoin="round"/>
+      <circle cx="42" cy="43" r="4" fill="#4E4564"/><circle cx="68" cy="43" r="4" fill="#4E4564"/>
+      <path d="M43 56q12 12 25 0" fill="none" stroke="#A56D70" strokeWidth="4" strokeLinecap="round"/>
+      <path d="M97 20q10 8 0 16M104 11q17 13 0 27" fill="none" stroke="#8575A8" strokeWidth="3" strokeLinecap="round"/>
+    </svg>
+  );
+}
+
 const sections = [
-  {
-    id: "life",
-    title: "مهارات حياتية",
-    description: "خطوات يومية تساعدني على الاستقلال.",
-    icon: <Icon name="sparkles" size={42} />,
-    tone: "mint",
-  },
-  {
-    id: "arabic",
-    title: "لغة عربية",
-    description: "أتعرف على الحروف والكلمات.",
-    icon: <Icon name="book" size={42} />,
-    tone: "blue",
-  },
-  {
-    id: "math",
-    title: "رياضيات",
-    description: "أشاهد الأرقام والأشكال.",
-    icon: <Icon name="calculator" size={42} />,
-    tone: "yellow",
-  },
-  {
-    id: "aac",
-    title: "بطاقات التواصل",
-    description: "أعبّر عن احتياجاتي ومشاعري.",
-    icon: <Icon name="message" size={42} />,
-    tone: "purple",
-  },
+  { id: "life", title: "مهارات حياتية", description: "أتعلم غسل اليدين والعناية بنفسي.", kind: "hands" as const, tone: "mint" },
+  { id: "arabic", title: "لغة عربية", description: "أتعرف على الحروف والكلمات.", kind: "letter" as const, tone: "blue" },
+  { id: "math", title: "رياضيات", description: "أتعرف على الأرقام والأشكال.", kind: "number" as const, tone: "yellow" },
+  { id: "aac", title: "بطاقات التواصل", description: "أعبّر عن احتياجاتي ومشاعري.", kind: "talk" as const, tone: "purple" },
 ];
 
 export function StudentHomePage({ student, onExit }: StudentHomePageProps) {
@@ -50,31 +45,22 @@ export function StudentHomePage({ student, onExit }: StudentHomePageProps) {
       <header className="student-welcome">
         <div className="student-welcome__identity">
           <StudentAvatar student={student} size="medium" />
-          <div>
+          <div className="student-welcome__details">
             <span className="section-kicker">مساحتي التجريبية</span>
-            <h1>أهلاً، {student.displayName}</h1>
-            <p>اختر البطاقة التي تريد مشاهدتها.</p>
+            <h1>أهلاً، <span className="student-name">{student.displayName}</span></h1>
           </div>
         </div>
-        <BigButton variant="quiet" className="exit-button" onClick={onExit} leadingIcon={<Icon name="log-out" size={20} />}>
-          خروج
-        </BigButton>
+        <div className="student-welcome__tools">
+          <div className="student-quick-progress" aria-label="تقدم تجريبي">
+            <StarReward count={3} label="٣ من ٥" className="student-quick-stars" />
+            <ProgressBar value={40} label="التقدم ٤٠٪" className="student-quick-bar" />
+          </div>
+          <BigButton variant="quiet" className="exit-button" onClick={onExit} leadingIcon={<Icon name="log-out" size={20} />}>خروج</BigButton>
+        </div>
       </header>
 
-      <div className="student-greeting-card">
-        <div>
-          <h2>أنا أتعلم كل يوم</h2>
-          <p>خذ وقتك، واختر ما يناسبك. أنت تقوم بعمل رائع!</p>
-          <AudioButton text="أهلاً بك. اختر البطاقة التي تريد مشاهدتها." label="استمع للترحيب" />
-        </div>
-        <span className="greeting-illustration" aria-hidden="true"><Icon name="sparkles" size={68} /></span>
-      </div>
-
       <div className="student-section-heading">
-        <div>
-          <span className="section-kicker">الأقسام الأربعة</span>
-          <h2>ماذا أريد أن أستكشف؟</h2>
-        </div>
+        <h2>ماذا أريد أن أستكشف؟</h2>
         <span className="demo-pill">عرض تجريبي</span>
       </div>
 
@@ -84,28 +70,13 @@ export function StudentHomePage({ student, onExit }: StudentHomePageProps) {
             <VisualCard
               title={section.title}
               description={section.description}
-              icon={section.icon}
-              badge="قسم تجريبي"
+              icon={<span className="section-illustration"><SectionIllustration kind={section.kind} /></span>}
               type="static"
             />
           </div>
         ))}
       </div>
-
-      <div className="student-sample-widgets">
-        <div className="sample-widget">
-          <span className="sample-widget__label">مثال بصري فقط — ليس تقدماً مسجلاً</span>
-          <ProgressBar value={40} label="شريط تقدم تجريبي" caption="سيظهر التقدم الحقيقي بعد ربط النظام لاحقاً." />
-        </div>
-        <div className="sample-widget">
-          <span className="sample-widget__label">مثال بصري فقط</span>
-          <StarReward count={3} label="نجوم تشجيع تجريبية" />
-        </div>
-      </div>
-
-      <FeedbackMessage variant="info">
-        هذه شاشة عرض فقط. البطاقات لا تفتح دروساً أو أنشطة تعليمية فعلية في هذه المرحلة.
-      </FeedbackMessage>
+      <p className="student-home-note">هذه شاشة عرض فقط؛ الأقسام لا تفتح أنشطة فعلية في هذه المرحلة.</p>
     </section>
   );
 }
