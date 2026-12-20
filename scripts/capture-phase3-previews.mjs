@@ -179,6 +179,8 @@ try {
     "student-picker-tablet.png", "Student picker — tablet", { studentChoice: 280 });
   await capture(tabletPage, tabletNav, 2, ".unlock-page",
     "student-unlock-pin-tablet.png", "Student unlock PIN — tablet", { bigButton: 72 });
+  const tabletKeyCount = await tabletPage.locator(".pin-key").count();
+  if (tabletKeyCount !== 12) throw new Error(`PIN keypad should contain 12 keys; found ${tabletKeyCount}.`);
   await capture(tabletPage, tabletNav, 3, ".student-home",
     "student-home-tablet.png", "Student home — tablet", { visualCard: 176, audioButton: 64, bigButton: 72 });
   await tabletNav.locator("button").nth(4).click();
@@ -218,6 +220,8 @@ try {
   await pickerHideStyle.evaluate((element) => element.remove());
   await mobileNav.locator("button").nth(3).click();
   await mobilePage.locator(".student-home").waitFor({ state: "visible" });
+  const mobileGridColumns = await mobilePage.locator(".student-section-grid").evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length);
+  if (mobileGridColumns !== 2) throw new Error(`Student home mobile grid should have 2 columns; found ${mobileGridColumns}.`);
   await mobilePage.addStyleTag({
     content: ".preview-navigation { display: none !important; }",
   });
