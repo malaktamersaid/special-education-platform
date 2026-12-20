@@ -1,9 +1,9 @@
 # Phase 3 — UI preview gallery
 
 Captured automatically in GitHub Actions with Playwright 1.66.1 and Chromium.
-The screenshots are full-page captures at the listed viewport sizes; the site is not deployed publicly.
+Only screens changed in this review were recaptured; unchanged phase 3 screenshots are retained. The site is not deployed publicly.
 
-Workflow run: https://github.com/malaktamersaid/special-education-platform/actions/runs/50685098628
+Workflow run: https://github.com/malaktamersaid/special-education-platform/actions/runs/50686343835
 
 ## Tablet — 1024 × 768 viewport (full-page captures)
 

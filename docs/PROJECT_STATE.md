@@ -104,7 +104,7 @@
 - الصور محفوظة في docs/previews/phase3/ ويعرضها [معرض المعاينة](previews/phase3/README.md) مباشرة على GitHub.
 
 ## لقطات المرحلة الثالثة — Playwright
-- التشغيل: [GitHub Actions 50685098628](https://github.com/malaktamersaid/special-education-platform/actions/runs/50685098628).
+- التشغيل: [GitHub Actions 50686343835](https://github.com/malaktamersaid/special-education-platform/actions/runs/50686343835).
 - مقاس التابلت: 1024 × 768؛ مقاس الموبايل: 390 × 844؛ جميع الصور لقطات صفحة كاملة.
 - Tablet — 1024 × 768 viewport (full-page captures):
   - [Adult login](previews/phase3/adult-login-tablet.png)
@@ -117,6 +117,8 @@
   - [Student home](previews/phase3/student-home-mobile.png)
 - أخطاء الصفحة في المتصفح: 0؛ أخطاء Console: 0.
 - فحص التخطيط الآلي: لم يرصد تجاوزاً أفقياً أو نصاً مقصوصاً أو عناصر خارج إطار العرض.
+- تعديلات المراجعة: شبكة الطالب ٢×٢، رسومات محسوسة أصلية، رأس مختصر للنجوم والتقدم، لوحة PIN مرئية، واختيار الطالب بلمسة واحدة.
+- نظام الأرقام المعروض: الأرقام العربية الهندية (٠١٢٣٤٥٦٧٨٩) لاتساقها مع اتجاه الواجهة العربية ووضوحها للطفل؛ تُحوّل قيمة PIN داخلياً إلى الصيغة القياسية للتحقق التجريبي.
 - المراجعة البصرية النهائية واعتماد المرحلة ما زالا بانتظار المستخدم.
 
 ## المشكلات المفتوحة
