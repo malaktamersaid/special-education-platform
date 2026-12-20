@@ -95,13 +95,25 @@
 - لم يتم إجراء اختبار بصري آلي للصفحات في المتصفح ضمن هذا التشغيل؛ CI تحقق من الأنواع وبناء الإنتاج فقط.
 
 ## طريقة المعاينة
-1. نزّل المستودع الخاص من GitHub عبر Code ثم Download ZIP، أو استنسخه محلياً.
-2. استخدم Node.js `22.13.0` أو أحدث وnpm `10` أو أحدث.
-3. من مجلد المشروع نفّذ `npm ci`.
-4. نفّذ `npm run dev`.
-5. افتح رابط Local الذي يعرضه Vite، ثم استخدم شريط «معاينة الشاشات».
-- لا يوجد رابط معاينة مستضاف؛ لم يتم إعداد Hosting في هذه المرحلة.
-- لم تُرفق لقطات شاشة فعلية؛ التحقق البصري يتم عبر تشغيل واجهة Vite في متصفح محلي.
+- تُنتج اللقطات تلقائياً داخل GitHub Actions باستخدام Playwright وChromium؛ لا يلزم تشغيل أوامر على جهاز المستخدم.
+- لا يحتاج هذا المسار إلى نشر الموقع علناً أو إعداد Firebase.
+- الصور محفوظة في docs/previews/phase3/ ويعرضها [معرض المعاينة](previews/phase3/README.md) مباشرة على GitHub.
+
+## لقطات المرحلة الثالثة — Playwright
+- التشغيل: [GitHub Actions 50684954312](https://github.com/malaktamersaid/special-education-platform/actions/runs/50684954312).
+- مقاس التابلت: 1024 × 768؛ مقاس الموبايل: 390 × 844؛ جميع الصور لقطات صفحة كاملة.
+- Tablet — 1024 × 768 viewport (full-page captures):
+  - [Adult login](previews/phase3/adult-login-tablet.png)
+  - [Student picker](previews/phase3/student-picker-tablet.png)
+  - [Student unlock — PIN](previews/phase3/student-unlock-pin-tablet.png)
+  - [Student home](previews/phase3/student-home-tablet.png)
+  - [Adult dashboard — school admin role](previews/phase3/adult-dashboard-tablet.png)
+- Mobile — 390 × 844 viewport (full-page captures):
+  - [Student picker](previews/phase3/student-picker-mobile.png)
+  - [Student home](previews/phase3/student-home-mobile.png)
+- أخطاء الصفحة في المتصفح: 0؛ أخطاء Console: 0.
+- فحص التخطيط الآلي: لم يرصد تجاوزاً أفقياً أو نصاً مقصوصاً أو عناصر خارج إطار العرض.
+- المراجعة البصرية النهائية واعتماد المرحلة ما زالا بانتظار المستخدم.
 
 ## المشكلات المفتوحة
 - الحصول على توزيع المنهج المعتمد من المدرسة لتثبيت ترتيب الوحدات والحروف والمهارات.
