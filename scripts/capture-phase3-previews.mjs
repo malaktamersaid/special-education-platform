@@ -28,7 +28,7 @@ async function waitForServer(url, child) {
     try {
       const response = await fetch(url);
       if (response.ok) return;
-      lastError = \`Vite returned HTTP \${response.status}.\`;
+      lastError = `Vite returned HTTP ${response.status}.`;
     } catch (error) {
       lastError = error instanceof Error ? error.message : String(error);
     }
@@ -36,7 +36,7 @@ async function waitForServer(url, child) {
     await delay(500);
   }
 
-  throw new Error(\`Timed out waiting for Vite: \${lastError}\`);
+  throw new Error(`Timed out waiting for Vite: ${lastError}`);
 }
 
 async function preparePage(page) {
@@ -114,20 +114,20 @@ async function auditPage(page, name, expectedMinimums = {}) {
 
   const warnings = [];
   if (audit.documentWidth > audit.viewportWidth + 1) {
-    warnings.push(\`document horizontal overflow \${audit.documentWidth}px > \${audit.viewportWidth}px\`);
+    warnings.push(`document horizontal overflow ${audit.documentWidth}px > ${audit.viewportWidth}px`);
   }
   if (audit.clippedText.length) {
-    warnings.push(\`\${audit.clippedText.length} element(s) with possible clipped text\`);
+    warnings.push(`${audit.clippedText.length} element(s) with possible clipped text`);
   }
   if (audit.outsideViewport.length) {
-    warnings.push(\`\${audit.outsideViewport.length} element(s) extend beyond the viewport\`);
+    warnings.push(`${audit.outsideViewport.length} element(s) extend beyond the viewport`);
   }
   if (!audit.fontLoaded) warnings.push("Noto Sans Arabic font was not confirmed as loaded.");
 
   for (const [key, expected] of Object.entries(expectedMinimums)) {
     const actual = audit.minimumHeights[key];
     if (actual !== null && actual < expected - 1) {
-      warnings.push(\`\${key} minimum height is \${actual}px; expected at least \${expected}px\`);
+      warnings.push(`${key} minimum height is ${actual}px; expected at least ${expected}px`);
     }
   }
 
@@ -229,14 +229,14 @@ try {
   });
 
   if (pageErrors.length) {
-    throw new Error(\`Browser page errors:\n\${pageErrors.join("\n")}\`);
+    throw new Error(`Browser page errors:\n${pageErrors.join("\n")}`);
   }
 
   const runId = process.env.GITHUB_RUN_ID ?? "local";
   const repository = process.env.GITHUB_REPOSITORY ?? "malaktamersaid/special-education-platform";
   const serverUrl = process.env.GITHUB_SERVER_URL ?? "https://github.com";
   const runUrl = runId === "local" ? "not available outside GitHub Actions" :
-    \`\${serverUrl}/\${repository}/actions/runs/\${runId}\`;
+    `${serverUrl}/${repository}/actions/runs/${runId}`;
 
   const fileGroups = [
     {
@@ -259,7 +259,7 @@ try {
   ];
 
   const warningLines = diagnostics.flatMap((item) =>
-    item.warnings.map((warning) => \`- \${item.name}: \${warning}\`),
+    item.warnings.map((warning) => `- ${item.name}: ${warning}`),
   );
 
   const gallery = [
@@ -268,17 +268,17 @@ try {
     "Captured automatically in GitHub Actions with Playwright 1.66.1 and Chromium.",
     "The screenshots are full-page captures at the listed viewport sizes; the site is not deployed publicly.",
     "",
-    \`Workflow run: \${runUrl}\`,
+    `Workflow run: ${runUrl}`,
     "",
     ...fileGroups.flatMap((group) => [
-      \`## \${group.heading}\`,
+      `## ${group.heading}`,
       "",
       ...group.files.flatMap(([file, title]) => [
-        \`### \${title}\`,
+        `### ${title}`,
         "",
-        \`![\${title}](\${file})\`,
+        `![${title}](${file})`,
         "",
-        \`[Open original image](\${file})\`,
+        `[Open original image](${file})`,
         "",
       ]),
     ]),
@@ -288,7 +288,7 @@ try {
     "",
     warningLines.length ? warningLines.join("\n") : "No horizontal overflow, clipped text, or viewport-edge warnings were detected by the automated layout scan.",
     "",
-    \`Browser page errors: \${pageErrors.length}. Console errors: \${consoleErrors.length}.\`,
+    `Browser page errors: ${pageErrors.length}. Console errors: ${consoleErrors.length}.`,
     "",
   ].join("\n");
 
@@ -303,31 +303,31 @@ try {
     "- الصور محفوظة في docs/previews/phase3/ ويعرضها [معرض المعاينة](previews/phase3/README.md) مباشرة على GitHub.",
     "",
     "## لقطات المرحلة الثالثة — Playwright",
-    \`- التشغيل: [GitHub Actions \${runId}](\${runUrl}).\`,
+    `- التشغيل: [GitHub Actions ${runId}](${runUrl}).`,
     "- مقاس التابلت: 1024 × 768؛ مقاس الموبايل: 390 × 844؛ جميع الصور لقطات صفحة كاملة.",
     ...fileGroups.flatMap((group) => [
-      \`- \${group.heading}:\`,
+      `- ${group.heading}:`,
       ...group.files.map(([file, title]) =>
-        \`  - [\${title}](previews/phase3/\${file})\`),
+        `  - [${title}](previews/phase3/${file})`),
     ]),
-    \`- أخطاء الصفحة في المتصفح: \${pageErrors.length}؛ أخطاء Console: \${consoleErrors.length}.\`,
+    `- أخطاء الصفحة في المتصفح: ${pageErrors.length}؛ أخطاء Console: ${consoleErrors.length}.`,
     warningLines.length
-      ? \`- ملاحظات فحص التخطيط الآلي:\n\${warningLines.map((line) => \`  \${line}\`).join("\n")}\`
+      ? `- ملاحظات فحص التخطيط الآلي:\n${warningLines.map((line) => `  ${line}`).join("\n")}`
       : "- فحص التخطيط الآلي: لم يرصد تجاوزاً أفقياً أو نصاً مقصوصاً أو عناصر خارج إطار العرض.",
     "- المراجعة البصرية النهائية واعتماد المرحلة ما زالا بانتظار المستخدم.",
     "",
   ].join("\n");
 
   if (state.includes("## طريقة المعاينة")) {
-    state = state.replace(/## طريقة المعاينة[\s\S]*?(?=## المشكلات المفتوحة)/, \`\${stateSection}\n\`);
+    state = state.replace(/## طريقة المعاينة[\s\S]*?(?=## المشكلات المفتوحة)/, `${stateSection}\n`);
   } else if (state.includes("## المشكلات المفتوحة")) {
-    state = state.replace("## المشكلات المفتوحة", \`\${stateSection}\n## المشكلات المفتوحة\`);
+    state = state.replace("## المشكلات المفتوحة", `${stateSection}\n## المشكلات المفتوحة`);
   } else {
-    state += \`\\n\${stateSection}\`;
+    state += `\n${stateSection}`;
   }
   await writeFile(statePath, state, "utf8");
 
-  console.log(\`Captured \${fileGroups.reduce((count, group) => count + group.files.length, 0)} screenshots.\`);
+  console.log(`Captured ${fileGroups.reduce((count, group) => count + group.files.length, 0)} screenshots.`);
   console.log(JSON.stringify({ runUrl, diagnostics, pageErrors, consoleErrors }, null, 2));
 
   await mobileContext.close();
