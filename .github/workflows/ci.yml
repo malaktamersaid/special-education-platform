@@ -1,4 +1,4 @@
-name: CI
+name: CI and Phase 3 UI previews
 
 on:
   push:
@@ -10,8 +10,8 @@ permissions:
   contents: write
 
 jobs:
-  build:
-    name: TypeScript check and production build
+  build-and-preview:
+    name: TypeScript, production build, and Playwright previews
     runs-on: ubuntu-latest
 
     steps:
@@ -22,6 +22,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22.16.0"
+          cache: npm
 
       - name: Refresh and commit package lock
         run: |
@@ -30,7 +31,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package-lock.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore: sync package lock"
+            git commit -m "chore: sync package lock [skip ci]"
             git push origin HEAD:main
           fi
 
@@ -42,3 +43,21 @@ jobs:
 
       - name: Build production app
         run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Capture tablet and mobile UI previews
+        run: npm run previews:phase3
+
+      - name: Commit screenshots and preview report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/previews/phase3 docs/PROJECT_STATE.md
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: add phase 3 UI screenshots [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "No preview files changed."
+          fi
