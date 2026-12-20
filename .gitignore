@@ -1,0 +1,31 @@
+# Dependencies
+/node_modules
+**/node_modules/
+
+# Build output
+/dist
+**/dist/
+/coverage
+
+# Environment files: ignore all real env files and variants.
+/.env
+/.env.*
+**/.env
+**/.env.*
+!/.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# TypeScript build metadata
+*.tsbuildinfo
