@@ -50,6 +50,15 @@ jobs:
       - name: Capture tablet and mobile UI previews
         run: npm run previews:phase3
 
+      - name: Archive screenshots for visual inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase3-ui-previews
+          path: docs/previews/phase3/
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Commit screenshots and preview report
         run: |
           git config user.name "github-actions[bot]"
