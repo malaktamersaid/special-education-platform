@@ -181,10 +181,11 @@ try {
     "student-unlock-pin-tablet.png", "Student unlock PIN — tablet", { bigButton: 72 });
   await capture(tabletPage, tabletNav, 3, ".student-home",
     "student-home-tablet.png", "Student home — tablet", { visualCard: 176, audioButton: 64, bigButton: 72 });
-  await capture(tabletPage, tabletNav, 4, ".adult-dashboard",
-    "adult-dashboard-tablet.png", "Adult dashboard — tablet", { visualCard: 176, bigButton: 72 });
+  await tabletNav.locator("button").nth(4).click();
+  await tabletPage.locator(".adult-dashboard").waitFor({ state: "visible" });
   await tabletPage.locator(".role-switch").getByRole("button", { name: "مدير المدرسة" }).click();
-  await delay(100);
+  await delay(150);
+  await auditPage(tabletPage, "Adult dashboard — tablet admin role", { visualCard: 176, bigButton: 72 });
   await tabletPage.screenshot({
     path: path.join(outputDirectory, "adult-dashboard-tablet.png"),
     fullPage: true,
@@ -204,7 +205,9 @@ try {
 
   await mobileNav.locator("button").nth(1).click();
   await mobilePage.locator(".flow-page").waitFor({ state: "visible" });
-  await mobilePage.addStyleTag({ content: ".preview-navigation { display: none !important; }" });
+  const pickerHideStyle = await mobilePage.addStyleTag({
+    content: ".preview-navigation { display: none !important; }",
+  });
   await auditPage(mobilePage, "Student picker — mobile", { studentChoice: 280 });
   await mobilePage.screenshot({
     path: path.join(outputDirectory, "student-picker-mobile.png"),
@@ -212,8 +215,12 @@ try {
     animations: "disabled",
   });
 
+  await pickerHideStyle.evaluate((element) => element.remove());
   await mobileNav.locator("button").nth(3).click();
   await mobilePage.locator(".student-home").waitFor({ state: "visible" });
+  await mobilePage.addStyleTag({
+    content: ".preview-navigation { display: none !important; }",
+  });
   await auditPage(mobilePage, "Student home — mobile", { visualCard: 176, audioButton: 64, bigButton: 72 });
   await mobilePage.screenshot({
     path: path.join(outputDirectory, "student-home-mobile.png"),
