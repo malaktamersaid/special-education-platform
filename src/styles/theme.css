@@ -1,8 +1,13 @@
 @theme {
-  --color-canvas: #f7f7f2;
-  --color-surface: #fffefa;
-  --color-primary: #78988c;
-  --color-primary-soft: #e5eee8;
-  --color-text: #2f4039;
-  --color-muted: #687a72;
+  --color-canvas: #F6F7F3;
+  --color-surface: #FFFFFF;
+  --color-primary: #56796B;
+  --color-primary-soft: #DDEBE3;
+  --color-blue-soft: #E1EDF5;
+  --color-yellow-soft: #F8EECF;
+  --color-purple-soft: #ECE7F5;
+  --color-peach-soft: #F6E3DC;
+  --color-text: #26342F;
+  --color-muted: #53645C;
+  --color-border: #E3EAE5;
 }

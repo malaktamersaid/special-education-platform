@@ -1,0 +1,27 @@
+/* Keep every primary, navigation, and student-choice control at or above the approved sizes. */
+.preview-navigation__links button,
+.text-back-button,
+.unlock-tabs button,
+.role-switch button,
+.dashboard-nav button,
+.exit-button,
+.dashboard-header .big-button {
+  min-height: 72px;
+}
+
+.exit-button {
+  font-size: 15px;
+}
+
+.visual-card {
+  min-height: 176px;
+}
+
+.student-choice {
+  min-height: 280px;
+}
+
+.audio-button {
+  min-width: 64px;
+  min-height: 64px;
+}

@@ -1,28 +1,128 @@
+import { useState } from "react";
+import { AdultDashboardPage } from "../features/adult-dashboard/AdultDashboardPage";
+import { AdultLoginPage } from "../features/auth/pages/AdultLoginPage";
+import { StudentHomePage } from "../features/student/pages/StudentHomePage";
+import { StudentPickerPage } from "../features/student-access/StudentPickerPage";
+import { StudentUnlockPage } from "../features/student-access/StudentUnlockPage";
+import { DemoNotice } from "../components/ui/DemoNotice";
+import { Icon } from "../components/ui/Icon";
+import type { AdultRole, DemoScreen, DemoStudent } from "../types/ui";
+
+const demoStudents: DemoStudent[] = [
+  {
+    id: "demo-student-1",
+    displayName: "طالب تجريبي ١",
+    gradeLabel: "الصف الأول الابتدائي — بيانات افتراضية",
+    avatarTone: "mint",
+  },
+  {
+    id: "demo-student-2",
+    displayName: "طالب تجريبي ٢",
+    gradeLabel: "الصف الأول الابتدائي — بيانات افتراضية",
+    avatarTone: "blue",
+  },
+];
+
+const previewScreens: { id: DemoScreen; label: string }[] = [
+  { id: "adult-login", label: "دخول البالغين" },
+  { id: "student-picker", label: "اختيار الطالب" },
+  { id: "student-unlock", label: "PIN / صورة" },
+  { id: "student-home", label: "واجهة الطالب" },
+  { id: "adult-dashboard", label: "لوحة البالغين" },
+];
+
 function App() {
+  const [screen, setScreen] = useState<DemoScreen>("adult-login");
+  const [adultRole, setAdultRole] = useState<AdultRole>("teacher");
+  const [selectedStudentId, setSelectedStudentId] = useState(demoStudents[0].id);
+
+  const selectedStudent = demoStudents.find((student) => student.id === selectedStudentId) ?? demoStudents[0];
+
+  function continueFromAdultLogin() {
+    setScreen(adultRole === "admin" ? "adult-dashboard" : "student-picker");
+  }
+
   return (
-    <main className="flex min-h-screen items-center justify-center px-6 py-12">
-      <section className="w-full max-w-2xl rounded-[2rem] border border-primary-soft bg-surface p-8 text-center shadow-sm sm:p-12">
-        <div
-          aria-hidden="true"
-          className="mx-auto mb-6 flex size-20 items-center justify-center rounded-3xl bg-primary-soft text-3xl"
-        >
-          🌱
+    <div className="app-shell" dir="rtl">
+      <DemoNotice />
+
+      <header className="site-header">
+        <div className="site-brand">
+          <span className="brand-mark"><Icon name="school" size={24} /></span>
+          <span className="site-brand__text">
+            <strong>منصة التربية الخاصة</strong>
+            <small>واجهة عربية مبسطة</small>
+          </span>
         </div>
+        <span className="site-header__tag">نموذج واجهات — لا يحفظ بيانات</span>
+      </header>
 
-        <p className="mb-3 text-sm font-semibold tracking-wide text-primary">
-          منصة تعليمية عربية
-        </p>
+      <nav className="preview-navigation" aria-label="التنقل بين شاشات المعاينة">
+        <span className="preview-navigation__label">معاينة الشاشات</span>
+        <div className="preview-navigation__links">
+          {previewScreens.map((item, index) => (
+            <button
+              type="button"
+              key={item.id}
+              className={screen === item.id ? "is-active" : ""}
+              aria-pressed={screen === item.id}
+              onClick={() => setScreen(item.id)}
+            >
+              <span>{index + 1}</span>
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </nav>
 
-        <h1 className="mb-4 text-3xl font-bold leading-relaxed text-text sm:text-4xl">
-          نتعلّم خطوة بخطوة
-        </h1>
+      <main className="app-main">
+        {screen === "adult-login" ? (
+          <AdultLoginPage
+            role={adultRole}
+            onRoleChange={setAdultRole}
+            onContinue={continueFromAdultLogin}
+          />
+        ) : null}
 
-        <p className="mx-auto max-w-lg text-base leading-8 text-muted sm:text-lg">
-          تم تجهيز أساس المشروع. ستُبنى الواجهات والأنشطة التعليمية في المراحل
-          التالية بعد مراجعة كل مرحلة واعتمادها.
-        </p>
-      </section>
-    </main>
+        {screen === "student-picker" ? (
+          <StudentPickerPage
+            students={demoStudents}
+            selectedStudentId={selectedStudentId}
+            onSelect={setSelectedStudentId}
+            onContinue={() => setScreen("student-unlock")}
+            onBack={() => setScreen("adult-login")}
+          />
+        ) : null}
+
+        {screen === "student-unlock" ? (
+          <StudentUnlockPage
+            student={selectedStudent}
+            onUnlock={() => setScreen("student-home")}
+            onBack={() => setScreen("student-picker")}
+          />
+        ) : null}
+
+        {screen === "student-home" ? (
+          <StudentHomePage
+            student={selectedStudent}
+            onExit={() => setScreen("adult-login")}
+          />
+        ) : null}
+
+        {screen === "adult-dashboard" ? (
+          <AdultDashboardPage
+            role={adultRole}
+            onRoleChange={setAdultRole}
+            onExit={() => setScreen("adult-login")}
+          />
+        ) : null}
+      </main>
+
+      <footer className="site-footer">
+        <span>تصميم تجريبي للمراجعة فقط</span>
+        <span>لا يوجد اتصال بـ Firebase أو حسابات حقيقية</span>
+      </footer>
+    </div>
   );
 }
 
