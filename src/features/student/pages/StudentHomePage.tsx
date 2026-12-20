@@ -53,7 +53,7 @@ export function StudentHomePage({ student, onExit }: StudentHomePageProps) {
         <div className="student-welcome__tools">
           <div className="student-quick-progress" aria-label="تقدم تجريبي">
             <StarReward count={3} label="٣ من ٥" className="student-quick-stars" />
-            <ProgressBar value={40} label="التقدم ٤٠٪" className="student-quick-bar" />
+            <ProgressBar value={40} label="التقدم" className="student-quick-bar" />
           </div>
           <BigButton variant="quiet" className="exit-button" onClick={onExit} leadingIcon={<Icon name="log-out" size={20} />}>خروج</BigButton>
         </div>
