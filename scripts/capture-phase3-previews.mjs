@@ -173,8 +173,6 @@ try {
   await preparePage(tabletPage);
   const tabletNav = tabletPage.locator('nav[aria-label="التنقل بين شاشات المعاينة"]');
 
-  await capture(tabletPage, tabletNav, 0, ".login-layout",
-    "adult-login-tablet.png", "Adult login — tablet");
   await capture(tabletPage, tabletNav, 1, ".flow-page",
     "student-picker-tablet.png", "Student picker — tablet", { studentChoice: 280 });
   await capture(tabletPage, tabletNav, 2, ".unlock-page",
@@ -183,17 +181,6 @@ try {
   if (tabletKeyCount !== 12) throw new Error(`PIN keypad should contain 12 keys; found ${tabletKeyCount}.`);
   await capture(tabletPage, tabletNav, 3, ".student-home",
     "student-home-tablet.png", "Student home — tablet", { visualCard: 176, audioButton: 64, bigButton: 72 });
-  await tabletNav.locator("button").nth(4).click();
-  await tabletPage.locator(".adult-dashboard").waitFor({ state: "visible" });
-  await tabletPage.locator(".role-switch").getByRole("button", { name: "مدير المدرسة" }).click();
-  await delay(150);
-  await auditPage(tabletPage, "Adult dashboard — tablet admin role", { visualCard: 176, bigButton: 72 });
-  await tabletPage.screenshot({
-    path: path.join(outputDirectory, "adult-dashboard-tablet.png"),
-    fullPage: true,
-    animations: "disabled",
-  });
-
   const mobileContext = await browser.newContext({
     viewport: mobileViewport,
     deviceScaleFactor: 1,
@@ -270,7 +257,7 @@ try {
     "# Phase 3 — UI preview gallery",
     "",
     "Captured automatically in GitHub Actions with Playwright 1.66.1 and Chromium.",
-    "The screenshots are full-page captures at the listed viewport sizes; the site is not deployed publicly.",
+    "Only screens changed in this review were recaptured; unchanged phase 3 screenshots are retained. The site is not deployed publicly.",
     "",
     `Workflow run: ${runUrl}`,
     "",
@@ -318,6 +305,8 @@ try {
     warningLines.length
       ? `- ملاحظات فحص التخطيط الآلي:\n${warningLines.map((line) => `  ${line}`).join("\n")}`
       : "- فحص التخطيط الآلي: لم يرصد تجاوزاً أفقياً أو نصاً مقصوصاً أو عناصر خارج إطار العرض.",
+    "- تعديلات المراجعة: شبكة الطالب ٢×٢، رسومات محسوسة أصلية، رأس مختصر للنجوم والتقدم، لوحة PIN مرئية، واختيار الطالب بلمسة واحدة.",
+    "- نظام الأرقام المعروض: الأرقام العربية الهندية (٠١٢٣٤٥٦٧٨٩) لاتساقها مع اتجاه الواجهة العربية ووضوحها للطفل؛ تُحوّل قيمة PIN داخلياً إلى الصيغة القياسية للتحقق التجريبي.",
     "- المراجعة البصرية النهائية واعتماد المرحلة ما زالا بانتظار المستخدم.",
     "",
   ].join("\n");
