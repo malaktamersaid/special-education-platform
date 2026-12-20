@@ -13,6 +13,8 @@ interface StudentUnlockPageProps {
 }
 
 type UnlockMode = "pin" | "picture";
+const keypadDigits = ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩", "مسح", "٠", "⌫"];
+const digitMap: Record<string, string> = { "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
 
 export function StudentUnlockPage({ student, onUnlock, onBack }: StudentUnlockPageProps) {
   const [mode, setMode] = useState<UnlockMode>("pin");
@@ -25,7 +27,14 @@ export function StudentUnlockPage({ student, onUnlock, onBack }: StudentUnlockPa
       onUnlock();
       return;
     }
-    setMessage("هذا نموذج تجريبي. استخدم الرمز الموضح أسفل الخانة للمتابعة.");
+    setMessage("هذا نموذج تجريبي. استخدم الرمز ١٢٣٤ للمتابعة.");
+  }
+
+  function pressDigit(value: string) {
+    setMessage("");
+    if (value === "مسح") { setPin(""); return; }
+    if (value === "⌫") { setPin((current) => current.slice(0, -1)); return; }
+    if (pin.length < 4 && digitMap[value]) setPin((current) => current + digitMap[value]);
   }
 
   return (
@@ -41,52 +50,38 @@ export function StudentUnlockPage({ student, onUnlock, onBack }: StudentUnlockPa
           <p>{student.gradeLabel}</p>
         </div>
       </div>
-
       <div className="unlock-card">
         <div className="page-heading page-heading--compact">
           <h2>كيف تريد فتح البطاقة؟</h2>
           <p>اختر طريقة بسيطة للمتابعة في هذا النموذج.</p>
         </div>
-
         <div className="unlock-tabs" role="group" aria-label="طريقة الدخول التجريبية">
-          <button
-            type="button"
-            aria-pressed={mode === "pin"}
-            className={mode === "pin" ? "is-active" : ""}
-            onClick={() => { setMode("pin"); setMessage(""); }}
-          >
+          <button type="button" aria-pressed={mode === "pin"} className={mode === "pin" ? "is-active" : ""} onClick={() => { setMode("pin"); setMessage(""); }}>
             <Icon name="lock" size={20} /> رمز PIN
           </button>
-          <button
-            type="button"
-            aria-pressed={mode === "picture"}
-            className={mode === "picture" ? "is-active" : ""}
-            onClick={() => { setMode("picture"); setMessage(""); }}
-          >
+          <button type="button" aria-pressed={mode === "picture"} className={mode === "picture" ? "is-active" : ""} onClick={() => { setMode("picture"); setMessage(""); }}>
             <Icon name="image" size={20} /> اختيار صورة
           </button>
         </div>
-
         {mode === "pin" ? (
           <div className="unlock-panel">
-            <label className="pin-label" htmlFor="demo-pin">أدخل أربعة أرقام</label>
-            <input
-              id="demo-pin"
-              className="pin-input"
-              type="password"
-              inputMode="numeric"
-              autoComplete="off"
-              pattern="[0-9]*"
-              maxLength={4}
-              value={pin}
-              onChange={(event) => { setPin(event.target.value.replace(/\D/g, "").slice(0, 4)); setMessage(""); }}
-              aria-describedby="demo-pin-hint"
-              placeholder="••••"
-            />
-            <p id="demo-pin-hint" className="pin-hint">الرمز المستخدم في النموذج: <strong>١٢٣٤</strong></p>
-            <BigButton className="unlock-submit" onClick={submitPin} disabled={pin.length !== 4}>
-              متابعة
-            </BigButton>
+            <p className="pin-label">أدخل أربعة أرقام</p>
+            <div className="pin-display" role="status" aria-label={`عدد الأرقام المدخلة ${pin.length} من ٤`}>
+              {Array.from({ length: 4 }, (_, index) => <span key={index} className={index < pin.length ? "is-filled" : ""}>{index < pin.length ? "●" : "○"}</span>)}
+            </div>
+            <div className="pin-keypad" role="group" aria-label="لوحة الأرقام">
+              {keypadDigits.map((digit) => (
+                <button
+                  key={digit}
+                  type="button"
+                  className={digit === "مسح" || digit === "⌫" ? "pin-key pin-key--utility" : "pin-key"}
+                  onClick={() => pressDigit(digit)}
+                  aria-label={digit === "مسح" ? "مسح الرمز كاملاً" : digit === "⌫" ? "حذف آخر رقم" : digit}
+                >{digit}</button>
+              ))}
+            </div>
+            <p className="pin-hint">الرمز المستخدم في النموذج: <strong>١٢٣٤</strong></p>
+            <BigButton className="unlock-submit" onClick={submitPin} disabled={pin.length !== 4}>متابعة</BigButton>
             {message ? <FeedbackMessage variant="gentle">{message}</FeedbackMessage> : null}
           </div>
         ) : (
@@ -100,9 +95,7 @@ export function StudentUnlockPage({ student, onUnlock, onBack }: StudentUnlockPa
           </div>
         )}
       </div>
-      <FeedbackMessage variant="gentle">
-        PIN أو اختيار الصورة هنا لتسهيل التنقل في العرض فقط، وليس وسيلة حماية أمنية مستقلة.
-      </FeedbackMessage>
+      <FeedbackMessage variant="gentle">PIN أو اختيار الصورة هنا لتسهيل التنقل في العرض فقط، وليس وسيلة حماية أمنية مستقلة.</FeedbackMessage>
     </section>
   );
 }
