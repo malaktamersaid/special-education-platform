@@ -52,7 +52,7 @@ function App() {
           <span className="brand-mark"><Icon name="school" size={24} /></span>
           <span className="site-brand__text"><strong>منصة سِناد التعليمية</strong><small>واجهة عربية مبسطة</small></span>
         </div>
-        <span className="site-header__tag">نموذج واجهات — لا يحفظ بيانات</span>
+        <span className="site-header__tag">نشاط تجريبي — حفظ محلي فقط</span>
       </header>
       <nav className="preview-navigation" aria-label="التنقل بين شاشات المعاينة">
         <span className="preview-navigation__label">معاينة الشاشات</span>
