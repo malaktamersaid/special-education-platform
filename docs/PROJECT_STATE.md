@@ -4,7 +4,7 @@
 منصة سِناد التعليمية — منصة تعليمية عربية لمدارس التربية الفكرية.
 
 ## المرحلة الحالية
-المرحلة السادسة – نشاط حرف الألف: التنفيذ قيد المراجعة؛ حرف الألف اختيار تجريبي مؤقت حتى مراجعة توزيع المنهج الرسمي.
+المرحلة السادسة – نشاط حرف الألف: التنفيذ والاختبارات الآلية واللقطات جاهزة للمراجعة؛ حرف الألف اختيار تجريبي مؤقت حتى مراجعة توزيع المنهج الرسمي.
 
 ## ما تم إنجازه
 - اعتماد خطة المشروع والمعمارية.
@@ -122,7 +122,7 @@
 - الصور محفوظة في docs/previews/phase3/ ويعرضها [معرض المعاينة](previews/phase3/README.md) مباشرة على GitHub.
 
 ## لقطات المرحلة الثالثة — Playwright
-- التشغيل: [GitHub Actions 50812492913](https://github.com/malaktamersaid/special-education-platform/actions/runs/50812492913).
+- التشغيل: [GitHub Actions 50817479679](https://github.com/malaktamersaid/special-education-platform/actions/runs/50817479679).
 - مقاس التابلت: 1024 × 768؛ مقاس الموبايل: 390 × 844؛ جميع الصور لقطات صفحة كاملة.
 - Tablet — 1024 × 768 viewport (full-page captures):
   - [Adult login](previews/phase3/adult-login-tablet.png)
@@ -251,18 +251,19 @@
 - استُبدلت الرموز المؤقتة بالصور المحلية الثماني التي رفعها المستخدم إلى `public/assets/aac/`: `want-water.webp`, `want-food.webp`, `toilet.webp`, `help.webp`, `happy.webp`, `tired.webp`, `yes.webp`, `no.webp`؛ تم التحقق من وجودها وتحميلها فعلياً في معاينة الإنتاج مع Vite Base Path.
 - أضيفت العبارات الثماني وأسماء ملفات التسجيل المقترحة إلى `docs/AUDIO_SCRIPT.md`.
 - لقطات Playwright: [معرض المرحلة الخامسة](previews/phase5/README.md)؛ تابلت 1024×768 وموبايل 390×844.
-- GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50812492913.
+- GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50817479679.
 - أخطاء المتصفح وConsole: 0.
 - رابط الشاشة المباشر: https://malaktamersaid.github.io/special-education-platform/#/aac
 - لا Firebase ولا أنشطة إضافية.
-- اعتمد المستخدم المرحلة الخامسة بعد تركيب صور بطاقات التواصل الثماني.
-
 ## المرحلة السادسة — نشاط حرف الألف
-- رُبطت بطاقة «لغة عربية» بالنشاط عبر الرابط المباشر: https://malaktamersaid.github.io/special-education-platform/#/activities/arabic/alf
-- يتكون النشاط من ثلاث خطوات: تمييز حرف «أ» نصياً، اختيار صورة «أسد» من «كرة»، ثم تمييز الحرف بترتيب مختلف؛ الحروف نصوص كبيرة وليست صوراً.
-- يعيد النشاط استخدام نمط نشاط غسل اليدين: اختياران، تشجيع فوري، تلميح لطيف بلا عقاب، نجوم، شاشة إتمام، وحفظ مؤقت في localStorage بالمفتاح sinad.alf.lastResult.
-- النطق مؤقت عبر Web Speech API، دون تشغيل تلقائي عند فتح الشاشة.
-- مجلد الصور public/assets/arabic/alf/؛ الصورة المطلوبة للرفع lion.webp. صورة الكرة يعاد استخدامها من public/assets/handwashing/wrong-ball.webp دون نسخ.
-- حرف الألف اختيار مؤقت لا يمثل اعتماداً لترتيب المنهج، ويعاد تقييمه بعد مراجعة توزيع المنهج الرسمي.
-- أضيفت العبارات وأسماء الملفات المقترحة إلى docs/AUDIO_SCRIPT.md. لا Firebase ولا أنشطة أخرى.
-- لقطات Playwright للتابلت والموبايل ستضاف بعد تشغيل GitHub Actions.
+- رُبطت بطاقة «لغة عربية» بالنشاط: https://malaktamersaid.github.io/special-education-platform/#/activities/arabic/alf
+- ثلاث خطوات: تمييز «أ» نصياً، اختيار «أسد» من «كرة»، ثم تمييز الحرف بترتيب مختلف. الحروف نصوص كبيرة وليست صوراً.
+- يعيد النشاط استخدام آلية الاختيارين والتشجيع والتلميح والنجوم والإتمام في نشاط غسل اليدين؛ النطق مؤقتاً عبر Web Speech API.
+- تُحفظ النتيجة في localStorage بالمفتاح sinad.alf.lastResult فقط.
+- مجلد الصور public/assets/arabic/alf/؛ الملف المطلوب رفعه lion.webp. صورة الكرة يعاد استخدامها من public/assets/handwashing/wrong-ball.webp دون نسخ.
+- حرف الألف اختيار مؤقت ولا يمثل اعتماداً للمنهج حتى مراجعة التوزيع الرسمي.
+- عبارات النشاط وأسماء التسجيلات في docs/AUDIO_SCRIPT.md.
+- لقطات Playwright للتابلت 1024×768 والموبايل 390×844: [معرض المرحلة السادسة](previews/phase6/README.md).
+- GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50817479679.
+- أخطاء المتصفح وConsole: 0.
+- لا Firebase ولا أنشطة إضافية.
