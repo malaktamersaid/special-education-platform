@@ -122,7 +122,7 @@
 - الصور محفوظة في docs/previews/phase3/ ويعرضها [معرض المعاينة](previews/phase3/README.md) مباشرة على GitHub.
 
 ## لقطات المرحلة الثالثة — Playwright
-- التشغيل: [GitHub Actions 50805057948](https://github.com/malaktamersaid/special-education-platform/actions/runs/50805057948).
+- التشغيل: [GitHub Actions 50806095211](https://github.com/malaktamersaid/special-education-platform/actions/runs/50806095211).
 - مقاس التابلت: 1024 × 768؛ مقاس الموبايل: 390 × 844؛ جميع الصور لقطات صفحة كاملة.
 - Tablet — 1024 × 768 viewport (full-page captures):
   - [Adult login](previews/phase3/adult-login-tablet.png)
