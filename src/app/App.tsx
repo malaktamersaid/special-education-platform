@@ -42,7 +42,7 @@ function App() {
       <header className="site-header">
         <div className="site-brand">
           <span className="brand-mark"><Icon name="school" size={24} /></span>
-          <span className="site-brand__text"><strong>منصة التربية الخاصة</strong><small>واجهة عربية مبسطة</small></span>
+          <span className="site-brand__text"><strong>منصة سِناد التعليمية</strong><small>واجهة عربية مبسطة</small></span>
         </div>
         <span className="site-header__tag">نموذج واجهات — لا يحفظ بيانات</span>
       </header>
