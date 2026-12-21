@@ -100,7 +100,7 @@ export function HandwashingActivityPage({ onHome }: HandwashingActivityPageProps
       <p className="handwash-complete__copy">تعلمت خطوات غسل اليدين كلها.</p>
       <StarReward count={stars} label={`${stars.toLocaleString("ar-EG")} نجوم`} />
       <div className="handwash-complete__actions">
-        <BigButton onClick={replay} leadingIcon={<Icon name="refresh-cw" size={22} />}>العب مرة أخرى</BigButton>
+        <BigButton onClick={replay} leadingIcon={<Icon name="sparkles" size={22} />}>العب مرة أخرى</BigButton>
         <BigButton variant="secondary" onClick={onHome} leadingIcon={<Icon name="home" size={22} />}>العودة للرئيسية</BigButton>
       </div>
     </section>
@@ -108,7 +108,7 @@ export function HandwashingActivityPage({ onHome }: HandwashingActivityPageProps
 
   return (
     <section className="handwash-page">
-      <button type="button" className="text-back-button" onClick={onHome}><Icon name="arrow-right" size={20} /> العودة للرئيسية</button>
+      <button type="button" className="text-back-button" onClick={onHome}><Icon name="arrow-left" size={20} /> العودة للرئيسية</button>
       <header className="handwash-heading">
         <div><p className="section-kicker">مهارات حياتية</p><h1>أتعلم غسل اليدين</h1><p>خطوة صغيرة، ويدان نظيفتان!</p></div>
         <StarReward count={stars} label={`${stars.toLocaleString("ar-EG")} نجوم`} />
