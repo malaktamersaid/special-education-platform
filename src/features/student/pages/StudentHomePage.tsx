@@ -10,6 +10,7 @@ interface StudentHomePageProps {
   student: DemoStudent;
   onExit: () => void;
   onOpenLifeSkills: () => void;
+  onOpenAAC: () => void;
 }
 
 function SectionIllustration({ kind }: { kind: "hands" | "letter" | "number" | "talk" }) {
@@ -40,7 +41,7 @@ const sections = [
   { id: "aac", title: "بطاقات التواصل", description: "أعبّر عن احتياجاتي ومشاعري.", kind: "talk" as const, tone: "purple" },
 ];
 
-export function StudentHomePage({ student, onExit, onOpenLifeSkills }: StudentHomePageProps) {
+export function StudentHomePage({ student, onExit, onOpenLifeSkills, onOpenAAC }: StudentHomePageProps) {
   return (
     <section className="student-home">
       <header className="student-welcome">
@@ -68,8 +69,8 @@ export function StudentHomePage({ student, onExit, onOpenLifeSkills }: StudentHo
       <div className="student-section-grid">
         {sections.map((section) => (
           <div className={`student-section-card student-section-card--${section.tone}`} key={section.id}>
-            {section.id === "life" ? (
-              <button type="button" className="student-section-card__action" onClick={onOpenLifeSkills} aria-label="افتح نشاط غسل اليدين">
+            {section.id === "life" || section.id === "aac" ? (
+              <button type="button" className="student-section-card__action" onClick={section.id === "life" ? onOpenLifeSkills : onOpenAAC} aria-label={section.id === "life" ? "افتح نشاط غسل اليدين" : "افتح بطاقات التواصل"}>
                 <VisualCard title={section.title} description={section.description} icon={<span className="section-illustration"><SectionIllustration kind={section.kind} /></span>} type="static" />
               </button>
             ) : (
@@ -78,7 +79,7 @@ export function StudentHomePage({ student, onExit, onOpenLifeSkills }: StudentHo
           </div>
         ))}
       </div>
-      <p className="student-home-note">يمكنك اختيار بطاقة المهارات الحياتية لبدء نشاط غسل اليدين.</p>
+      <p className="student-home-note">اختر مهارات حياتية للتعلم أو بطاقات التواصل للتعبير عن احتياجاتك.</p>
     </section>
   );
 }
