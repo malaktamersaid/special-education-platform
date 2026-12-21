@@ -1832,3 +1832,21 @@ a {
   .handwash-choice-picture { width:100px; height:82px; }
 }
 @media (prefers-reduced-motion: reduce) { .handwash-progress > div > span { transition:none; } }
+
+
+/* Approved local WebP illustrations for the handwashing activity. */
+.handwash-picture,
+.handwash-choice-picture {
+  display: block;
+  object-fit: contain;
+}
+.handwash-complete__art {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.handwash-complete__image {
+  display: block;
+  width: min(100%, 280px);
+  max-height: 190px;
+  object-fit: contain;
+}
