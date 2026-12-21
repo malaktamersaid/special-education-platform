@@ -25,7 +25,7 @@ function speak(text: string) {
 function ChoiceVisual({ choice }: { choice: Choice }) {
  if (choice.kind === "letter") return <span className="alf-choice-letter" aria-hidden="true">{choice.letter}</span>;
  if (choice.image === "ball") return <img className="alf-choice-image" src={ballImagePath} alt="كرة" data-image-path={ballImagePath} />;
- return <span className="alf-choice-image alf-choice-image--placeholder" role="img" aria-label="صورة الأسد قيد الإضافة" data-image-path={lionImagePath}>🦁</span>;
+ return <img className="alf-choice-image" src={lionImagePath} alt="أسد" data-image-path={lionImagePath} />;
 }
 interface ArabicAlifActivityPageProps { onHome: () => void; }
 export function ArabicAlifActivityPage({ onHome }: ArabicAlifActivityPageProps) {
