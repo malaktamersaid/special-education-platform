@@ -255,6 +255,8 @@
 - أخطاء المتصفح وConsole: 0.
 - رابط الشاشة المباشر: https://malaktamersaid.github.io/special-education-platform/#/aac
 - لا Firebase ولا أنشطة إضافية.
+- اعتماد المستخدم: المرحلة الخامسة معتمدة بعد تركيب صور بطاقات التواصل الثماني.
+
 ## المرحلة السادسة — نشاط حرف الألف
 - رُبطت بطاقة «لغة عربية» بالنشاط: https://malaktamersaid.github.io/special-education-platform/#/activities/arabic/alf
 - ثلاث خطوات: تمييز «أ» نصياً، اختيار «أسد» من «كرة»، ثم تمييز الحرف بترتيب مختلف. الحروف نصوص كبيرة وليست صوراً.
