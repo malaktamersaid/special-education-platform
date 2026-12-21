@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AdultDashboardPage } from "../features/adult-dashboard/AdultDashboardPage";
 import { AdultLoginPage } from "../features/auth/pages/AdultLoginPage";
 import { StudentHomePage } from "../features/student/pages/StudentHomePage";
+import { HandwashingActivityPage } from "../features/student/pages/HandwashingActivityPage";
 import { StudentPickerPage } from "../features/student-access/StudentPickerPage";
 import { StudentUnlockPage } from "../features/student-access/StudentUnlockPage";
 import { DemoNotice } from "../components/ui/DemoNotice";
@@ -22,7 +23,14 @@ const previewScreens: { id: DemoScreen; label: string }[] = [
 ];
 
 function App() {
-  const [screen, setScreen] = useState<DemoScreen>("adult-login");
+  const [screen, setScreen] = useState<DemoScreen | "handwashing">(() => window.location.hash === "#/activities/handwashing" ? "handwashing" : "adult-login");
+  useEffect(() => {
+    const syncRoute = () => setScreen(window.location.hash === "#/activities/handwashing" ? "handwashing" : screen === "handwashing" ? "student-home" : screen);
+    window.addEventListener("hashchange", syncRoute);
+    return () => window.removeEventListener("hashchange", syncRoute);
+  }, [screen]);
+  function openHandwashing() { window.location.hash = "/activities/handwashing"; }
+  function returnHome() { window.location.hash = ""; setScreen("student-home"); }
   const [adultRole, setAdultRole] = useState<AdultRole>("teacher");
   const [selectedStudentId, setSelectedStudentId] = useState(demoStudents[0].id);
   const selectedStudent = demoStudents.find((student) => student.id === selectedStudentId) ?? demoStudents[0];
@@ -60,7 +68,8 @@ function App() {
         {screen === "adult-login" ? <AdultLoginPage role={adultRole} onRoleChange={setAdultRole} onContinue={continueFromAdultLogin} /> : null}
         {screen === "student-picker" ? <StudentPickerPage students={demoStudents} selectedStudentId={selectedStudentId} onSelect={selectStudent} onBack={() => setScreen("adult-login")} /> : null}
         {screen === "student-unlock" ? <StudentUnlockPage student={selectedStudent} onUnlock={() => setScreen("student-home")} onBack={() => setScreen("student-picker")} /> : null}
-        {screen === "student-home" ? <StudentHomePage student={selectedStudent} onExit={() => setScreen("adult-login")} /> : null}
+        {screen === "student-home" ? <StudentHomePage student={selectedStudent} onExit={() => setScreen("adult-login")} onOpenLifeSkills={openHandwashing} /> : null}
+        {screen === "handwashing" ? <HandwashingActivityPage onHome={returnHome} /> : null}
         {screen === "adult-dashboard" ? <AdultDashboardPage role={adultRole} onRoleChange={setAdultRole} onExit={() => setScreen("adult-login")} /> : null}
       </main>
       <footer className="site-footer"><span>تصميم تجريبي للمراجعة فقط</span><span>لا يوجد اتصال بـ Firebase أو حسابات حقيقية</span></footer>
