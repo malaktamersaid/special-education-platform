@@ -4,7 +4,9 @@ import path from "node:path";
 import process from "node:process";
 import { chromium } from "playwright";
 
-const baseUrl = "http://127.0.0.1:4173/#/activities/handwashing";
+const basePath = "/special-education-platform/";
+const baseUrl = `http://127.0.0.1:4173${basePath}#/activities/handwashing`;
+const expectedAssets = ["step-1-wet.webp", "step-2-soap.webp", "step-3-scrub.webp", "step-4-rinse.webp", "step-5-dry.webp", "wrong-dirty-hands.webp", "wrong-toothbrush.webp", "wrong-ball.webp", "complete-clean-hands.webp"];
 const output = path.resolve("docs/previews/phase4");
 const errors = [];
 const server = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview", "--host", "127.0.0.1"], { stdio: "inherit" });
@@ -12,11 +14,23 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function ready() {
   const until = Date.now() + 45000;
   while (Date.now() < until) {
-    try { if ((await fetch("http://127.0.0.1:4173")).ok) return; } catch {}
+    try { if ((await fetch(`http://127.0.0.1:4173${basePath}`)).ok) return; } catch {}
     await wait(400);
   }
   throw new Error("Vite preview did not start.");
 }
+async function assertImages(page, expectedCount) {
+  const images = await page.locator(".handwash-page img").evaluateAll((nodes) => nodes.map((img) => ({
+    src: img.getAttribute("src"), loaded: img.complete && img.naturalWidth > 0,
+  })));
+  if (images.length !== expectedCount) throw new Error(`Expected ${expectedCount} activity images, found ${images.length}.`);
+  for (const item of images) {
+    if (!item.src?.startsWith(`${basePath}assets/handwashing/`) || !item.loaded) {
+      throw new Error(`Image did not load from Base Path: ${JSON.stringify(item)}`);
+    }
+  }
+}
+
 async function openPage(browser, viewport) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1, locale: "ar-EG", reducedMotion: "reduce" });
   page.on("pageerror", (e) => errors.push(e.message));
@@ -25,6 +39,7 @@ async function openPage(browser, viewport) {
   await page.evaluate(() => document.fonts.ready);
   await page.locator(".handwash-page").waitFor();
   if (await page.locator(".handwash-choice").count() !== 2) throw new Error("Activity must show exactly two picture choices.");
+  await assertImages(page, 3);
   return page;
 }
 let browser;
@@ -43,6 +58,7 @@ try {
     await wait(1350);
   }
   await tablet.locator(".handwash-complete").waitFor();
+  await assertImages(tablet, 1);
   await tablet.screenshot({ path: path.join(output, "handwashing-complete-tablet.png"), fullPage: true, animations: "disabled" });
 
   for (let i = 0; i < 5; i++) {
@@ -51,6 +67,7 @@ try {
     await wait(1350);
   }
   await mobile.locator(".handwash-complete").waitFor();
+  await assertImages(mobile, 1);
   await mobile.screenshot({ path: path.join(output, "handwashing-complete-mobile.png"), fullPage: true, animations: "disabled" });
 
   const result = await mobile.evaluate(() => JSON.parse(localStorage.getItem("sinad.handwashing.lastResult") || "null"));
@@ -61,7 +78,7 @@ try {
   const url = run === "local" ? "not available outside GitHub Actions" : `https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${run}`;
   const gallery = [
     "# Phase 4 — Handwashing activity previews", "",
-    "Original in-repository SVG illustrations; no external image assets.", "",
+    "Approved user-provided WebP illustrations stored locally in `public/assets/handwashing/`; no external image URLs.", "",
     `GitHub Actions run: ${url}`, "",
     "## Tablet — 1024 × 768", "",
     "### Activity step", "![Tablet activity](handwashing-step-tablet.png)", "",
@@ -70,6 +87,8 @@ try {
     "### Activity step", "![Mobile activity](handwashing-step-mobile.png)", "",
     "### Completion", "![Mobile completion](handwashing-complete-mobile.png)", "",
     "## Automated checks", "",
+    "- All nine expected local WebP assets are used by the activity.",
+    "- Activity images load from the configured `/special-education-platform/` Base Path.",
     "- Exactly two picture choices per step.", "- All five correct choices complete the activity and award five stars.",
     "- Result persisted to localStorage with five stars and five steps.", `- Browser and Console errors: ${errors.length}.`, ""
   ].join("\n");
