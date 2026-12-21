@@ -45,6 +45,9 @@ async function capture(browser, viewport, suffix) {
  if (!(await page.locator(".star-reward").innerText()).includes("٣")) throw new Error("Completion does not show three stars.");
  await page.screenshot({ path: path.join(output, "alf-complete-" + suffix + ".png"), fullPage: true, animations: "disabled" });
  await page.locator(".alf-complete").getByRole("button", { name: "العودة للرئيسية" }).click(); await page.locator(".student-home").waitFor();
+ await page.locator('.student-section-card__action[aria-label="افتح نشاط حرف الألف"]').click();
+ await page.locator(".alf-page").waitFor();
+ if (!page.url().endsWith("#/activities/arabic/alf")) throw new Error("Arabic home card did not open the direct Alif route.");
  await page.close();
 }
 let browser;
