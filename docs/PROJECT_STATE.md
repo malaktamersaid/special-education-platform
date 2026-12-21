@@ -255,7 +255,7 @@
 - أخطاء المتصفح وConsole: 0.
 - رابط الشاشة المباشر: https://malaktamersaid.github.io/special-education-platform/#/aac
 - لا Firebase ولا أنشطة إضافية.
-
+- اعتمد المستخدم المرحلة الخامسة بعد تركيب صور بطاقات التواصل الثماني.
 
 ## المرحلة السادسة — نشاط حرف الألف
 - رُبطت بطاقة «لغة عربية» بالنشاط عبر الرابط المباشر: https://malaktamersaid.github.io/special-education-platform/#/activities/arabic/alf
