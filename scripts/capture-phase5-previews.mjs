@@ -41,7 +41,7 @@ async function capture(browser, viewport, fileName) {
     width: image.naturalWidth,
     height: image.naturalHeight
   })));
-  if (loadedImages.length !== 8 || loadedImages.some((image) => !new URL(image.src, window.location.href).pathname.startsWith(`${basePath}assets/aac/`) || image.width === 0 || image.height === 0)) {
+  if (loadedImages.length !== 8 || loadedImages.some((image) => !new URL(image.src).pathname.startsWith(`${basePath}assets/aac/`) || image.width === 0 || image.height === 0)) {
     throw new Error("One or more AAC production images failed to load from the configured Base Path.");
   }
   await page.screenshot({ path: path.join(output, fileName), fullPage: true, animations: "disabled" });
