@@ -68,14 +68,13 @@ export function StudentHomePage({ student, onExit, onOpenLifeSkills }: StudentHo
       <div className="student-section-grid">
         {sections.map((section) => (
           <div className={`student-section-card student-section-card--${section.tone}`} key={section.id}>
-            {section.id === "life" ? <button type="button" className="student-section-card__action" onClick={onOpenLifeSkills} aria-label="افتح نشاط غسل اليدين">
-            <VisualCard
-              title={section.title}
-              description={section.description}
-              icon={<span className="section-illustration"><SectionIllustration kind={section.kind} /></span>}
-              type="static"
-            />
-            {section.id === "life" ? </button> : null}
+            {section.id === "life" ? (
+              <button type="button" className="student-section-card__action" onClick={onOpenLifeSkills} aria-label="افتح نشاط غسل اليدين">
+                <VisualCard title={section.title} description={section.description} icon={<span className="section-illustration"><SectionIllustration kind={section.kind} /></span>} type="static" />
+              </button>
+            ) : (
+              <VisualCard title={section.title} description={section.description} icon={<span className="section-illustration"><SectionIllustration kind={section.kind} /></span>} type="static" />
+            )}
           </div>
         ))}
       </div>
