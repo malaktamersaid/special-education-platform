@@ -44,6 +44,15 @@ async function openPage(browser, viewport) {
   await assertImages(page, 3);
   return page;
 }
+async function finishActivity(page) {
+  for (let i = 0; i < 5; i++) {
+    await page.locator(".handwash-choice").first().click();
+    await page.locator(".feedback-message--success").waitFor();
+    await wait(1350);
+    await assertImages(page, i === 4 ? 1 : 3);
+  }
+}
+
 let browser;
 try {
   await mkdir(output, { recursive: true });
@@ -51,23 +60,15 @@ try {
   browser = await chromium.launch({ headless: true });
   const tablet = await openPage(browser, { width: 1024, height: 768 });
   await tablet.screenshot({ path: path.join(output, "handwashing-step-tablet.png"), fullPage: true, animations: "disabled" });
+  await finishActivity(tablet);
   const mobile = await openPage(browser, { width: 390, height: 844 });
   await mobile.screenshot({ path: path.join(output, "handwashing-step-mobile.png"), fullPage: true, animations: "disabled" });
+  await finishActivity(mobile);
 
-  for (let i = 0; i < 5; i++) {
-    await tablet.locator(".handwash-choice").first().click();
-    await tablet.locator(".feedback-message--success").waitFor();
-    await wait(1350);
-  }
   await tablet.locator(".handwash-complete").waitFor();
   await assertImages(tablet, 1);
   await tablet.screenshot({ path: path.join(output, "handwashing-complete-tablet.png"), fullPage: true, animations: "disabled" });
 
-  for (let i = 0; i < 5; i++) {
-    await mobile.locator(".handwash-choice").first().click();
-    await mobile.locator(".feedback-message--success").waitFor();
-    await wait(1350);
-  }
   await mobile.locator(".handwash-complete").waitFor();
   await assertImages(mobile, 1);
   await mobile.screenshot({ path: path.join(output, "handwashing-complete-mobile.png"), fullPage: true, animations: "disabled" });
