@@ -3,7 +3,7 @@
 Captured automatically in GitHub Actions with Playwright 1.66.1 and Chromium.
 Only screens changed in this review were recaptured; unchanged phase 3 screenshots are retained. The site is not deployed publicly.
 
-Workflow run: https://github.com/malaktamersaid/special-education-platform/actions/runs/50817479679
+Workflow run: https://github.com/malaktamersaid/special-education-platform/actions/runs/50818064739
 
 ## Tablet — 1024 × 768 viewport (full-page captures)
 

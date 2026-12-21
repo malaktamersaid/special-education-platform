@@ -122,7 +122,7 @@
 - الصور محفوظة في docs/previews/phase3/ ويعرضها [معرض المعاينة](previews/phase3/README.md) مباشرة على GitHub.
 
 ## لقطات المرحلة الثالثة — Playwright
-- التشغيل: [GitHub Actions 50817479679](https://github.com/malaktamersaid/special-education-platform/actions/runs/50817479679).
+- التشغيل: [GitHub Actions 50818064739](https://github.com/malaktamersaid/special-education-platform/actions/runs/50818064739).
 - مقاس التابلت: 1024 × 768؛ مقاس الموبايل: 390 × 844؛ جميع الصور لقطات صفحة كاملة.
 - Tablet — 1024 × 768 viewport (full-page captures):
   - [Adult login](previews/phase3/adult-login-tablet.png)
@@ -251,12 +251,11 @@
 - استُبدلت الرموز المؤقتة بالصور المحلية الثماني التي رفعها المستخدم إلى `public/assets/aac/`: `want-water.webp`, `want-food.webp`, `toilet.webp`, `help.webp`, `happy.webp`, `tired.webp`, `yes.webp`, `no.webp`؛ تم التحقق من وجودها وتحميلها فعلياً في معاينة الإنتاج مع Vite Base Path.
 - أضيفت العبارات الثماني وأسماء ملفات التسجيل المقترحة إلى `docs/AUDIO_SCRIPT.md`.
 - لقطات Playwright: [معرض المرحلة الخامسة](previews/phase5/README.md)؛ تابلت 1024×768 وموبايل 390×844.
-- GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50817479679.
+- GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50818064739.
 - أخطاء المتصفح وConsole: 0.
 - رابط الشاشة المباشر: https://malaktamersaid.github.io/special-education-platform/#/aac
 - لا Firebase ولا أنشطة إضافية.
-- اعتماد المستخدم: المرحلة الخامسة معتمدة بعد تركيب صور بطاقات التواصل الثماني.
-
+- اعتمد المستخدم المرحلة الخامسة بعد تركيب صور بطاقات التواصل الثماني.
 ## المرحلة السادسة — نشاط حرف الألف
 - رُبطت بطاقة «لغة عربية» بالنشاط: https://malaktamersaid.github.io/special-education-platform/#/activities/arabic/alf
 - ثلاث خطوات: تمييز «أ» نصياً، اختيار «أسد» من «كرة»، ثم تمييز الحرف بترتيب مختلف. الحروف نصوص كبيرة وليست صوراً.
@@ -266,6 +265,6 @@
 - حرف الألف اختيار مؤقت ولا يمثل اعتماداً للمنهج حتى مراجعة التوزيع الرسمي.
 - عبارات النشاط وأسماء التسجيلات في docs/AUDIO_SCRIPT.md.
 - لقطات Playwright للتابلت 1024×768 والموبايل 390×844: [معرض المرحلة السادسة](previews/phase6/README.md).
-- GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50817479679.
+- GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50818064739.
 - أخطاء المتصفح وConsole: 0.
 - لا Firebase ولا أنشطة إضافية.
