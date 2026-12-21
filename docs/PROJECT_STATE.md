@@ -110,3 +110,53 @@
 
 ## الخطوة التالية المقترحة
 مراجعة نشاط حرف الألف المنشور واعتماده أو طلب تعديلاته قبل بدء المرحلة السابعة؛ لأنه آخر نشاط منفذ، واختيار الحرف ما زال مؤقتاً حتى مراجعة المنهج. لا تبدأ Firebase أو مرحلة جديدة دون موافقة صريحة.
+
+## طريقة المعاينة
+- تُنتج اللقطات تلقائياً داخل GitHub Actions باستخدام Playwright وChromium؛ لا يلزم تشغيل أوامر على جهاز المستخدم.
+- لا يحتاج هذا المسار إلى نشر الموقع علناً أو إعداد Firebase.
+- الصور محفوظة في docs/previews/phase3/ ويعرضها [معرض المعاينة](previews/phase3/README.md) مباشرة على GitHub.
+
+## لقطات المرحلة الثالثة — Playwright
+- التشغيل: [GitHub Actions 50826605083](https://github.com/malaktamersaid/special-education-platform/actions/runs/50826605083).
+- مقاس التابلت: 1024 × 768؛ مقاس الموبايل: 390 × 844؛ جميع الصور لقطات صفحة كاملة.
+- Tablet — 1024 × 768 viewport (full-page captures):
+  - [Adult login](previews/phase3/adult-login-tablet.png)
+  - [Student picker](previews/phase3/student-picker-tablet.png)
+  - [Student unlock — PIN](previews/phase3/student-unlock-pin-tablet.png)
+  - [Student home](previews/phase3/student-home-tablet.png)
+  - [Adult dashboard — school admin role](previews/phase3/adult-dashboard-tablet.png)
+- Mobile — 390 × 844 viewport (full-page captures):
+  - [Student picker](previews/phase3/student-picker-mobile.png)
+  - [Student home](previews/phase3/student-home-mobile.png)
+- أخطاء الصفحة في المتصفح: 0؛ أخطاء Console: 0.
+- فحص التخطيط الآلي: لم يرصد تجاوزاً أفقياً أو نصاً مقصوصاً أو عناصر خارج إطار العرض.
+- تعديلات المراجعة: شبكة الطالب ٢×٢، رسومات محسوسة أصلية، رأس مختصر للنجوم والتقدم، لوحة PIN مرئية، واختيار الطالب بلمسة واحدة.
+- نظام الأرقام المعروض: الأرقام العربية الهندية (٠١٢٣٤٥٦٧٨٩) لاتساقها مع اتجاه الواجهة العربية ووضوحها للطفل؛ تُحوّل قيمة PIN داخلياً إلى الصيغة القياسية للتحقق التجريبي.
+- المراجعة البصرية النهائية واعتماد المرحلة ما زالا بانتظار المستخدم.
+
+
+## المرحلة الخامسة — بطاقات التواصل AAC
+- أضيف قسم مستقل لبطاقات التواصل الثماني: أريد ماء، أريد أن آكل، أريد الحمام، أحتاج مساعدة، أنا سعيد، أنا متعب، نعم، لا.
+- لا توجد إجابات صحيحة أو خاطئة أو نجوم أو تقييم أو حفظ نتائج؛ الضغط ينطق العبارة عبر Web Speech API مؤقتاً ويبرز البطاقة لحظياً.
+- استُبدلت الرموز المؤقتة بالصور المحلية الثماني التي رفعها المستخدم إلى `public/assets/aac/`: `want-water.webp`, `want-food.webp`, `toilet.webp`, `help.webp`, `happy.webp`, `tired.webp`, `yes.webp`, `no.webp`؛ تم التحقق من وجودها وتحميلها فعلياً في معاينة الإنتاج مع Vite Base Path.
+- أضيفت العبارات الثماني وأسماء ملفات التسجيل المقترحة إلى `docs/AUDIO_SCRIPT.md`.
+- لقطات Playwright: [معرض المرحلة الخامسة](previews/phase5/README.md)؛ تابلت 1024×768 وموبايل 390×844.
+- GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50826605083.
+- أخطاء المتصفح وConsole: 0.
+- رابط الشاشة المباشر: https://malaktamersaid.github.io/special-education-platform/#/aac
+- لا Firebase ولا أنشطة إضافية.
+- اعتمد المستخدم المرحلة الخامسة بعد تركيب صور بطاقات التواصل الثماني.
+
+
+## المرحلة السادسة — نشاط حرف الألف
+- رُبطت بطاقة «لغة عربية» بالنشاط: https://malaktamersaid.github.io/special-education-platform/#/activities/arabic/alf
+- ثلاث خطوات: تمييز «أ» نصياً، اختيار «أسد» من «كرة»، ثم تمييز الحرف بترتيب مختلف. الحروف نصوص كبيرة وليست صوراً.
+- يعيد النشاط استخدام آلية الاختيارين والتشجيع والتلميح والنجوم والإتمام في نشاط غسل اليدين؛ النطق مؤقتاً عبر Web Speech API.
+- تُحفظ النتيجة في localStorage بالمفتاح sinad.alf.lastResult فقط.
+- صورة الأسد `public/assets/arabic/alf/lion.webp` مرفوعة ومربوطة بعنصر صورة فعلي؛ يختبر Playwright تحميلها الكامل (`naturalWidth` و`naturalHeight`) عبر Base Path. صورة الكرة يعاد استخدامها من `public/assets/handwashing/wrong-ball.webp` دون نسخ.
+- حرف الألف اختيار مؤقت ولا يمثل اعتماداً للمنهج حتى مراجعة التوزيع الرسمي.
+- عبارات النشاط وأسماء التسجيلات في docs/AUDIO_SCRIPT.md.
+- لقطات Playwright للتابلت 1024×768 والموبايل 390×844: [معرض المرحلة السادسة](previews/phase6/README.md).
+- GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50826605083.
+- أخطاء المتصفح وConsole: 0.
+- لا Firebase ولا أنشطة إضافية.
