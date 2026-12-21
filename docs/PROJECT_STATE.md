@@ -122,7 +122,7 @@
 - الصور محفوظة في docs/previews/phase3/ ويعرضها [معرض المعاينة](previews/phase3/README.md) مباشرة على GitHub.
 
 ## لقطات المرحلة الثالثة — Playwright
-- التشغيل: [GitHub Actions 50711914598](https://github.com/malaktamersaid/special-education-platform/actions/runs/50711914598).
+- التشغيل: [GitHub Actions 50803715424](https://github.com/malaktamersaid/special-education-platform/actions/runs/50803715424).
 - مقاس التابلت: 1024 × 768؛ مقاس الموبايل: 390 × 844؛ جميع الصور لقطات صفحة كاملة.
 - Tablet — 1024 × 768 viewport (full-page captures):
   - [Adult login](previews/phase3/adult-login-tablet.png)
@@ -198,6 +198,19 @@
 - الرسوم SVG أصلية أنشئت داخل المشروع؛ المصدر: ملفات المكوّن نفسها، الترخيص: عمل أصلي للمشروع (لا توجد أصول خارجية أو تراخيص صور طرف ثالث).
 - الصور والاختبارات: [معرض لقطات المرحلة الرابعة](previews/phase4/README.md).
 - GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50711914598.
+- أخطاء المتصفح وConsole: 0.
+- تحقق Playwright: خياران في كل خطوة، خمس إجابات صحيحة تؤدي إلى خمس نجوم، وحفظ نتيجة محلية صحيح.
+- رابط النشاط المباشر: https://malaktamersaid.github.io/special-education-platform/#/activities/handwashing
+
+## المرحلة الرابعة — نشاط غسل اليدين
+- أضيف نشاط متسلسل من خمس خطوات: تبليل اليدين، وضع الصابون، فرك اليدين، الشطف، والتجفيف.
+- كل خطوة تعرض رسماً كبيراً أصلياً، سؤالاً نصياً قابلاً للنطق يدوياً، واختيارين مصورين فقط.
+- الإجابة الصحيحة تمنح نجمة وتشجيعاً صوتياً هادئاً ثم تنتقل تلقائياً؛ الخطأ يعرض تلميحاً وإعادة المحاولة دون خصم.
+- شاشة الإتمام تعرض النجوم وزري إعادة النشاط والعودة للرئيسية.
+- تُحفظ آخر نتيجة في localStorage بالمفتاح `sinad.handwashing.lastResult` فقط؛ لا Firebase ولا خادم.
+- الرسوم SVG أصلية أنشئت داخل المشروع؛ المصدر: ملفات المكوّن نفسها، الترخيص: عمل أصلي للمشروع (لا توجد أصول خارجية أو تراخيص صور طرف ثالث).
+- الصور والاختبارات: [معرض لقطات المرحلة الرابعة](previews/phase4/README.md).
+- GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50803715424.
 - أخطاء المتصفح وConsole: 0.
 - تحقق Playwright: خياران في كل خطوة، خمس إجابات صحيحة تؤدي إلى خمس نجوم، وحفظ نتيجة محلية صحيح.
 - رابط النشاط المباشر: https://malaktamersaid.github.io/special-education-platform/#/activities/handwashing
