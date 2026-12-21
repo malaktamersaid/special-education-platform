@@ -99,7 +99,8 @@ try {
     `- GitHub Actions: ${runUrl}.`,
     `- أخطاء المتصفح وConsole: ${errors.length}.`,
     "- رابط الشاشة المباشر: https://malaktamersaid.github.io/special-education-platform/#/aac",
-    "- لا Firebase ولا أنشطة إضافية."
+    "- لا Firebase ولا أنشطة إضافية.",
+    "- اعتمد المستخدم المرحلة الخامسة بعد تركيب صور بطاقات التواصل الثماني."
   ].join("\n");
   const phaseMarker = "\n## المرحلة الخامسة — بطاقات التواصل AAC\n";
   const existingPhase = state.indexOf(phaseMarker);
