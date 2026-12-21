@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { mkdir, writeFile, readFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { chromium } from "playwright";
@@ -9,6 +9,7 @@ const baseUrl = `http://127.0.0.1:4173${basePath}#/activities/handwashing`;
 const expectedAssets = ["step-1-wet.webp", "step-2-soap.webp", "step-3-scrub.webp", "step-4-rinse.webp", "step-5-dry.webp", "wrong-dirty-hands.webp", "wrong-toothbrush.webp", "wrong-ball.webp", "complete-clean-hands.webp"];
 const output = path.resolve("docs/previews/phase4");
 const errors = [];
+const seenAssets = new Set();
 const server = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview", "--host", "127.0.0.1"], { stdio: "inherit" });
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function ready() {
@@ -28,6 +29,7 @@ async function assertImages(page, expectedCount) {
     if (!item.src?.startsWith(`${basePath}assets/handwashing/`) || !item.loaded) {
       throw new Error(`Image did not load from Base Path: ${JSON.stringify(item)}`);
     }
+    seenAssets.add(item.src.split("/").pop());
   }
 }
 
@@ -70,6 +72,8 @@ try {
   await assertImages(mobile, 1);
   await mobile.screenshot({ path: path.join(output, "handwashing-complete-mobile.png"), fullPage: true, animations: "disabled" });
 
+  const completionImage = await mobile.locator(".handwash-complete__image").getAttribute("src");
+  if (completionImage) seenAssets.add(completionImage.split("/").pop());
   const result = await mobile.evaluate(() => JSON.parse(localStorage.getItem("sinad.handwashing.lastResult") || "null"));
   if (!result || result.stars !== 5 || result.totalSteps !== 5) throw new Error("The completed result was not stored correctly in localStorage.");
   const missing = expectedAssets.filter((name) => !seenAssets.has(name));
@@ -96,25 +100,6 @@ try {
   ].join("\n");
   await writeFile(path.join(output, "README.md"), gallery, "utf8");
 
-  const statePath = path.resolve("docs/PROJECT_STATE.md");
-  let state = await readFile(statePath, "utf8");
-  const section = [
-    "## المرحلة الرابعة — نشاط غسل اليدين",
-    "- أضيف نشاط متسلسل من خمس خطوات: تبليل اليدين، وضع الصابون، فرك اليدين، الشطف، والتجفيف.",
-    "- كل خطوة تعرض رسماً كبيراً أصلياً، سؤالاً نصياً قابلاً للنطق يدوياً، واختيارين مصورين فقط.",
-    "- الإجابة الصحيحة تمنح نجمة وتشجيعاً صوتياً هادئاً ثم تنتقل تلقائياً؛ الخطأ يعرض تلميحاً وإعادة المحاولة دون خصم.",
-    "- شاشة الإتمام تعرض النجوم وزري إعادة النشاط والعودة للرئيسية.",
-    "- تُحفظ آخر نتيجة في localStorage بالمفتاح `sinad.handwashing.lastResult` فقط؛ لا Firebase ولا خادم.",
-    "- الرسوم SVG أصلية أنشئت داخل المشروع؛ المصدر: ملفات المكوّن نفسها، الترخيص: عمل أصلي للمشروع (لا توجد أصول خارجية أو تراخيص صور طرف ثالث).",
-    "- الصور والاختبارات: [معرض لقطات المرحلة الرابعة](previews/phase4/README.md).",
-    `- GitHub Actions: ${url}.`,
-    `- أخطاء المتصفح وConsole: ${errors.length}.`,
-    "- تحقق Playwright: خياران في كل خطوة، خمس إجابات صحيحة تؤدي إلى خمس نجوم، وحفظ نتيجة محلية صحيح.",
-    "- رابط النشاط المباشر: https://malaktamersaid.github.io/special-education-platform/#/activities/handwashing",
-    ""
-  ].join("\n");
-  state += "\n" + section;
-  await writeFile(statePath, state, "utf8");
   console.log(JSON.stringify({ runUrl: url, errors, result }, null, 2));
 } finally {
   if (browser) await browser.close();
