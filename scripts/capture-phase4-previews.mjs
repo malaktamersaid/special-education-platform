@@ -72,6 +72,8 @@ try {
 
   const result = await mobile.evaluate(() => JSON.parse(localStorage.getItem("sinad.handwashing.lastResult") || "null"));
   if (!result || result.stars !== 5 || result.totalSteps !== 5) throw new Error("The completed result was not stored correctly in localStorage.");
+  const missing = expectedAssets.filter((name) => !seenAssets.has(name));
+  if (missing.length) throw new Error("Expected local assets were not rendered: " + missing.join(", "));
   if (errors.length) throw new Error("Browser errors: " + errors.join("\n"));
 
   const run = process.env.GITHUB_RUN_ID ?? "local";
