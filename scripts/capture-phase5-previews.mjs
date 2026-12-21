@@ -73,18 +73,27 @@ try {
 
   const statePath = path.resolve("docs/PROJECT_STATE.md");
   let state = await readFile(statePath, "utf8");
-  state += [
-    "", "## المرحلة الخامسة — بطاقات التواصل AAC",
+  const phaseSection = [
+    "## المرحلة الخامسة — بطاقات التواصل AAC",
     "- أضيف قسم مستقل لبطاقات التواصل الثماني: أريد ماء، أريد أن آكل، أريد الحمام، أحتاج مساعدة، أنا سعيد، أنا متعب، نعم، لا.",
     "- لا توجد إجابات صحيحة أو خاطئة أو نجوم أو تقييم أو حفظ نتائج؛ الضغط ينطق العبارة عبر Web Speech API مؤقتاً ويبرز البطاقة لحظياً.",
-    "- الرسومات الحالية مؤقتة، ومسارات الصور المحلية جاهزة في `public/assets/aac/`؛ الملفات المطلوبة: `want-water.webp`, `want-food.webp`, `toilet.webp`, `help.webp`, `happy.webp`, `tired.webp`, `yes.webp`, `no.webp`.",
+    "- الرسومات الحالية مؤقتة، ومسارات الصور المحلية جاهزة، والملفات المطلوبة داخل `public/assets/aac/`: `want-water.webp`, `want-food.webp`, `toilet.webp`, `help.webp`, `happy.webp`, `tired.webp`, `yes.webp`, `no.webp`.",
     "- أضيفت العبارات الثماني وأسماء ملفات التسجيل المقترحة إلى `docs/AUDIO_SCRIPT.md`.",
     "- لقطات Playwright: [معرض المرحلة الخامسة](previews/phase5/README.md)؛ تابلت 1024×768 وموبايل 390×844.",
     `- GitHub Actions: ${runUrl}.`,
     `- أخطاء المتصفح وConsole: ${errors.length}.`,
     "- رابط الشاشة المباشر: https://malaktamersaid.github.io/special-education-platform/#/aac",
     "- لا Firebase ولا أنشطة إضافية."
-  ].join("\n") + "\n";
+  ].join("\n");
+  const phaseMarker = "\n## المرحلة الخامسة — بطاقات التواصل AAC\n";
+  const existingPhase = state.indexOf(phaseMarker);
+  if (existingPhase >= 0) {
+    const nextSection = state.indexOf("\n## ", existingPhase + phaseMarker.length);
+    state = state.slice(0, existingPhase + 1) + phaseSection + "\n" +
+      (nextSection >= 0 ? state.slice(nextSection + 1) : "");
+  } else {
+    state += "\n\n" + phaseSection + "\n";
+  }
   await writeFile(statePath, state, "utf8");
   console.log(JSON.stringify({ runUrl, errors }, null, 2));
 } finally {
