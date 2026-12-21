@@ -2,7 +2,7 @@
 
 Captured in GitHub Actions with Playwright and Chromium. Temporary pictograms are shown until the user uploads the approved local images.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50808945630
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50809280417
 
 ## Tablet — 1024 × 768
 ![AAC tablet](aac-tablet.png)
