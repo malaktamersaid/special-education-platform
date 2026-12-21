@@ -122,7 +122,7 @@
 - الصور محفوظة في docs/previews/phase3/ ويعرضها [معرض المعاينة](previews/phase3/README.md) مباشرة على GitHub.
 
 ## لقطات المرحلة الثالثة — Playwright
-- التشغيل: [GitHub Actions 50808454817](https://github.com/malaktamersaid/special-education-platform/actions/runs/50808454817).
+- التشغيل: [GitHub Actions 50808945630](https://github.com/malaktamersaid/special-education-platform/actions/runs/50808945630).
 - مقاس التابلت: 1024 × 768؛ مقاس الموبايل: 390 × 844؛ جميع الصور لقطات صفحة كاملة.
 - Tablet — 1024 × 768 viewport (full-page captures):
   - [Adult login](previews/phase3/adult-login-tablet.png)
@@ -252,3 +252,14 @@
 - الرسومات الحالية مؤقتة إلى حين رفع الصور المحلية. الملفات المطلوبة داخل `public/assets/aac/`: `want-water.webp`, `want-food.webp`, `toilet.webp`, `help.webp`, `happy.webp`, `tired.webp`, `yes.webp`, `no.webp`.
 - أضيفت أسماء ملفات التسجيل والعبارات الثماني إلى `docs/AUDIO_SCRIPT.md` ضمن قاعدة التسجيل المؤجل بعد اكتمال المنصة.
 - لا Firebase ولا أنشطة أخرى.
+
+## المرحلة الخامسة — بطاقات التواصل AAC
+- أضيف قسم مستقل لبطاقات التواصل الثماني: أريد ماء، أريد أن آكل، أريد الحمام، أحتاج مساعدة، أنا سعيد، أنا متعب، نعم، لا.
+- لا توجد إجابات صحيحة أو خاطئة أو نجوم أو تقييم أو حفظ نتائج؛ الضغط ينطق العبارة عبر Web Speech API مؤقتاً ويبرز البطاقة لحظياً.
+- الرسومات الحالية مؤقتة، ومسارات الصور المحلية جاهزة في `public/assets/aac/`؛ الملفات المطلوبة: `want-water.webp`, `want-food.webp`, `toilet.webp`, `help.webp`, `happy.webp`, `tired.webp`, `yes.webp`, `no.webp`.
+- أضيفت العبارات الثماني وأسماء ملفات التسجيل المقترحة إلى `docs/AUDIO_SCRIPT.md`.
+- لقطات Playwright: [معرض المرحلة الخامسة](previews/phase5/README.md)؛ تابلت 1024×768 وموبايل 390×844.
+- GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50808945630.
+- أخطاء المتصفح وConsole: 0.
+- رابط الشاشة المباشر: https://malaktamersaid.github.io/special-education-platform/#/aac
+- لا Firebase ولا أنشطة إضافية.
