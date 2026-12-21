@@ -7,18 +7,18 @@ import { StarReward } from "../../../components/ui/StarReward";
 
 type PictureKind = "water" | "soap" | "rub" | "rinse" | "towel" | "wrongDirtyHands" | "wrongToothbrush" | "wrongBall";
 type Choice = { label: string; picture: PictureKind; correct: boolean };
-type Step = { title: string; question: string; picture: PictureKind; choices: [Choice, Choice]; hint: string };
+type Step = { title: string; question: string; picture: PictureKind; choices: [Choice, Choice]; hint: string; questionAudio: string; hintAudio: string };
 
 const steps: Step[] = [
-  { title: "أبلل يديّ", question: "بماذا أبلل يديّ؟", picture: "water", hint: "ابحث عن الماء الجاري.",
+  { title: "أبلل يديّ", question: "بماذا أبلل يديّ؟", picture: "water", hint: "ابحث عن الماء الجاري.", questionAudio: "q1-wet.mp3", hintAudio: "hint-1-wet.mp3",
     choices: [{ label: "ماء", picture: "water", correct: true }, { label: "منشفة", picture: "wrongToothbrush", correct: false }] },
-  { title: "أضع الصابون", question: "ماذا أضع على يديّ؟", picture: "soap", hint: "الصابون يساعد على تنظيف اليدين.",
+  { title: "أضع الصابون", question: "ماذا أضع على يديّ؟", picture: "soap", hint: "الصابون يساعد على تنظيف اليدين.", questionAudio: "q2-soap.mp3", hintAudio: "hint-2-soap.mp3",
     choices: [{ label: "صابون", picture: "soap", correct: true }, { label: "تراب", picture: "wrongDirtyHands", correct: false }] },
-  { title: "أفرك يديّ", question: "ماذا أفعل بالصابون؟", picture: "rub", hint: "أفرك راحتي يديّ معاً.",
+  { title: "أفرك يديّ", question: "ماذا أفعل بالصابون؟", picture: "rub", hint: "أفرك راحتي يديّ معاً.", questionAudio: "q3-scrub.mp3", hintAudio: "hint-3-scrub.mp3",
     choices: [{ label: "أفرك يديّ", picture: "rub", correct: true }, { label: "أجفف يديّ", picture: "wrongBall", correct: false }] },
-  { title: "أشطف يديّ", question: "كيف أزيل الصابون؟", picture: "rinse", hint: "أستخدم الماء لإزالة الصابون.",
+  { title: "أشطف يديّ", question: "كيف أزيل الصابون؟", picture: "rinse", hint: "أستخدم الماء لإزالة الصابون.", questionAudio: "q4-rinse.mp3", hintAudio: "hint-4-rinse.mp3",
     choices: [{ label: "ماء", picture: "rinse", correct: true }, { label: "صابون أكثر", picture: "wrongToothbrush", correct: false }] },
-  { title: "أجفف يديّ", question: "بماذا أجفف يديّ؟", picture: "towel", hint: "المنشفة النظيفة تجفف يديّ.",
+  { title: "أجفف يديّ", question: "بماذا أجفف يديّ؟", picture: "towel", hint: "المنشفة النظيفة تجفف يديّ.", questionAudio: "q5-dry.mp3", hintAudio: "hint-5-dry.mp3",
     choices: [{ label: "منشفة", picture: "towel", correct: true }, { label: "ماء", picture: "wrongDirtyHands", correct: false }] },
 ];
 
@@ -91,10 +91,10 @@ export function HandwashingActivityPage({ onHome }: HandwashingActivityPageProps
     if (choice.correct) {
       setStars((count) => count + 1);
       setFeedback("success");
-      speak("أحسنت! إجابة صحيحة. نجمة جميلة لك.");
+      playHandwashingAudio("encouragement-correct.mp3", "أحسنت! إجابة صحيحة. نجمة جميلة لك.");
     } else {
       setFeedback("hint");
-      speak("لا بأس. حاول مرة أخرى.");
+      playHandwashingAudio("hint-try-again.mp3", "لا بأس. حاول مرة أخرى.");
     }
   }
 
@@ -110,7 +110,7 @@ export function HandwashingActivityPage({ onHome }: HandwashingActivityPageProps
       <div className="handwash-complete__art"><img className="handwash-complete__image" src={imageUrl("complete-clean-hands.webp")} alt="يدان نظيفتان بعد غسل اليدين" /><span>🌟</span><span>👏</span><span>🌟</span></div>
       <p className="section-kicker">انتهى النشاط</p>
       <h1>أحسنت! يداك نظيفتان</h1>
-      <p className="handwash-complete__copy">تعلمت خطوات غسل اليدين كلها.</p>
+      <p className="handwash-complete__copy">تعلمت خطوات غسل اليدين كلها.</p><AudioButton text="أحسنت! يداك نظيفتان. تعلمت خطوات غسل اليدين كلها." audioFile="complete.mp3" label="استمع للتهنئة" />
       <StarReward count={stars} label={`${stars.toLocaleString("ar-EG")} نجوم`} />
       <div className="handwash-complete__actions">
         <BigButton onClick={replay} leadingIcon={<Icon name="sparkles" size={22} />}>العب مرة أخرى</BigButton>
@@ -123,7 +123,7 @@ export function HandwashingActivityPage({ onHome }: HandwashingActivityPageProps
     <section className="handwash-page">
       <button type="button" className="text-back-button" onClick={onHome}><Icon name="arrow-left" size={20} /> العودة للرئيسية</button>
       <header className="handwash-heading">
-        <div><p className="section-kicker">مهارات حياتية</p><h1>أتعلم غسل اليدين</h1><p>خطوة صغيرة، ويدان نظيفتان!</p></div>
+        <div><p className="section-kicker">مهارات حياتية</p><h1>أتعلم غسل اليدين</h1><p>خطوة صغيرة، ويدان نظيفتان!</p><AudioButton text="هيّا نغسل أيدينا. أين الماء؟" audioFile="intro.mp3" label="استمع للبداية" /></div>
         <StarReward count={stars} label={`${stars.toLocaleString("ar-EG")} نجوم`} />
       </header>
       <div className="handwash-progress" aria-label={`الخطوة ${(stepIndex + 1).toLocaleString("ar-EG")} من ${steps.length.toLocaleString("ar-EG")}`}>
@@ -136,7 +136,7 @@ export function HandwashingActivityPage({ onHome }: HandwashingActivityPageProps
           <span className="handwash-step-number">الخطوة { (stepIndex + 1).toLocaleString("ar-EG") }</span>
           <h2>{step.title}</h2>
           <p className="handwash-question">{step.question}</p>
-          <AudioButton text={step.question} label="استمع للسؤال" />
+          <AudioButton text={step.question} audioFile={step.questionAudio} label="أعد سماع السؤال" />
         </div>
       </article>
       <h2 className="handwash-choices-title">اختر الصورة الصحيحة</h2>
@@ -147,7 +147,7 @@ export function HandwashingActivityPage({ onHome }: HandwashingActivityPageProps
         </button>)}
       </div>
       {feedback === "success" ? <FeedbackMessage variant="success" title="أحسنت!">إجابة صحيحة. حصلت على نجمة ⭐</FeedbackMessage> : null}
-      {feedback === "hint" ? <FeedbackMessage variant="gentle" title="محاولة جميلة"> {step.hint} جرّب مرة أخرى، أنت تستطيع!</FeedbackMessage> : null}
+      {feedback === "hint" ? <FeedbackMessage variant="gentle" title="محاولة جميلة"> {step.hint} جرّب مرة أخرى، أنت تستطيع! <AudioButton text={`${step.hint} جرّب مرة أخرى، أنت تستطيع!`} audioFile={step.hintAudio} label="استمع للتلميح" /></FeedbackMessage> : null}
     </section>
   );
 }
