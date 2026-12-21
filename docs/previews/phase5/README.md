@@ -1,8 +1,8 @@
 # Phase 5 — AAC communication cards
 
-Captured in GitHub Actions with Playwright and Chromium. Temporary pictograms are shown until the user uploads the approved local images.
+Captured in GitHub Actions with Playwright and Chromium. The eight approved local WebP images are loaded from the production build using the configured Vite Base Path.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50810074109
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50812200321
 
 ## Tablet — 1024 × 768
 ![AAC tablet](aac-tablet.png)
@@ -13,7 +13,7 @@ GitHub Actions: https://github.com/malaktamersaid/special-education-platform/act
 ## Automated checks
 
 - Exactly eight communication cards are rendered in RTL.
-- Every card exposes its future local image path under the configured Vite Base Path.
+- All eight local WebP images load successfully from the production preview under the configured Vite Base Path (naturalWidth and naturalHeight greater than zero).
 - Selecting a card updates the visual pressed state and accessible status announcement.
 - Return-to-home navigation works.
 - Browser and Console errors: 0.
