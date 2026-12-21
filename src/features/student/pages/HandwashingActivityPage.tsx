@@ -5,32 +5,45 @@ import { FeedbackMessage } from "../../../components/ui/FeedbackMessage";
 import { Icon } from "../../../components/ui/Icon";
 import { StarReward } from "../../../components/ui/StarReward";
 
-type PictureKind = "water" | "soap" | "rub" | "rinse" | "towel" | "mud" | "dry";
+type PictureKind = "water" | "soap" | "rub" | "rinse" | "towel" | "wrongDirtyHands" | "wrongToothbrush" | "wrongBall";
 type Choice = { label: string; picture: PictureKind; correct: boolean };
 type Step = { title: string; question: string; picture: PictureKind; choices: [Choice, Choice]; hint: string };
 
 const steps: Step[] = [
   { title: "أبلل يديّ", question: "بماذا أبلل يديّ؟", picture: "water", hint: "ابحث عن الماء الجاري.",
-    choices: [{ label: "ماء", picture: "water", correct: true }, { label: "منشفة", picture: "towel", correct: false }] },
+    choices: [{ label: "ماء", picture: "water", correct: true }, { label: "منشفة", picture: "wrongToothbrush", correct: false }] },
   { title: "أضع الصابون", question: "ماذا أضع على يديّ؟", picture: "soap", hint: "الصابون يساعد على تنظيف اليدين.",
-    choices: [{ label: "صابون", picture: "soap", correct: true }, { label: "تراب", picture: "mud", correct: false }] },
+    choices: [{ label: "صابون", picture: "soap", correct: true }, { label: "تراب", picture: "wrongDirtyHands", correct: false }] },
   { title: "أفرك يديّ", question: "ماذا أفعل بالصابون؟", picture: "rub", hint: "أفرك راحتي يديّ معاً.",
-    choices: [{ label: "أفرك يديّ", picture: "rub", correct: true }, { label: "أجفف يديّ", picture: "towel", correct: false }] },
+    choices: [{ label: "أفرك يديّ", picture: "rub", correct: true }, { label: "أجفف يديّ", picture: "wrongBall", correct: false }] },
   { title: "أشطف يديّ", question: "كيف أزيل الصابون؟", picture: "rinse", hint: "أستخدم الماء لإزالة الصابون.",
-    choices: [{ label: "ماء", picture: "rinse", correct: true }, { label: "صابون أكثر", picture: "soap", correct: false }] },
+    choices: [{ label: "ماء", picture: "rinse", correct: true }, { label: "صابون أكثر", picture: "wrongToothbrush", correct: false }] },
   { title: "أجفف يديّ", question: "بماذا أجفف يديّ؟", picture: "towel", hint: "المنشفة النظيفة تجفف يديّ.",
-    choices: [{ label: "منشفة", picture: "towel", correct: true }, { label: "ماء", picture: "water", correct: false }] },
+    choices: [{ label: "منشفة", picture: "towel", correct: true }, { label: "ماء", picture: "wrongDirtyHands", correct: false }] },
 ];
 
+const pictureAssets: Record<PictureKind, { file: string; alt: string }> = {
+  water: { file: "step-1-wet.webp", alt: "يدان تحت الماء الجاري" },
+  soap: { file: "step-2-soap.webp", alt: "وضع الصابون على اليدين" },
+  rub: { file: "step-3-scrub.webp", alt: "فرك اليدين بالصابون" },
+  rinse: { file: "step-4-rinse.webp", alt: "شطف اليدين بالماء" },
+  towel: { file: "step-5-dry.webp", alt: "تجفيف اليدين بمنشفة" },
+  wrongDirtyHands: { file: "wrong-dirty-hands.webp", alt: "يدان متسختان" },
+  wrongToothbrush: { file: "wrong-toothbrush.webp", alt: "فرشاة أسنان" },
+  wrongBall: { file: "wrong-ball.webp", alt: "كرة" },
+};
+
+const imageUrl = (file: string) => `${import.meta.env.BASE_URL}assets/handwashing/${file}`;
+
 function Picture({ kind, large = false }: { kind: PictureKind; large?: boolean }) {
-  const stroke = "#56796B";
-  return <svg className={large ? "handwash-picture handwash-picture--large" : "handwash-choice-picture"} viewBox="0 0 180 140" role="img" aria-label={kind === "water" || kind === "rinse" ? "ماء جارٍ" : kind === "soap" ? "صابون" : kind === "rub" ? "يدان تتلامسان" : kind === "towel" || kind === "dry" ? "منشفة" : "تراب"}>
-    {(kind === "water" || kind === "rinse") && <><path d="M24 25h132M40 25v16m35-16v16m35-16v16m35-16v16" stroke="#789DB4" strokeWidth="8" strokeLinecap="round"/><path d="M40 53q-12 18 0 26q12-8 0-26m35 0q-12 18 0 26q12-8 0-26m35 0q-12 18 0 26q12-8 0-26m35 0q-12 18 0 26q12-8 0-26" fill="#B9DDED"/><path d="M35 98q55 22 110 0" fill="none" stroke="#789DB4" strokeWidth="7" strokeLinecap="round"/></>}
-    {kind === "soap" && <><rect x="40" y="46" width="100" height="72" rx="20" fill="#DDEBE3" stroke={stroke} strokeWidth="4"/><rect x="65" y="28" width="50" height="22" rx="8" fill="#B8D4C4" stroke={stroke} strokeWidth="4"/><path d="M65 80h50" stroke={stroke} strokeWidth="5" strokeLinecap="round"/><circle cx="90" cy="65" r="7" fill="#FFFFFF"/></>}
-    {kind === "rub" && <><path d="M28 94c-3-17 6-32 19-32l18 12V40c0-10 15-10 15 0v26V28c0-10 15-10 15 0v38V38c0-10 15-10 15 0v31l8-12c7-9 19-1 14 9l-16 29c-7 13-19 18-35 15l-31-6c-12-2-20-8-22-18z" fill="#F1CFB5" stroke="#9A705A" strokeWidth="3"/><path d="M40 20q15-14 30 0m35 0q15-14 30 0" fill="none" stroke="#8DB9A0" strokeWidth="5" strokeLinecap="round"/></>}
-    {kind === "towel" || kind === "dry" ? <><rect x="28" y="25" width="124" height="92" rx="15" fill="#E1EDF5" stroke="#789DB4" strokeWidth="4"/><path d="M48 44v54m22-54v54m22-54v54m22-54v54" stroke="#A7C4D7" strokeWidth="4" strokeLinecap="round"/><path d="M28 52h124" stroke="#789DB4" strokeWidth="3"/></> : null}
-    {kind === "mud" && <><path d="M20 100q25-30 48-7q24-35 49-5q24-25 43 4v30H20z" fill="#B99A79"/><circle cx="58" cy="80" r="8" fill="#9C7D60"/><circle cx="112" cy="83" r="6" fill="#9C7D60"/></>}
-  </svg>;
+  const asset = pictureAssets[kind];
+  return <img
+    className={large ? "handwash-picture handwash-picture--large" : "handwash-choice-picture"}
+    src={imageUrl(asset.file)}
+    alt={asset.alt}
+    loading="eager"
+    decoding="async"
+  />;
 }
 
 function speak(text: string) {
@@ -94,7 +107,7 @@ export function HandwashingActivityPage({ onHome }: HandwashingActivityPageProps
 
   if (completed) return (
     <section className="handwash-page handwash-complete" aria-live="polite">
-      <div className="handwash-complete__art"><span>🌟</span><span>👏</span><span>🌟</span></div>
+      <div className="handwash-complete__art"><img className="handwash-complete__image" src={imageUrl("complete-clean-hands.webp")} alt="يدان نظيفتان بعد غسل اليدين" /><span>🌟</span><span>👏</span><span>🌟</span></div>
       <p className="section-kicker">انتهى النشاط</p>
       <h1>أحسنت! يداك نظيفتان</h1>
       <p className="handwash-complete__copy">تعلمت خطوات غسل اليدين كلها.</p>
