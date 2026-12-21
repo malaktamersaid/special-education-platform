@@ -1,4 +1,4 @@
-# منصة التربية الخاصة
+# منصة سِناد التعليمية
 
 منصة تعليمية عربية لطلاب مدارس التربية الفكرية، بواجهة RTL مبسطة.
 
@@ -8,6 +8,17 @@
 - Vite
 - Tailwind CSS v4
 - Noto Sans Arabic عبر حزمة محلية من Fontsource (ترخيص SIL OFL 1.1)
+
+## النشر على GitHub Pages
+
+يتم بناء المشروع ونشر مجلد `dist` تلقائياً عبر GitHub Actions عند كل Push إلى `main`.
+
+- Base Path: `/special-education-platform/`
+- Build Command: `npm run build`
+- Output Directory: `dist`
+- يتضمن النشر `404.html` كنسخة احتياطية من `index.html` لدعم تحديث صفحات SPA، وملف `.nojekyll` لتعطيل معالجة Jekyll.
+
+رابط الموقع: https://malaktamersaid.github.io/special-education-platform/
 
 ## تشغيل المعاينة محلياً
 
