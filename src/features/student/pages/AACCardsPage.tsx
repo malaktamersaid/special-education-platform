@@ -5,21 +5,20 @@ type AACCard = {
   id: string;
   label: string;
   speech: string;
-  pictogram: string;
   tone: string;
   imageFile: string;
   description: string;
 };
 
 const cards: AACCard[] = [
-  { id: "want-water", label: "أريد ماء", speech: "أريد ماء", pictogram: "💧", tone: "blue", imageFile: "want-water.webp", description: "كوب ماء" },
-  { id: "want-food", label: "أريد أن آكل", speech: "أريد أن آكل", pictogram: "🍽️", tone: "peach", imageFile: "want-food.webp", description: "طبق طعام" },
-  { id: "toilet", label: "أريد الحمام", speech: "أريد الحمام", pictogram: "🚻", tone: "mint", imageFile: "toilet.webp", description: "رمز الحمام" },
-  { id: "help", label: "أحتاج مساعدة", speech: "أحتاج مساعدة", pictogram: "🤝", tone: "yellow", imageFile: "help.webp", description: "شخصان يتعاونان" },
-  { id: "happy", label: "أنا سعيد", speech: "أنا سعيد", pictogram: "😊", tone: "yellow", imageFile: "happy.webp", description: "وجه سعيد" },
-  { id: "tired", label: "أنا متعب", speech: "أنا متعب", pictogram: "😴", tone: "purple", imageFile: "tired.webp", description: "وجه متعب" },
-  { id: "yes", label: "نعم", speech: "نعم", pictogram: "👍", tone: "mint", imageFile: "yes.webp", description: "إشارة نعم" },
-  { id: "no", label: "لا", speech: "لا", pictogram: "🙅", tone: "peach", imageFile: "no.webp", description: "إشارة لا" },
+  { id: "want-water", label: "أريد ماء", speech: "أريد ماء", tone: "blue", imageFile: "want-water.webp", description: "كوب ماء" },
+  { id: "want-food", label: "أريد أن آكل", speech: "أريد أن آكل", tone: "peach", imageFile: "want-food.webp", description: "طبق طعام" },
+  { id: "toilet", label: "أريد الحمام", speech: "أريد الحمام", tone: "mint", imageFile: "toilet.webp", description: "رمز الحمام" },
+  { id: "help", label: "أحتاج مساعدة", speech: "أحتاج مساعدة", tone: "yellow", imageFile: "help.webp", description: "شخصان يتعاونان" },
+  { id: "happy", label: "أنا سعيد", speech: "أنا سعيد", tone: "yellow", imageFile: "happy.webp", description: "وجه سعيد" },
+  { id: "tired", label: "أنا متعب", speech: "أنا متعب", tone: "purple", imageFile: "tired.webp", description: "وجه متعب" },
+  { id: "yes", label: "نعم", speech: "نعم", tone: "mint", imageFile: "yes.webp", description: "إشارة نعم" },
+  { id: "no", label: "لا", speech: "لا", tone: "peach", imageFile: "no.webp", description: "إشارة لا" },
 ];
 
 interface AACCardsPageProps {
@@ -75,7 +74,11 @@ export function AACCardsPage({ onHome }: AACCardsPageProps) {
             onClick={() => selectCard(card)}
           >
             <span className="aac-card__picture" role="img" aria-label={card.description}>
-              <span aria-hidden="true">{card.pictogram}</span>
+              <img
+                src={`${import.meta.env.BASE_URL}assets/aac/${card.imageFile}`}
+                alt=""
+                draggable={false}
+              />
             </span>
             <strong>{card.label}</strong>
           </button>
