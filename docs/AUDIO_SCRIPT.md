@@ -27,3 +27,15 @@
 
 ### الإتمام
 - `complete.mp3` — أحسنت! يداك نظيفتان. تعلمت خطوات غسل اليدين كلها.
+
+
+## بطاقات التواصل AAC
+
+- `aac-want-water.mp3` — أريد ماء
+- `aac-want-food.mp3` — أريد أن آكل
+- `aac-toilet.mp3` — أريد الحمام
+- `aac-help.mp3` — أحتاج مساعدة
+- `aac-happy.mp3` — أنا سعيد
+- `aac-tired.mp3` — أنا متعب
+- `aac-yes.mp3` — نعم
+- `aac-no.mp3` — لا
