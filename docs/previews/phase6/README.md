@@ -2,7 +2,7 @@
 
 Captured in GitHub Actions with Playwright and Chromium from the production build.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50818064739
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/50824728963
 
 ## Tablet — 1024 × 768
 
@@ -37,6 +37,6 @@ GitHub Actions: https://github.com/malaktamersaid/special-education-platform/act
 - Exactly two choices per step; Arabic letter forms are rendered as text.
 - Wrong choices show a gentle hint and allow retry without losing stars.
 - Three correct answers complete the activity with three stars.
-- Existing handwashing ball WebP is reused; lion path is reserved for public/assets/arabic/alf/lion.webp and currently displays a temporary placeholder until upload.
+- Lion WebP is rendered and verified as loaded from public/assets/arabic/alf/lion.webp under the GitHub Pages Base Path; the existing handwashing ball WebP is reused.
 - Result is saved in localStorage under sinad.alf.lastResult.
 - Browser and Console errors: 0.
