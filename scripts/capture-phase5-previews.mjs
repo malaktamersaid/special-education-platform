@@ -32,6 +32,18 @@ async function capture(browser, viewport, fileName) {
   if (direction !== "rtl") throw new Error("AAC screen direction must be RTL.");
   const basePaths = await page.locator(".aac-card").evaluateAll((items) => items.map((item) => item.getAttribute("data-image-path")));
   if (basePaths.some((item) => !item?.startsWith(`${basePath}assets/aac/`))) throw new Error("AAC image paths do not respect the Vite base path.");
+  await page.waitForFunction(() => {
+    const images = Array.from(document.querySelectorAll(".aac-card__picture img"));
+    return images.length === 8 && images.every((image) => image.complete && image.naturalWidth > 0 && image.naturalHeight > 0);
+  }, { timeout: 15000 });
+  const loadedImages = await page.locator(".aac-card__picture img").evaluateAll((images) => images.map((image) => ({
+    src: image.currentSrc,
+    width: image.naturalWidth,
+    height: image.naturalHeight
+  })));
+  if (loadedImages.length !== 8 || loadedImages.some((image) => !image.src.startsWith(`${basePath}assets/aac/`) || image.width === 0 || image.height === 0)) {
+    throw new Error("One or more AAC production images failed to load from the configured Base Path.");
+  }
   await page.screenshot({ path: path.join(output, fileName), fullPage: true, animations: "disabled" });
 
   await page.locator('[data-card-id="want-water"]').click();
@@ -58,13 +70,13 @@ try {
   const runUrl = runId === "local" ? "not available outside GitHub Actions" : `https://github.com/${repository}/actions/runs/${runId}`;
   const gallery = [
     "# Phase 5 — AAC communication cards", "",
-    "Captured in GitHub Actions with Playwright and Chromium. Temporary pictograms are shown until the user uploads the approved local images.", "",
+    "Captured in GitHub Actions with Playwright and Chromium. The eight approved local WebP images are loaded from the production build using the configured Vite Base Path.", "",
     `GitHub Actions: ${runUrl}`, "",
     "## Tablet — 1024 × 768", "![AAC tablet](aac-tablet.png)", "",
     "## Mobile — 390 × 844", "![AAC mobile](aac-mobile.png)", "",
     "## Automated checks", "",
     "- Exactly eight communication cards are rendered in RTL.",
-    "- Every card exposes its future local image path under the configured Vite Base Path.",
+    "- All eight local WebP images load successfully from the production preview under the configured Vite Base Path (naturalWidth and naturalHeight greater than zero).",
     "- Selecting a card updates the visual pressed state and accessible status announcement.",
     "- Return-to-home navigation works.",
     `- Browser and Console errors: ${errors.length}.`, ""
