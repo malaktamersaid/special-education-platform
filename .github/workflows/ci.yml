@@ -1,4 +1,4 @@
-name: CI and Phase 3 UI previews
+name: CI and UI previews
 
 on:
   push:
@@ -50,12 +50,17 @@ jobs:
       - name: Capture tablet and mobile UI previews
         run: npm run previews:phase3
 
+      - name: Capture handwashing activity tablet and mobile previews
+        run: npm run previews:phase4
+
       - name: Archive screenshots for visual inspection
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: phase3-ui-previews
-          path: docs/previews/phase3/
+          name: phase4-ui-previews
+          path: |
+            docs/previews/phase3/
+            docs/previews/phase4/
           if-no-files-found: warn
           retention-days: 14
 
@@ -63,7 +68,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/previews/phase3 docs/PROJECT_STATE.md
+          git add docs/previews/phase3 docs/previews/phase4 docs/PROJECT_STATE.md
           if ! git diff --cached --quiet; then
             git commit -m "docs: add phase 3 UI screenshots [skip ci]"
             git push origin HEAD:main
