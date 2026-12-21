@@ -1,6 +1,6 @@
 # Phase 4 — Handwashing activity previews
 
-Original in-repository SVG illustrations; no external image assets.
+Approved user-provided WebP illustrations stored locally in `public/assets/handwashing/`; no external image URLs.
 
 GitHub Actions run: https://github.com/malaktamersaid/special-education-platform/actions/runs/50804429841
 
@@ -22,6 +22,8 @@ GitHub Actions run: https://github.com/malaktamersaid/special-education-platform
 
 ## Automated checks
 
+- All nine expected local WebP assets render successfully across the five steps and completion screen.
+- Images load from the configured `/special-education-platform/` Base Path.
 - Exactly two picture choices per step.
 - All five correct choices complete the activity and award five stars.
 - Result persisted to localStorage with five stars and five steps.
