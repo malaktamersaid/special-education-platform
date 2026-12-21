@@ -12,7 +12,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "previews:phase3": "node scripts/capture-phase3-previews.mjs"
+    "previews:phase3": "node scripts/capture-phase3-previews.mjs",
+    "previews:phase4": "node scripts/capture-phase4-previews.mjs"
   },
   "dependencies": {
     "@fontsource/noto-sans-arabic": "5.3.1",
