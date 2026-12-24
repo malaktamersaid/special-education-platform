@@ -70,11 +70,8 @@
 - النتيجة تحفظ في `sinad.math.one.lastResult`.
 - النطق مؤقت عبر Web Speech API؛ أضيفت تسع عبارات إلى سجل الصوت.
 - رقم ١ اختيار مؤقت حتى مراجعة توزيع المنهج الرسمي.
-- ملفا الصور المطلوبان بالاسم والمسار الدقيق:
-  - `public/assets/math/one/one-apple.webp`
-  - `public/assets/math/one/three-apples.webp`
-- مجلد الرفع: https://github.com/malaktamersaid/special-education-platform/tree/main/public/assets/math/one
-- إلى أن تُرفع الصورتان وتُربطا، تظهر رموز تفاح مؤقتة في موضعيهما.
+- رفع المستخدم الصورتين `public/assets/math/one/one-apple.webp` و`public/assets/math/one/three-apples.webp` إلى `main`؛ الصورتان مربوطتان فعلياً بخيارات الإجابة، وصورة التفاحة الواحدة مستخدمة أيضاً في الرسم الكبير للخطوة الثانية.
+- تحقق Playwright من تحميل الصورتين فعلياً بأبعاد طبيعية غير صفرية تحت GitHub Pages Base Path.
 - معاينات التابلت والموبايل: [معرض المرحلة السابعة](previews/phase7/README.md).
 
 ## الأصول والصوت
@@ -93,8 +90,8 @@
 
 ## التحقق والنشر — المرحلة السابعة
 - PR #2 مدمج: https://github.com/malaktamersaid/special-education-platform/pull/2
-- CI + TypeScript + production build + Playwright: [run 51647503739](https://github.com/malaktamersaid/special-education-platform/actions/runs/51647503739) — نجاح.
-- GitHub Pages: [run 51647503745](https://github.com/malaktamersaid/special-education-platform/actions/runs/51647503745) — نجاح.
-- Playwright التقط خطوات النشاط الثلاث وشاشة الإتمام على تابلت 1024×768 وموبايل 390×844؛ أخطاء المتصفح وConsole: صفر.
+- CI + TypeScript + production build + Playwright: [run 51649642784](https://github.com/malaktamersaid/special-education-platform/actions/runs/51649642784) — نجاح.
+- GitHub Pages: [run 51649642828](https://github.com/malaktamersaid/special-education-platform/actions/runs/51649642828) — نجاح.
+- Playwright تحقق من تحميل صورتي التفاح بأبعاد فعلية غير صفرية، والتقط الخطوات الثلاث وشاشة الإتمام على تابلت 1024×768 وموبايل 390×844؛ أخطاء المتصفح وConsole: صفر.
 - لقطات المرحلة السابعة محفوظة في `docs/previews/phase7/`.
 - توليد المعاينات لا يعدل هذا الملف؛ تتم إدارة حالة المشروع هنا فقط لتجنب تكرار توثيق قديم أو متعارض.
