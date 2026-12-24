@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { chromium } from "playwright";
@@ -60,14 +60,5 @@ try {
  const runUrl = runId === "local" ? "not available outside GitHub Actions" : "https://github.com/" + repository + "/actions/runs/" + runId;
  const gallery = ["# Phase 6 — Arabic letter Alif activity", "", "Captured in GitHub Actions with Playwright and Chromium from the production build.", "", "GitHub Actions: " + runUrl, "", "## Tablet — 1024 × 768", "", "### Step 1", "![Alif step 1 tablet](alf-step1-tablet.png)", "", "### Step 2", "![Alif step 2 tablet](alf-step2-tablet.png)", "", "### Step 3", "![Alif step 3 tablet](alf-step3-tablet.png)", "", "### Completion", "![Alif completion tablet](alf-complete-tablet.png)", "", "## Mobile — 390 × 844", "", "### Step 1", "![Alif step 1 mobile](alf-step1-mobile.png)", "", "### Step 2", "![Alif step 2 mobile](alf-step2-mobile.png)", "", "### Step 3", "![Alif step 3 mobile](alf-step3-mobile.png)", "", "### Completion", "![Alif completion mobile](alf-complete-mobile.png)", "", "## Automated checks", "", "- Exactly two choices per step; Arabic letter forms are rendered as text.", "- Wrong choices show a gentle hint and allow retry without losing stars.", "- Three correct answers complete the activity with three stars.", "- Lion WebP is rendered and verified as loaded from public/assets/arabic/alf/lion.webp under the GitHub Pages Base Path; the existing handwashing ball WebP is reused.", "- Result is saved in localStorage under sinad.alf.lastResult.", "- Browser and Console errors: " + errors.length + ".", ""].join("\n");
  await writeFile(path.join(output, "README.md"), gallery, "utf8");
- const statePath = path.resolve("docs/PROJECT_STATE.md");
- let state = await readFile(statePath, "utf8");
- state = state.replace(/^## المرحلة الحالية\n.*$/m, "## المرحلة الحالية\nالمرحلة السادسة – نشاط حرف الألف: التنفيذ والاختبارات الآلية واللقطات جاهزة للمراجعة؛ حرف الألف اختيار تجريبي مؤقت حتى مراجعة توزيع المنهج الرسمي.");
- const marker = "\n## المرحلة السادسة — نشاط حرف الألف\n";
- const section = ["## المرحلة السادسة — نشاط حرف الألف", "- رُبطت بطاقة «لغة عربية» بالنشاط: https://malaktamersaid.github.io/special-education-platform/#/activities/arabic/alf", "- ثلاث خطوات: تمييز «أ» نصياً، اختيار «أسد» من «كرة»، ثم تمييز الحرف بترتيب مختلف. الحروف نصوص كبيرة وليست صوراً.", "- يعيد النشاط استخدام آلية الاختيارين والتشجيع والتلميح والنجوم والإتمام في نشاط غسل اليدين؛ النطق مؤقتاً عبر Web Speech API.", "- تُحفظ النتيجة في localStorage بالمفتاح sinad.alf.lastResult فقط.", "- صورة الأسد `public/assets/arabic/alf/lion.webp` مرفوعة ومربوطة بعنصر صورة فعلي؛ يختبر Playwright تحميلها الكامل (`naturalWidth` و`naturalHeight`) عبر Base Path. صورة الكرة يعاد استخدامها من `public/assets/handwashing/wrong-ball.webp` دون نسخ.", "- حرف الألف اختيار مؤقت ولا يمثل اعتماداً للمنهج حتى مراجعة التوزيع الرسمي.", "- عبارات النشاط وأسماء التسجيلات في docs/AUDIO_SCRIPT.md.", "- لقطات Playwright للتابلت 1024×768 والموبايل 390×844: [معرض المرحلة السادسة](previews/phase6/README.md).", "- GitHub Actions: " + runUrl + ".", "- أخطاء المتصفح وConsole: " + errors.length + ".", "- لا Firebase ولا أنشطة إضافية."].join("\n");
- const existing = state.indexOf(marker);
- if (existing >= 0) { const next = state.indexOf("\n## ", existing + marker.length); state = state.slice(0, existing + 1) + section + "\n" + (next >= 0 ? state.slice(next + 1) : ""); }
- else state += "\n\n" + section + "\n";
- await writeFile(statePath, state, "utf8");
  console.log(JSON.stringify({ runUrl, errors: errors.length }, null, 2));
 } finally { if (browser) await browser.close(); server.kill("SIGTERM"); }
