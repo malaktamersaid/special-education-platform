@@ -5,6 +5,7 @@ import { StudentHomePage } from "../features/student/pages/StudentHomePage";
 import { HandwashingActivityPage } from "../features/student/pages/HandwashingActivityPage";
 import { AACCardsPage } from "../features/student/pages/AACCardsPage";
 import { ArabicAlifActivityPage } from "../features/student/pages/ArabicAlifActivityPage";
+import { ArabicBaActivityPage } from "../features/student/pages/ArabicBaActivityPage";
 import { MathOneActivityPage } from "../features/student/pages/MathOneActivityPage";
 import { StudentPickerPage } from "../features/student-access/StudentPickerPage";
 import { StudentUnlockPage } from "../features/student-access/StudentUnlockPage";
@@ -26,9 +27,9 @@ const previewScreens: { id: DemoScreen; label: string }[] = [
 ];
 
 function App() {
-  const [screen, setScreen] = useState<DemoScreen | "handwashing" | "aac" | "arabic-alf" | "math-one">(() => window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/math/one" ? "math-one" : "adult-login");
+  const [screen, setScreen] = useState<DemoScreen | "handwashing" | "aac" | "arabic-alf" | "math-one" | "arabic-ba">(() => window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/arabic/ba" ? "arabic-ba" : window.location.hash === "#/activities/math/one" ? "math-one" : "adult-login");
   useEffect(() => {
-    const syncRoute = () => setScreen(window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/math/one" ? "math-one" : screen === "handwashing" || screen === "aac" || screen === "arabic-alf" || screen === "math-one" ? "student-home" : screen);
+    const syncRoute = () => setScreen(window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/arabic/ba" ? "arabic-ba" : window.location.hash === "#/activities/math/one" ? "math-one" : screen === "handwashing" || screen === "aac" || screen === "arabic-alf" || screen === "arabic-ba" || screen === "math-one" ? "student-home" : screen);
     window.addEventListener("hashchange", syncRoute);
     return () => window.removeEventListener("hashchange", syncRoute);
   }, [screen]);
@@ -36,6 +37,7 @@ function App() {
   function openAAC() { window.location.hash = "/aac"; }
   function openArabicAlif() { window.location.hash = "/activities/arabic/alf"; }
   function openMathOne() { window.location.hash = "/activities/math/one"; }
+  function openArabicBa() { window.location.hash = "/activities/arabic/ba"; }
   function returnHome() { window.location.hash = ""; setScreen("student-home"); }
   const [adultRole, setAdultRole] = useState<AdultRole>("teacher");
   const [selectedStudentId, setSelectedStudentId] = useState(demoStudents[0].id);
@@ -78,6 +80,7 @@ function App() {
         {screen === "handwashing" ? <HandwashingActivityPage onHome={returnHome} /> : null}
         {screen === "aac" ? <AACCardsPage onHome={returnHome} /> : null}
         {screen === "arabic-alf" ? <ArabicAlifActivityPage onHome={returnHome} /> : null}
+        {screen === "arabic-ba" ? <ArabicBaActivityPage onHome={returnHome} /> : null}
         {screen === "math-one" ? <MathOneActivityPage onHome={returnHome} /> : null}
         {screen === "adult-dashboard" ? <AdultDashboardPage role={adultRole} onRoleChange={setAdultRole} onExit={() => setScreen("adult-login")} /> : null}
       </main>
