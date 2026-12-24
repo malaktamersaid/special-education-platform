@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { chromium } from "playwright";
@@ -82,36 +82,6 @@ try {
     `- Browser and Console errors: ${errors.length}.`, ""
   ].join("\n");
   await writeFile(path.join(output, "README.md"), gallery, "utf8");
-
-  const statePath = path.resolve("docs/PROJECT_STATE.md");
-  let state = await readFile(statePath, "utf8");
-  state = state.replace(
-    "المرحلة الخامسة – بطاقات التواصل AAC: الصور المحلية الثماني معتمدة ومربوطة بالشاشة؛ تحقق Playwright من تحميلها في معاينة الإنتاج ولقطات التابلت والموبايل قيد التحديث عبر GitHub Actions.",
-    "المرحلة الخامسة – بطاقات التواصل AAC: الصور المحلية الثماني معتمدة ومربوطة بالشاشة؛ تحميلها في معاينة الإنتاج ولقطات التابلت والموبايل اجتازت Playwright، والنشر على GitHub Pages ناجح."
-  );
-  const phaseSection = [
-    "## المرحلة الخامسة — بطاقات التواصل AAC",
-    "- أضيف قسم مستقل لبطاقات التواصل الثماني: أريد ماء، أريد أن آكل، أريد الحمام، أحتاج مساعدة، أنا سعيد، أنا متعب، نعم، لا.",
-    "- لا توجد إجابات صحيحة أو خاطئة أو نجوم أو تقييم أو حفظ نتائج؛ الضغط ينطق العبارة عبر Web Speech API مؤقتاً ويبرز البطاقة لحظياً.",
-    "- استُبدلت الرموز المؤقتة بالصور المحلية الثماني التي رفعها المستخدم إلى `public/assets/aac/`: `want-water.webp`, `want-food.webp`, `toilet.webp`, `help.webp`, `happy.webp`, `tired.webp`, `yes.webp`, `no.webp`؛ تم التحقق من وجودها وتحميلها فعلياً في معاينة الإنتاج مع Vite Base Path.",
-    "- أضيفت العبارات الثماني وأسماء ملفات التسجيل المقترحة إلى `docs/AUDIO_SCRIPT.md`.",
-    "- لقطات Playwright: [معرض المرحلة الخامسة](previews/phase5/README.md)؛ تابلت 1024×768 وموبايل 390×844.",
-    `- GitHub Actions: ${runUrl}.`,
-    `- أخطاء المتصفح وConsole: ${errors.length}.`,
-    "- رابط الشاشة المباشر: https://malaktamersaid.github.io/special-education-platform/#/aac",
-    "- لا Firebase ولا أنشطة إضافية.",
-    "- اعتمد المستخدم المرحلة الخامسة بعد تركيب صور بطاقات التواصل الثماني."
-  ].join("\n");
-  const phaseMarker = "\n## المرحلة الخامسة — بطاقات التواصل AAC\n";
-  const existingPhase = state.indexOf(phaseMarker);
-  if (existingPhase >= 0) {
-    const nextSection = state.indexOf("\n## ", existingPhase + phaseMarker.length);
-    state = state.slice(0, existingPhase + 1) + phaseSection + "\n" +
-      (nextSection >= 0 ? state.slice(nextSection + 1) : "");
-  } else {
-    state += "\n\n" + phaseSection + "\n";
-  }
-  await writeFile(statePath, state, "utf8");
   console.log(JSON.stringify({ runUrl, errors }, null, 2));
 } finally {
   if (browser) await browser.close();
