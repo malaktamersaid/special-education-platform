@@ -2,7 +2,7 @@
 
 Captured in GitHub Actions with Playwright and Chromium from the production build.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/51647912265
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/51649642784
 
 ## Tablet — 1024 × 768
 
@@ -37,6 +37,6 @@ GitHub Actions: https://github.com/malaktamersaid/special-education-platform/act
 - Exactly two choices per step; Arabic-Indic digits are rendered as large text.
 - Wrong choices show a gentle hint and allow retry without losing stars.
 - Three correct answers complete the activity with three stars.
-- Apple image upload paths are present under the GitHub Pages Base Path; temporary emoji fallbacks are shown until both user-provided WebP files are uploaded.
+- Both user-provided apple WebP files load with non-zero natural dimensions in the production preview under the GitHub Pages Base Path; the large step illustration also uses the single-apple image.
 - Result is saved in localStorage under sinad.math.one.lastResult.
 - Browser and Console errors: 0.
