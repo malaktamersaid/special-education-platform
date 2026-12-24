@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { mkdir, writeFile, readFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { chromium } from "playwright";
@@ -284,41 +284,6 @@ try {
   ].join("\n");
 
   await writeFile(path.join(outputDirectory, "README.md"), gallery, "utf8");
-
-  const statePath = path.resolve("docs/PROJECT_STATE.md");
-  let state = await readFile(statePath, "utf8");
-  const stateSection = [
-    "## طريقة المعاينة",
-    "- تُنتج اللقطات تلقائياً داخل GitHub Actions باستخدام Playwright وChromium؛ لا يلزم تشغيل أوامر على جهاز المستخدم.",
-    "- لا يحتاج هذا المسار إلى نشر الموقع علناً أو إعداد Firebase.",
-    "- الصور محفوظة في docs/previews/phase3/ ويعرضها [معرض المعاينة](previews/phase3/README.md) مباشرة على GitHub.",
-    "",
-    "## لقطات المرحلة الثالثة — Playwright",
-    `- التشغيل: [GitHub Actions ${runId}](${runUrl}).`,
-    "- مقاس التابلت: 1024 × 768؛ مقاس الموبايل: 390 × 844؛ جميع الصور لقطات صفحة كاملة.",
-    ...fileGroups.flatMap((group) => [
-      `- ${group.heading}:`,
-      ...group.files.map(([file, title]) =>
-        `  - [${title}](previews/phase3/${file})`),
-    ]),
-    `- أخطاء الصفحة في المتصفح: ${pageErrors.length}؛ أخطاء Console: ${consoleErrors.length}.`,
-    warningLines.length
-      ? `- ملاحظات فحص التخطيط الآلي:\n${warningLines.map((line) => `  ${line}`).join("\n")}`
-      : "- فحص التخطيط الآلي: لم يرصد تجاوزاً أفقياً أو نصاً مقصوصاً أو عناصر خارج إطار العرض.",
-    "- تعديلات المراجعة: شبكة الطالب ٢×٢، رسومات محسوسة أصلية، رأس مختصر للنجوم والتقدم، لوحة PIN مرئية، واختيار الطالب بلمسة واحدة.",
-    "- نظام الأرقام المعروض: الأرقام العربية الهندية (٠١٢٣٤٥٦٧٨٩) لاتساقها مع اتجاه الواجهة العربية ووضوحها للطفل؛ تُحوّل قيمة PIN داخلياً إلى الصيغة القياسية للتحقق التجريبي.",
-    "- المراجعة البصرية النهائية واعتماد المرحلة ما زالا بانتظار المستخدم.",
-    "",
-  ].join("\n");
-
-  if (state.includes("## طريقة المعاينة")) {
-    state = state.replace(/## طريقة المعاينة[\s\S]*?(?=## المشكلات المفتوحة)/, `${stateSection}\n`);
-  } else if (state.includes("## المشكلات المفتوحة")) {
-    state = state.replace("## المشكلات المفتوحة", `${stateSection}\n## المشكلات المفتوحة`);
-  } else {
-    state += `\n${stateSection}`;
-  }
-  await writeFile(statePath, state, "utf8");
 
   console.log(`Captured ${fileGroups.reduce((count, group) => count + group.files.length, 0)} screenshots.`);
   console.log(JSON.stringify({ runUrl, diagnostics, pageErrors, consoleErrors }, null, 2));
