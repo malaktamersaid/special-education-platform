@@ -44,7 +44,7 @@ export function ArabicBaActivityPage({ onHome }: ArabicBaActivityPageProps) {
     const timer = window.setTimeout(() => {
       if (stepIndex === steps.length - 1) {
         setCompleted(true);
-        try { window.localStorage.setItem("sinad.alf.ba.lastResult", JSON.stringify({ activityId: "arabic-ba", stars: stars + 1, totalSteps: steps.length, completedAt: new Date().toISOString() })); } catch { /* Storage may be unavailable. */ }
+        try { window.localStorage.setItem("sinad.alf.ba.lastResult", JSON.stringify({ activityId: "arabic-ba", stars, totalSteps: steps.length, completedAt: new Date().toISOString() })); } catch { /* Storage may be unavailable. */ }
       } else { setStepIndex((current) => current + 1); setFeedback(null); }
     }, 1250);
     return () => window.clearTimeout(timer);
