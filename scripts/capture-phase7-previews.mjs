@@ -28,9 +28,12 @@ async function capture(browser, viewport, suffix) {
   await page.locator('[data-choice-id="one-first"]').click();
   await page.waitForFunction(() => document.querySelector(".math-one-page")?.getAttribute("data-step-index") === "1");
   if (await page.locator(".math-one-choice").count() !== 2) throw new Error("Apple step must show two image choices.");
-  const paths = await page.locator(".math-one-choice [data-image-path]").evaluateAll((items) => items.map((el) => el.getAttribute("data-image-path")));
-  if (!paths.some((p) => p?.startsWith(basePath + "assets/math/one/one-apple.webp"))) throw new Error("One-apple image path missing.");
-  if (!paths.some((p) => p?.startsWith(basePath + "assets/math/one/three-apples.webp"))) throw new Error("Three-apples image path missing.");
+  const imageStatus = await page.locator(".math-one-choice img[data-image-path]").evaluateAll((items) => items.map((img) => ({ src: img.getAttribute("src"), complete: img.complete, naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight })));
+  if (imageStatus.length !== 2 || imageStatus.some((img) => !img.complete || img.naturalWidth === 0 || img.naturalHeight === 0)) throw new Error("Both uploaded apple WebP images must load in the production preview.");
+  if (!imageStatus.some((img) => img.src?.startsWith(basePath + "assets/math/one/one-apple.webp"))) throw new Error("One-apple image path missing.");
+  if (!imageStatus.some((img) => img.src?.startsWith(basePath + "assets/math/one/three-apples.webp"))) throw new Error("Three-apples image path missing.");
+  const heroImage = await page.locator(".math-one-step-apple").evaluate((img) => ({ complete: img.complete, naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight, src: img.getAttribute("src") }));
+  if (!heroImage.complete || heroImage.naturalWidth === 0 || heroImage.naturalHeight === 0 || !heroImage.src?.startsWith(basePath + "assets/math/one/one-apple.webp")) throw new Error("The large single-apple image must load under the GitHub Pages Base Path.");
   await page.screenshot({ path: path.join(output, "math-one-step2-" + suffix + ".png"), fullPage: true, animations: "disabled" });
   await page.locator('[data-choice-id="three-apples"]').click(); await page.locator(".feedback-message--gentle").waitFor();
   await page.locator('[data-choice-id="one-apple"]').click();
