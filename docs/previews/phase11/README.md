@@ -2,7 +2,7 @@
 
 Captured from the production build using Playwright and Chromium.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/51699341417
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/51699756489
 
 ## Life skills picker
 
@@ -34,5 +34,5 @@ GitHub Actions: https://github.com/malaktamersaid/special-education-platform/act
 - The four steps appear in the requested order, each with exactly two choices.
 - Wrong answer shows a gentle hint and permits retry; correct answers award four stars and save to sinad.teeth.lastResult.
 - All four image paths use /special-education-platform/assets/teeth/ and temporary fallbacks remain visible until each file loads.
-- After the user uploads all four WebP files, this same test verifies each loaded image hides its fallback.
+- If no image files have been uploaded yet, temporary fallbacks are verified; if any image is present, all four must load successfully and hide their fallbacks.
 - Browser/Console errors: 0.
