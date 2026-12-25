@@ -54,6 +54,7 @@ async function runViewport(browser, viewport, suffix) {
   await activity.waitFor();
   if (!page.url().endsWith("#/activities/teeth")) throw new Error("Teeth card did not open the teeth brushing activity.");
   const allSeen = new Set();
+  const loadedSeen = new Set();
   for (let index = 0; index < steps.length; index++) {
     if (await page.locator(".teeth-choice").count() !== 2) throw new Error("Each teeth step must show exactly two choices.");
     if (await page.locator(".teeth-page").getAttribute("data-step-index") !== String(index)) throw new Error("Unexpected teeth activity step order.");
@@ -61,7 +62,7 @@ async function runViewport(browser, viewport, suffix) {
     const expectedOrder = [["toothpaste", "rinsing"], ["smile", "brushing"], ["rinsing", "toothpaste"], ["brushing", "smile"]][index];
     if (JSON.stringify(choiceOrder) !== JSON.stringify(expectedOrder)) throw new Error("Distractor source or choice order changed at step " + (index + 1) + ".");
     const currentImages = await checkImages(page);
-    currentImages.forEach((item) => allSeen.add(item.file));
+    currentImages.forEach((item) => { allSeen.add(item.file); if (item.loaded) loadedSeen.add(item.file); });
     await page.screenshot({ path: path.join(output, "teeth-step-" + (index + 1) + "-" + suffix + ".png"), fullPage: true, animations: "disabled" });
     if (index === 0) {
       await page.locator('[data-choice-id="rinsing"]').click();
@@ -77,7 +78,7 @@ async function runViewport(browser, viewport, suffix) {
   if (!stored || stored.stars !== 4 || stored.totalSteps !== 4) throw new Error("Four-star teeth result was not saved with its independent key.");
   await page.screenshot({ path: path.join(output, "teeth-complete-" + suffix + ".png"), fullPage: true, animations: "disabled" });
   await page.close();
-  return [...allSeen];
+  return { seen: [...allSeen], loaded: [...loadedSeen] };
 }
 let browser;
 try {
@@ -86,8 +87,10 @@ try {
   browser = await chromium.launch({ headless: true });
   const tablet = await runViewport(browser, { width: 1024, height: 768 }, "tablet");
   const mobile = await runViewport(browser, { width: 390, height: 844 }, "mobile");
-  const filesSeen = [...new Set([...tablet, ...mobile])];
+  const filesSeen = [...new Set([...tablet.seen, ...mobile.seen])];
+  const loadedFiles = [...new Set([...tablet.loaded, ...mobile.loaded])];
   const missing = expected.filter((file) => !filesSeen.includes(file));
+  if (loadedFiles.length > 0 && loadedFiles.length !== expected.length) throw new Error("Only some teeth images loaded; upload all four WebP files before image approval. Loaded: " + loadedFiles.join(", "));
   if (missing.length) throw new Error("Some configured image paths were not exercised: " + missing.join(", "));
   if (errors.length) throw new Error("Browser/console errors: " + errors.join(" | "));
   const runId = process.env.GITHUB_RUN_ID || "local";
@@ -104,11 +107,11 @@ try {
     "- The four steps appear in the requested order, each with exactly two choices.",
     "- Wrong answer shows a gentle hint and permits retry; correct answers award four stars and save to sinad.teeth.lastResult.",
     "- All four image paths use /special-education-platform/assets/teeth/ and temporary fallbacks remain visible until each file loads.",
-    "- After the user uploads all four WebP files, this same test verifies each loaded image hides its fallback.",
+    "- If no image files have been uploaded yet, temporary fallbacks are verified; if any image is present, all four must load successfully and hide their fallbacks.",
     "- Browser/Console errors: " + errors.length + ".", ""
   ].join("\n");
   await writeFile(path.join(output, "README.md"), gallery, "utf8");
-  console.log(JSON.stringify({ runUrl, expectedAssets: expected, errors: errors.length }, null, 2));
+  console.log(JSON.stringify({ runUrl, expectedAssets: expected, loadedAssets: loadedFiles, temporaryFallbacks: expected.length - loadedFiles.length, errors: errors.length }, null, 2));
 } finally {
   if (browser) await browser.close();
   server.kill("SIGTERM");
