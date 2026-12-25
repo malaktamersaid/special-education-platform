@@ -20,7 +20,7 @@ export function ActivitySectionPage({ section, onBack }: { section: Section; onB
   return (
     <section className={`activity-section-page activity-section-page--${section}`} data-section={section}>
       <div className="activity-section-toolbar">
-        <BigButton variant="quiet" className="activity-section-back" onClick={onBack} leadingIcon={<Icon name="arrow-right" size={20} />}>العودة للرئيسية</BigButton>
+        <BigButton variant="quiet" className="activity-section-back" onClick={onBack} leadingIcon={<Icon name="arrow-left" size={20} />}>العودة للرئيسية</BigButton>
       </div>
       <header className="activity-section-heading">
         <span className="section-kicker">مساحتي التعليمية</span>
