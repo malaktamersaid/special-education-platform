@@ -35,8 +35,11 @@ async function runViewport(browser, viewport, suffix) {
   page.on("console", (message) => {
     if (message.type() === "error" && !message.text().includes("/assets/teeth/")) errors.push(message.text());
   });
-  await page.goto(origin + basePath + "#/sections/life-skills", { waitUntil: "networkidle" });
+  await page.goto(origin + basePath, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
+  await page.locator('nav[aria-label="التنقل بين شاشات المعاينة"] button').nth(3).click();
+  await page.locator(".student-home").waitFor();
+  await page.locator('.student-section-card__action[aria-label="افتح قسم المهارات الحياتية"]').click();
   const picker = page.locator('.activity-section-page[data-section="life-skills"]');
   await picker.waitFor();
   if (await picker.locator(".activity-picker-card").count() !== 2) throw new Error("Life skills picker must show exactly handwashing and teeth brushing.");
