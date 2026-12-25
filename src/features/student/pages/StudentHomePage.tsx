@@ -37,7 +37,7 @@ function SectionIllustration({ kind }: { kind: "hands" | "letter" | "number" | "
 }
 
 const sections = [
-  { id: "life", title: "مهارات حياتية", description: "أتعلم غسل اليدين والعناية بنفسي.", kind: "hands" as const, tone: "mint" },
+  { id: "life", title: "مهارات حياتية", description: "أتعلم غسل اليدين وغسل الأسنان.", kind: "hands" as const, tone: "mint" },
   { id: "arabic", title: "لغة عربية", description: "أتعرف على الحروف والكلمات.", kind: "letter" as const, tone: "blue" },
   { id: "math", title: "رياضيات", description: "أتعرف على الأرقام والأشكال.", kind: "number" as const, tone: "yellow" },
   { id: "aac", title: "بطاقات التواصل", description: "أعبّر عن احتياجاتي ومشاعري.", kind: "talk" as const, tone: "purple" },
@@ -72,7 +72,7 @@ export function StudentHomePage({ student, onExit, onOpenLifeSkills, onOpenAAC, 
         {sections.map((section) => (
           <div className={`student-section-card student-section-card--${section.tone}`} key={section.id}>
             {section.id === "life" || section.id === "aac" || section.id === "arabic" || section.id === "math" ? (
-              <button type="button" className="student-section-card__action" onClick={section.id === "life" ? onOpenLifeSkills : section.id === "aac" ? onOpenAAC : section.id === "arabic" ? onOpenArabic : onOpenMath} aria-label={section.id === "life" ? "افتح نشاط غسل اليدين" : section.id === "aac" ? "افتح بطاقات التواصل" : section.id === "arabic" ? "افتح قسم اللغة العربية" : "افتح قسم الرياضيات"}>
+              <button type="button" className="student-section-card__action" onClick={section.id === "life" ? onOpenLifeSkills : section.id === "aac" ? onOpenAAC : section.id === "arabic" ? onOpenArabic : onOpenMath} aria-label={section.id === "life" ? "افتح قسم المهارات الحياتية" : section.id === "aac" ? "افتح بطاقات التواصل" : section.id === "arabic" ? "افتح قسم اللغة العربية" : "افتح قسم الرياضيات"}>
                 <VisualCard title={section.title} description={section.description} icon={<span className="section-illustration"><SectionIllustration kind={section.kind} /></span>} type="static" />
               </button>
             ) : (

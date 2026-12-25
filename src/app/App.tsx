@@ -3,6 +3,7 @@ import { AdultDashboardPage } from "../features/adult-dashboard/AdultDashboardPa
 import { AdultLoginPage } from "../features/auth/pages/AdultLoginPage";
 import { StudentHomePage } from "../features/student/pages/StudentHomePage";
 import { HandwashingActivityPage } from "../features/student/pages/HandwashingActivityPage";
+import { TeethBrushingActivityPage } from "../features/student/pages/TeethBrushingActivityPage";
 import { AACCardsPage } from "../features/student/pages/AACCardsPage";
 import { ArabicAlifActivityPage } from "../features/student/pages/ArabicAlifActivityPage";
 import { ArabicBaActivityPage } from "../features/student/pages/ArabicBaActivityPage";
@@ -30,13 +31,13 @@ const previewScreens: { id: DemoScreen; label: string }[] = [
 ];
 
 function App() {
-  const [screen, setScreen] = useState<DemoScreen | "handwashing" | "aac" | "arabic-alf" | "math-one" | "arabic-ba" | "math-two" | "arabic-section" | "math-section">(() => window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/arabic/ba" ? "arabic-ba" : window.location.hash === "#/activities/math/one" ? "math-one" : window.location.hash === "#/activities/math/two" ? "math-two" : window.location.hash === "#/sections/arabic" ? "arabic-section" : window.location.hash === "#/sections/math" ? "math-section" : "adult-login");
+  const [screen, setScreen] = useState<DemoScreen | "handwashing" | "aac" | "arabic-alf" | "math-one" | "arabic-ba" | "math-two" | "arabic-section" | "math-section" | "life-skills-section" | "teeth">(() => window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/activities/teeth" ? "teeth" : window.location.hash === "#/sections/life-skills" ? "life-skills-section" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/arabic/ba" ? "arabic-ba" : window.location.hash === "#/activities/math/one" ? "math-one" : window.location.hash === "#/activities/math/two" ? "math-two" : window.location.hash === "#/sections/arabic" ? "arabic-section" : window.location.hash === "#/sections/math" ? "math-section" : "adult-login");
   useEffect(() => {
-    const syncRoute = () => setScreen(window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/arabic/ba" ? "arabic-ba" : window.location.hash === "#/activities/math/one" ? "math-one" : window.location.hash === "#/activities/math/two" ? "math-two" : window.location.hash === "#/sections/arabic" ? "arabic-section" : window.location.hash === "#/sections/math" ? "math-section" : screen === "handwashing" || screen === "aac" || screen === "arabic-alf" || screen === "arabic-ba" || screen === "math-one" || screen === "math-two" || screen === "arabic-section" || screen === "math-section" ? "student-home" : screen);
+    const syncRoute = () => setScreen(window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/activities/teeth" ? "teeth" : window.location.hash === "#/sections/life-skills" ? "life-skills-section" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/arabic/ba" ? "arabic-ba" : window.location.hash === "#/activities/math/one" ? "math-one" : window.location.hash === "#/activities/math/two" ? "math-two" : window.location.hash === "#/sections/arabic" ? "arabic-section" : window.location.hash === "#/sections/math" ? "math-section" : screen === "handwashing" || screen === "aac" || screen === "arabic-alf" || screen === "arabic-ba" || screen === "math-one" || screen === "math-two" || screen === "arabic-section" || screen === "math-section" || screen === "life-skills-section" || screen === "teeth" ? "student-home" : screen);
     window.addEventListener("hashchange", syncRoute);
     return () => window.removeEventListener("hashchange", syncRoute);
   }, [screen]);
-  function openHandwashing() { window.location.hash = "/activities/handwashing"; }
+  function openLifeSkills() { window.location.hash = "/sections/life-skills"; }
   function openAAC() { window.location.hash = "/aac"; }
   function openArabicSection() { window.location.hash = "/sections/arabic"; }
   function openMathSection() { window.location.hash = "/sections/math"; }
@@ -78,8 +79,9 @@ function App() {
         {screen === "adult-login" ? <AdultLoginPage role={adultRole} onRoleChange={setAdultRole} onContinue={continueFromAdultLogin} /> : null}
         {screen === "student-picker" ? <StudentPickerPage students={demoStudents} selectedStudentId={selectedStudentId} onSelect={selectStudent} onBack={() => setScreen("adult-login")} /> : null}
         {screen === "student-unlock" ? <StudentUnlockPage student={selectedStudent} onUnlock={() => setScreen("student-home")} onBack={() => setScreen("student-picker")} /> : null}
-        {screen === "student-home" ? <StudentHomePage student={selectedStudent} onExit={() => setScreen("adult-login")} onOpenLifeSkills={openHandwashing} onOpenAAC={openAAC} onOpenArabic={openArabicSection} onOpenMath={openMathSection} /> : null}
+        {screen === "student-home" ? <StudentHomePage student={selectedStudent} onExit={() => setScreen("adult-login")} onOpenLifeSkills={openLifeSkills} onOpenAAC={openAAC} onOpenArabic={openArabicSection} onOpenMath={openMathSection} /> : null}
         {screen === "handwashing" ? <HandwashingActivityPage onHome={returnHome} /> : null}
+        {screen === "teeth" ? <TeethBrushingActivityPage onHome={returnHome} /> : null}
         {screen === "aac" ? <AACCardsPage onHome={returnHome} /> : null}
         {screen === "arabic-alf" ? <ArabicAlifActivityPage onHome={returnHome} /> : null}
         {screen === "arabic-ba" ? <ArabicBaActivityPage onHome={returnHome} /> : null}
@@ -87,6 +89,7 @@ function App() {
         {screen === "math-two" ? <MathTwoActivityPage onHome={returnHome} /> : null}
         {screen === "arabic-section" ? <ActivitySectionPage section="arabic" onBack={returnHome} /> : null}
         {screen === "math-section" ? <ActivitySectionPage section="math" onBack={returnHome} /> : null}
+        {screen === "life-skills-section" ? <ActivitySectionPage section="life-skills" onBack={returnHome} /> : null}
         {screen === "adult-dashboard" ? <AdultDashboardPage role={adultRole} onRoleChange={setAdultRole} onExit={() => setScreen("adult-login")} /> : null}
       </main>
       <footer className="site-footer"><span>تصميم تجريبي للمراجعة فقط</span><span>لا يوجد اتصال بـ Firebase أو حسابات حقيقية</span></footer>

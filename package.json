@@ -19,7 +19,8 @@
     "previews:phase7": "node scripts/capture-phase7-previews.mjs",
     "previews:phase8": "node scripts/capture-phase8-previews.mjs",
     "previews:phase9": "node scripts/capture-phase9-previews.mjs",
-    "previews:phase10": "node scripts/capture-phase10-previews.mjs"
+    "previews:phase10": "node scripts/capture-phase10-previews.mjs",
+    "previews:phase11": "node scripts/capture-phase11-previews.mjs"
   },
   "dependencies": {
     "@fontsource/noto-sans-arabic": "5.3.1",
