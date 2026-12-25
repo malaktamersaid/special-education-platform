@@ -25,7 +25,7 @@ function SectionIllustration({ kind }: { kind: "hands" | "letter" | "number" | "
     </svg>
   );
   if (kind === "letter") return <svg viewBox="0 0 120 100" role="img" aria-label="حرف الألف"><text x="60" y="82" textAnchor="middle" fontSize="92" fontWeight="700" fill="#527D9A" fontFamily="Noto Sans Arabic, sans-serif">أ</text></svg>;
-  if (kind === "number") return <svg viewBox="0 0 120 100" role="img" aria-label="الرقم ثلاثة"><text x="60" y="82" textAnchor="middle" fontSize="94" fontWeight="700" fill="#B4872C" fontFamily="Noto Sans Arabic, sans-serif">٣</text></svg>;
+  if (kind === "number") return <svg viewBox="0 0 120 100" role="img" aria-label="الرقم اثنين"><text x="60" y="82" textAnchor="middle" fontSize="94" fontWeight="700" fill="#B4872C" fontFamily="Noto Sans Arabic, sans-serif">٢</text></svg>;
   return (
     <svg viewBox="0 0 120 100" role="img" aria-label="وجه يتكلم">
       <path d="M26 17h52a13 13 0 0 1 13 13v29a13 13 0 0 1-13 13H55L38 88V72h-12a13 13 0 0 1-13-13V30a13 13 0 0 1 13-13z" fill="#DCD5EF" stroke="#8575A8" strokeWidth="3" strokeLinejoin="round"/>
@@ -72,7 +72,7 @@ export function StudentHomePage({ student, onExit, onOpenLifeSkills, onOpenAAC, 
         {sections.map((section) => (
           <div className={`student-section-card student-section-card--${section.tone}`} key={section.id}>
             {section.id === "life" || section.id === "aac" || section.id === "arabic" || section.id === "math" ? (
-              <button type="button" className="student-section-card__action" onClick={section.id === "life" ? onOpenLifeSkills : section.id === "aac" ? onOpenAAC : section.id === "arabic" ? onOpenArabic : onOpenMath} aria-label={section.id === "life" ? "افتح نشاط غسل اليدين" : section.id === "aac" ? "افتح بطاقات التواصل" : section.id === "arabic" ? "افتح نشاط حرف الألف" : "افتح نشاط رقم واحد"}>
+              <button type="button" className="student-section-card__action" onClick={section.id === "life" ? onOpenLifeSkills : section.id === "aac" ? onOpenAAC : section.id === "arabic" ? onOpenArabic : onOpenMath} aria-label={section.id === "life" ? "افتح نشاط غسل اليدين" : section.id === "aac" ? "افتح بطاقات التواصل" : section.id === "arabic" ? "افتح نشاط حرف الألف" : "افتح نشاط رقم اثنين"}>
                 <VisualCard title={section.title} description={section.description} icon={<span className="section-illustration"><SectionIllustration kind={section.kind} /></span>} type="static" />
               </button>
             ) : (
