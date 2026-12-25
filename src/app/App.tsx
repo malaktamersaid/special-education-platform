@@ -8,6 +8,8 @@ import { ArabicAlifActivityPage } from "../features/student/pages/ArabicAlifActi
 import { ArabicBaActivityPage } from "../features/student/pages/ArabicBaActivityPage";
 import { MathOneActivityPage } from "../features/student/pages/MathOneActivityPage";
 import { MathTwoActivityPage } from "../features/student/pages/MathTwoActivityPage";
+import { ActivitySectionPage } from "../features/student/pages/ActivitySectionPage";
+import "../features/student/pages/ActivitySectionPage.css";
 import { StudentPickerPage } from "../features/student-access/StudentPickerPage";
 import { StudentUnlockPage } from "../features/student-access/StudentUnlockPage";
 import { DemoNotice } from "../components/ui/DemoNotice";
@@ -28,16 +30,16 @@ const previewScreens: { id: DemoScreen; label: string }[] = [
 ];
 
 function App() {
-  const [screen, setScreen] = useState<DemoScreen | "handwashing" | "aac" | "arabic-alf" | "math-one" | "arabic-ba" | "math-two">(() => window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/arabic/ba" ? "arabic-ba" : window.location.hash === "#/activities/math/one" ? "math-one" : window.location.hash === "#/activities/math/two" ? "math-two" : "adult-login");
+  const [screen, setScreen] = useState<DemoScreen | "handwashing" | "aac" | "arabic-alf" | "math-one" | "arabic-ba" | "math-two" | "arabic-section" | "math-section">(() => window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/arabic/ba" ? "arabic-ba" : window.location.hash === "#/activities/math/one" ? "math-one" : window.location.hash === "#/activities/math/two" ? "math-two" : window.location.hash === "#/sections/arabic" ? "arabic-section" : window.location.hash === "#/sections/math" ? "math-section" : "adult-login");
   useEffect(() => {
-    const syncRoute = () => setScreen(window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/arabic/ba" ? "arabic-ba" : window.location.hash === "#/activities/math/one" ? "math-one" : window.location.hash === "#/activities/math/two" ? "math-two" : screen === "handwashing" || screen === "aac" || screen === "arabic-alf" || screen === "arabic-ba" || screen === "math-one" || screen === "math-two" ? "student-home" : screen);
+    const syncRoute = () => setScreen(window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/arabic/ba" ? "arabic-ba" : window.location.hash === "#/activities/math/one" ? "math-one" : window.location.hash === "#/activities/math/two" ? "math-two" : screen === "handwashing" || screen === "aac" || screen === "arabic-alf" || screen === "arabic-ba" || screen === "math-one" || screen === "math-two" || screen === "arabic-section" || screen === "math-section" ? "student-home" : screen);
     window.addEventListener("hashchange", syncRoute);
     return () => window.removeEventListener("hashchange", syncRoute);
   }, [screen]);
   function openHandwashing() { window.location.hash = "/activities/handwashing"; }
   function openAAC() { window.location.hash = "/aac"; }
-  function openArabicAlif() { window.location.hash = "/activities/arabic/alf"; }
-  function openMathTwo() { window.location.hash = "/activities/math/two"; }
+  function openArabicSection() { window.location.hash = "/sections/arabic"; }
+  function openMathSection() { window.location.hash = "/sections/math"; }
   function returnHome() { window.location.hash = ""; setScreen("student-home"); }
   const [adultRole, setAdultRole] = useState<AdultRole>("teacher");
   const [selectedStudentId, setSelectedStudentId] = useState(demoStudents[0].id);
@@ -76,13 +78,15 @@ function App() {
         {screen === "adult-login" ? <AdultLoginPage role={adultRole} onRoleChange={setAdultRole} onContinue={continueFromAdultLogin} /> : null}
         {screen === "student-picker" ? <StudentPickerPage students={demoStudents} selectedStudentId={selectedStudentId} onSelect={selectStudent} onBack={() => setScreen("adult-login")} /> : null}
         {screen === "student-unlock" ? <StudentUnlockPage student={selectedStudent} onUnlock={() => setScreen("student-home")} onBack={() => setScreen("student-picker")} /> : null}
-        {screen === "student-home" ? <StudentHomePage student={selectedStudent} onExit={() => setScreen("adult-login")} onOpenLifeSkills={openHandwashing} onOpenAAC={openAAC} onOpenArabic={openArabicAlif} onOpenMath={openMathTwo} /> : null}
+        {screen === "student-home" ? <StudentHomePage student={selectedStudent} onExit={() => setScreen("adult-login")} onOpenLifeSkills={openHandwashing} onOpenAAC={openAAC} onOpenArabic={openArabicSection} onOpenMath={openMathSection} /> : null}
         {screen === "handwashing" ? <HandwashingActivityPage onHome={returnHome} /> : null}
         {screen === "aac" ? <AACCardsPage onHome={returnHome} /> : null}
         {screen === "arabic-alf" ? <ArabicAlifActivityPage onHome={returnHome} /> : null}
         {screen === "arabic-ba" ? <ArabicBaActivityPage onHome={returnHome} /> : null}
         {screen === "math-one" ? <MathOneActivityPage onHome={returnHome} /> : null}
         {screen === "math-two" ? <MathTwoActivityPage onHome={returnHome} /> : null}
+        {screen === "arabic-section" ? <ActivitySectionPage section="arabic" onBack={returnHome} /> : null}
+        {screen === "math-section" ? <ActivitySectionPage section="math" onBack={returnHome} /> : null}
         {screen === "adult-dashboard" ? <AdultDashboardPage role={adultRole} onRoleChange={setAdultRole} onExit={() => setScreen("adult-login")} /> : null}
       </main>
       <footer className="site-footer"><span>تصميم تجريبي للمراجعة فقط</span><span>لا يوجد اتصال بـ Firebase أو حسابات حقيقية</span></footer>
