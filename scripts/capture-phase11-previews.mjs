@@ -52,6 +52,9 @@ async function runViewport(browser, viewport, suffix) {
   for (let index = 0; index < steps.length; index++) {
     if (await page.locator(".teeth-choice").count() !== 2) throw new Error("Each teeth step must show exactly two choices.");
     if (await page.locator(".teeth-page").getAttribute("data-step-index") !== String(index)) throw new Error("Unexpected teeth activity step order.");
+    const choiceOrder = await page.locator(".teeth-choice").evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-choice-id")));
+    const expectedOrder = [["toothpaste", "rinsing"], ["smile", "brushing"], ["rinsing", "toothpaste"], ["brushing", "smile"]][index];
+    if (JSON.stringify(choiceOrder) !== JSON.stringify(expectedOrder)) throw new Error("Distractor source or choice order changed at step " + (index + 1) + ".");
     const currentImages = await checkImages(page);
     currentImages.forEach((item) => allSeen.add(item.file));
     await page.screenshot({ path: path.join(output, "teeth-step-" + (index + 1) + "-" + suffix + ".png"), fullPage: true, animations: "disabled" });
