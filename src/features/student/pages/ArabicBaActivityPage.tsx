@@ -29,7 +29,7 @@ function ChoiceVisual({ choice }: { choice: Choice }) {
   const image = choice.image === "duck" ? "duck" : "fish";
   const alt = image === "duck" ? "بطة" : "سمكة";
   return <span className="ba-choice-image-wrap">
-    <img className="ba-choice-image" src={imagePaths[image]} alt={alt} data-image-path={imagePaths[image]} onError={(event) => { event.currentTarget.style.display = "none"; }} />
+    <img className="ba-choice-image" src={imagePaths[image]} alt={alt} data-image-path={imagePaths[image]} onError={(event) => { event.currentTarget.style.display = "none"; const placeholder = event.currentTarget.nextElementSibling as HTMLElement | null; if (placeholder) placeholder.style.display = "grid"; }} />
     <span className="ba-choice-image-placeholder" aria-hidden="true">{image === "duck" ? "🦆" : "🐟"}</span>
   </span>;
 }
@@ -66,7 +66,7 @@ export function ArabicBaActivityPage({ onHome }: ArabicBaActivityPageProps) {
     <button type="button" className="text-back-button" onClick={onHome}><Icon name="arrow-left" size={20} /> العودة للرئيسية</button>
     <header className="handwash-heading alf-heading"><div><p className="section-kicker">لغة عربية — اختيار مؤقت</p><h1>أتعلم حرف الباء</h1><p>أتعرف على الحرف وأسمع صوته.</p><AudioButton text={stepIndex === 0 ? "هذا حرف الباء. اسمه باء." : step.prompt} label="استمع" /></div><StarReward count={stars} label={stars.toLocaleString("ar-EG") + " نجوم"} /></header>
     <div className="handwash-progress" aria-label={"الخطوة " + (stepIndex + 1).toLocaleString("ar-EG") + " من ٣"}><span>الخطوة {(stepIndex + 1).toLocaleString("ar-EG")} من ٣</span><div><span style={{ width: (((stepIndex + 1) / steps.length) * 100) + "%" }} /></div></div>
-    <article className="handwash-step-card alf-step-card"><div className={stepIndex === 1 ? "handwash-step-card__visual alf-step-visual ba-step-visual--picture" : "handwash-step-card__visual alf-step-visual"}>{stepIndex === 1 ? <span className="ba-step-visual__symbol" aria-hidden="true">🦆</span> : <span className="alf-main-letter" aria-label="حرف الباء">ب</span>}</div>
+    <article className="handwash-step-card alf-step-card"><div className={stepIndex === 1 ? "handwash-step-card__visual alf-step-visual ba-step-visual--picture" : "handwash-step-card__visual alf-step-visual"}>{stepIndex === 1 ? <img className="ba-step-visual__image" src={imagePaths.duck} alt="بطة" data-image-path={imagePaths.duck} /> : <span className="alf-main-letter" aria-label="حرف الباء">ب</span>}</div>
       <div className="handwash-step-card__content"><span className="handwash-step-number">الخطوة {(stepIndex + 1).toLocaleString("ar-EG")}</span><h2>{step.title}</h2><p className="handwash-question">{step.question}</p><AudioButton text={step.question} label="أعد سماع السؤال" /></div></article>
     <h2 className="handwash-choices-title">{stepIndex === 1 ? "اختر الصورة" : "اختر الحرف"}</h2>
     <div className={stepIndex === 1 ? "handwash-choices alf-choices ba-choices ba-choices--pictures" : "handwash-choices alf-choices ba-choices ba-choices--letters"}>

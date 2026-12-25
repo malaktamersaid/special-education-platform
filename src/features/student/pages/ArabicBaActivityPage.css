@@ -1,12 +1,12 @@
 .ba-page .alf-main-letter{color:#527D9A}
 .ba-step-visual--picture{background:#F6E3DC}
-.ba-step-visual__symbol{font-size:104px;line-height:1}
+.ba-step-visual__image{display:block;width:180px;height:150px;object-fit:contain}
 .ba-choices{max-width:760px}
 .ba-choices--letters .ba-choice{min-height:190px}
 .ba-choice-letter{display:grid;min-height:112px;min-width:112px;place-items:center;color:#385A73;font-size:88px;font-weight:700;line-height:1.2}
 .ba-choice-image-wrap{position:relative;display:grid;width:150px;height:116px;place-items:center}
 .ba-choice-image{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain}
-.ba-choice-image-placeholder{position:absolute;inset:0;display:grid;place-items:center;font-size:82px}
+.ba-choice-image-placeholder{position:absolute;inset:0;display:none;place-items:center;font-size:82px}
 .ba-choice:disabled{cursor:default}
 .ba-complete .alf-complete__art{color:#527D9A}
-@media(max-width:700px){.ba-choices--letters .ba-choice{min-height:150px}.ba-choice-letter{min-height:88px;min-width:88px;font-size:72px}.ba-choice-image-wrap{width:112px;height:88px}.ba-choice-image-placeholder{font-size:66px}}
+@media(max-width:700px){.ba-choices--letters .ba-choice{min-height:150px}.ba-choice-letter{min-height:88px;min-width:88px;font-size:72px}.ba-choice-image-wrap{width:112px;height:88px}.ba-choice-image-placeholder{font-size:66px}.ba-step-visual__image{width:140px;height:120px}}
