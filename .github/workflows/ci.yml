@@ -65,6 +65,9 @@ jobs:
       - name: Capture Arabic Baa activity tablet and mobile previews
         run: npm run previews:phase8
 
+      - name: Capture Math number two activity tablet and mobile previews
+        run: npm run previews:phase9
+
       - name: Archive screenshots for visual inspection
         if: always()
         uses: actions/upload-artifact@v4
