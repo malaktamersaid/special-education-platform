@@ -33,7 +33,7 @@ async function runViewport(browser, viewport, suffix) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1, locale: "ar-EG", reducedMotion: "reduce" });
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
-    if (message.type() === "error" && !message.text().includes("/assets/teeth/")) errors.push(message.text());
+    if (message.type() === "error" && !message.location().url.includes("/assets/teeth/")) errors.push(message.text());
   });
   await page.goto(origin + basePath, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
