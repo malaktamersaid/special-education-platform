@@ -111,8 +111,8 @@
 - Firebase Authentication وCloud Firestore والدخول الحقيقي وإدارة الطلاب واللوحات التشغيلية والتقارير والتسجيلات البشرية: لم تبدأ/مؤجلة.
 
 ## التحقق والنشر — المرحلة الثامنة
-- CI + TypeScript + production build + Playwright قبل رفع الصور: [run 51660013256](https://github.com/malaktamersaid/special-education-platform/actions/runs/51660013256) — نجاح.\n- تحقق ما بعد رفع الصور: يُسجل رابط CI ونتيجة النشر بعد اكتمال تشغيل GitHub Actions.
-- GitHub Pages build/deploy: [run 51660013291](https://github.com/malaktamersaid/special-education-platform/actions/runs/51660013291) — نجاح.
+- CI + TypeScript + production build + Playwright قبل رفع الصور: [run 51660013256](https://github.com/malaktamersaid/special-education-platform/actions/runs/51660013256) — نجاح.\n- CI بعد رفع الصور + TypeScript + production build + Playwright: [run 51691041165](https://github.com/malaktamersaid/special-education-platform/actions/runs/51691041165) — نجاح. اختبر تحميل صور البطة والسمكة والصورة الكبيرة، Base Path، إخفاء الرموز الاحتياطية، والتابلت والموبايل؛ أخطاء Console: صفر.
+- GitHub Pages build/deploy بعد تركيب الصور: [run 51691041132](https://github.com/malaktamersaid/special-education-platform/actions/runs/51691041132) — نجاح.
 - Playwright يلتقط الخطوات الثلاث وشاشة الإتمام على تابلت 1024×768 وموبايل 390×844، ويتحقق من الخيارين، والتلميح، وثلاث نجوم، والحفظ المستقل، وتحميل الصور الفعلية تحت Base Path.
 - لقطات المرحلة الثامنة محفوظة في `docs/previews/phase8/`؛ [معرض الصور](previews/phase8/README.md).
 
