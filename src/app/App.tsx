@@ -37,7 +37,6 @@ function App() {
   function openHandwashing() { window.location.hash = "/activities/handwashing"; }
   function openAAC() { window.location.hash = "/aac"; }
   function openArabicAlif() { window.location.hash = "/activities/arabic/alf"; }
-  function openMathOne() { window.location.hash = "/activities/math/one"; }
   function openMathTwo() { window.location.hash = "/activities/math/two"; }
   function returnHome() { window.location.hash = ""; setScreen("student-home"); }
   const [adultRole, setAdultRole] = useState<AdultRole>("teacher");
