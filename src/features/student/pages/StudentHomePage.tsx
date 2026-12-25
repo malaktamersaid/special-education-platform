@@ -72,7 +72,7 @@ export function StudentHomePage({ student, onExit, onOpenLifeSkills, onOpenAAC, 
         {sections.map((section) => (
           <div className={`student-section-card student-section-card--${section.tone}`} key={section.id}>
             {section.id === "life" || section.id === "aac" || section.id === "arabic" || section.id === "math" ? (
-              <button type="button" className="student-section-card__action" onClick={section.id === "life" ? onOpenLifeSkills : section.id === "aac" ? onOpenAAC : section.id === "arabic" ? onOpenArabic : onOpenMath} aria-label={section.id === "life" ? "افتح نشاط غسل اليدين" : section.id === "aac" ? "افتح بطاقات التواصل" : section.id === "arabic" ? "افتح قسم اللغة العربية" : "افتح قسم الرياضيات"}>
+              <button type="button" className="student-section-card__action" onClick={section.id === "life" ? onOpenLifeSkills : section.id === "aac" ? onOpenAAC : section.id === "arabic" ? onOpenArabic : onOpenMath} aria-label={section.id === "life" ? "افتح قسم المهارات الحياتية" : section.id === "aac" ? "افتح بطاقات التواصل" : section.id === "arabic" ? "افتح قسم اللغة العربية" : "افتح قسم الرياضيات"}>
                 <VisualCard title={section.title} description={section.description} icon={<span className="section-illustration"><SectionIllustration kind={section.kind} /></span>} type="static" />
               </button>
             ) : (
