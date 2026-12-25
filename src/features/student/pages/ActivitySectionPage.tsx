@@ -1,0 +1,45 @@
+import { BigButton } from "../../../components/ui/BigButton";
+import { Icon } from "../../../components/ui/Icon";
+
+type Section = "arabic" | "math";
+
+const activities = {
+  arabic: [
+    { id: "alif", title: "حرف الألف", symbol: "أ", description: "أتعرف على حرف الألف", href: "/activities/arabic/alf", image: "assets/arabic/alf/lion.webp", alt: "صورة الأسد" },
+    { id: "baa", title: "حرف الباء", symbol: "ب", description: "أتعرف على حرف الباء", href: "/activities/arabic/ba", image: "assets/arabic/ba/duck.webp", alt: "صورة البطة" },
+  ],
+  math: [
+    { id: "one", title: "رقم ١", symbol: "١", description: "أتعرف على الرقم واحد", href: "/activities/math/one", image: "assets/math/one/one-apple.webp", alt: "تفاحة واحدة" },
+    { id: "two", title: "رقم ٢", symbol: "٢", description: "أتعرف على الرقم اثنين", href: "/activities/math/two", image: "assets/math/two/two-apples.webp", alt: "تفاحتان" },
+  ],
+} as const;
+
+export function ActivitySectionPage({ section, onBack }: { section: Section; onBack: () => void }) {
+  const isMath = section === "math";
+  const items = activities[section];
+  return (
+    <section className={`activity-section-page activity-section-page--${section}`} data-section={section}>
+      <div className="activity-section-toolbar">
+        <BigButton variant="quiet" className="activity-section-back" onClick={onBack} leadingIcon={<Icon name="arrow-right" size={20} />}>العودة للرئيسية</BigButton>
+      </div>
+      <header className="activity-section-heading">
+        <span className="section-kicker">مساحتي التعليمية</span>
+        <h1>{isMath ? "الرياضيات" : "اللغة العربية"}</h1>
+        <p>{isMath ? "اختر الرقم الذي تريد أن تتعلمه." : "اختر الحرف الذي تريد أن تتعلمه."}</p>
+      </header>
+      <div className="activity-section-grid">
+        {items.map((item) => (
+          <button key={item.id} type="button" className="activity-picker-card" data-activity-id={item.id} onClick={() => { window.location.hash = item.href; }}>
+            <span className="activity-picker-card__symbol" aria-hidden="true">{item.symbol}</span>
+            <span className="activity-picker-card__visual">
+              <img src={import.meta.env.BASE_URL + item.image} alt={item.alt} onError={(event) => { event.currentTarget.hidden = true; }} />
+            </span>
+            <strong>{item.title}</strong>
+            <span className="activity-picker-card__description">{item.description}</span>
+            <span className="activity-picker-card__open">ابدأ النشاط <Icon name="arrow-left" size={18} /></span>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
