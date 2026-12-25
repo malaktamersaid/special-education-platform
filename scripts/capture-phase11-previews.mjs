@@ -54,12 +54,12 @@ async function runViewport(browser, viewport, suffix) {
     if (await page.locator(".teeth-page").getAttribute("data-step-index") !== String(index)) throw new Error("Unexpected teeth activity step order.");
     const currentImages = await checkImages(page);
     currentImages.forEach((item) => allSeen.add(item.file));
+    await page.screenshot({ path: path.join(output, "teeth-step-" + (index + 1) + "-" + suffix + ".png"), fullPage: true, animations: "disabled" });
     if (index === 0) {
       await page.locator('[data-choice-id="rinsing"]').click();
       await page.locator(".feedback-message--gentle").waitFor();
       if (await page.locator(".teeth-choice").first().isDisabled()) throw new Error("A wrong answer must allow retry.");
     }
-    await page.screenshot({ path: path.join(output, "teeth-step-" + (index + 1) + "-" + suffix + ".png"), fullPage: true, animations: "disabled" });
     await page.locator('[data-choice-id="' + steps[index] + '"]').click();
     await page.locator(".feedback-message--success").waitFor();
     await wait(1350);
