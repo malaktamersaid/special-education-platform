@@ -34,12 +34,12 @@ async function capture(browser, viewport, suffix) {
   const pair = imageStatus.find((img) => img.src?.startsWith(basePath + "assets/math/two/two-apples.webp"));
   if (!single || !single.complete || single.naturalWidth === 0 || single.naturalHeight === 0) throw new Error("Existing one-apple image must load from its original path.");
   if (!pair) throw new Error("Two-apples image must use the GitHub Pages Base Path.");
-  if (pair.naturalWidth > 0 && (!pair.complete || pair.fallbackVisible)) throw new Error("Uploaded two-apples image loaded but temporary symbol did not hide.");
-  if (pair.naturalWidth === 0 && !pair.fallbackVisible) throw new Error("Temporary two-apples symbol must remain visible until upload.");
+  if (!pair.complete || pair.naturalWidth === 0 || pair.naturalHeight === 0) throw new Error("Uploaded two-apples image must load with non-zero dimensions under the GitHub Pages Base Path.");
+  if (pair.fallbackVisible) throw new Error("Temporary two-apples symbol must hide after the real image loads.");
   const hero = await page.locator(".math-two-step-apple").evaluate((img) => ({ src: img.getAttribute("src"), complete: img.complete, naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight, fallbackVisible: getComputedStyle(img.nextElementSibling).display !== "none" }));
   if (!hero.src?.startsWith(basePath + "assets/math/two/two-apples.webp")) throw new Error("Large two-apples image must use the GitHub Pages Base Path.");
-  if (hero.naturalWidth > 0 && (!hero.complete || hero.fallbackVisible)) throw new Error("Large two-apples image loaded but placeholder did not hide.");
-  if (hero.naturalWidth === 0 && !hero.fallbackVisible) throw new Error("Large two-apples placeholder must remain visible until upload.");
+  if (!hero.complete || hero.naturalWidth === 0 || hero.naturalHeight === 0) throw new Error("Large two-apples image must load with non-zero dimensions under the GitHub Pages Base Path.");
+  if (hero.fallbackVisible) throw new Error("Large two-apples placeholder must hide after the real image loads.");
   await page.screenshot({ path: path.join(output, "math-two-step2-" + suffix + ".png"), fullPage: true, animations: "disabled" });
   await page.locator('[data-choice-id="one-apple"]').click(); await page.locator(".feedback-message--gentle").waitFor();
   await page.locator('[data-choice-id="two-apples"]').click();
@@ -53,9 +53,11 @@ async function capture(browser, viewport, suffix) {
   if (!(await page.locator(".star-reward").innerText()).includes("٣")) throw new Error("Completion does not show three stars.");
   await page.screenshot({ path: path.join(output, "math-two-complete-" + suffix + ".png"), fullPage: true, animations: "disabled" });
   await page.locator(".math-two-complete").getByRole("button", { name: "العودة للرئيسية" }).click(); await page.locator(".student-home").waitFor();
-  await page.locator('.student-section-card__action[aria-label="افتح نشاط رقم اثنين"]').click();
+  await page.locator('.student-section-card__action[aria-label="افتح قسم الرياضيات"]').click();
+  await page.locator('.activity-section-page[data-section="math"]').waitFor();
+  await page.locator('.activity-picker-card[data-activity-id="two"]').click();
   await page.locator(".math-two-page").waitFor();
-  if (!page.url().endsWith("#/activities/math/two")) throw new Error("Math home card did not open the number two activity route.");
+  if (!page.url().endsWith("#/activities/math/two")) throw new Error("Math section picker did not open number two.");
   await page.close();
 }
 let browser;
@@ -66,7 +68,7 @@ try {
   const runId = process.env.GITHUB_RUN_ID || "local";
   const repository = process.env.GITHUB_REPOSITORY || "malaktamersaid/special-education-platform";
   const runUrl = runId === "local" ? "not available outside GitHub Actions" : "https://github.com/" + repository + "/actions/runs/" + runId;
-  const gallery = ["# Phase 9 — Math activity: number two", "", "Captured in GitHub Actions with Playwright and Chromium from the production build.", "", "GitHub Actions: " + runUrl, "", "## Tablet — 1024 × 768", "", "### Step 1", "![Math step 1 tablet](math-two-step1-tablet.png)", "", "### Step 2", "![Math step 2 tablet](math-two-step2-tablet.png)", "", "### Step 3", "![Math step 3 tablet](math-two-step3-tablet.png)", "", "### Completion", "![Math completion tablet](math-two-complete-tablet.png)", "", "## Mobile — 390 × 844", "", "### Step 1", "![Math step 1 mobile](math-two-step1-mobile.png)", "", "### Step 2", "![Math step 2 mobile](math-two-step2-mobile.png)", "", "### Step 3", "![Math step 3 mobile](math-two-step3-mobile.png)", "", "### Completion", "![Math completion mobile](math-two-complete-mobile.png)", "", "## Automated checks", "", "- Exactly two choices per step; large Arabic-Indic number ٢ is rendered as text.", "- Wrong choices show a gentle hint and allow retry without losing stars.", "- Three correct answers complete the activity with three stars.", "- The existing one-apple WebP loads from its original path without copying it.", "- The two-apples image uses the GitHub Pages Base Path. If uploaded, it must load with non-zero natural dimensions and hide its placeholder; until upload, the temporary symbol must remain visible.", "- Result is saved in localStorage under sinad.math.two.lastResult.", "- Browser and Console errors: " + errors.length + "."].join("\n") + "\n";
+  const gallery = ["# Phase 9 — Math activity: number two", "", "Captured in GitHub Actions with Playwright and Chromium from the production build.", "", "GitHub Actions: " + runUrl, "", "## Tablet — 1024 × 768", "", "### Step 1", "![Math step 1 tablet](math-two-step1-tablet.png)", "", "### Step 2", "![Math step 2 tablet](math-two-step2-tablet.png)", "", "### Step 3", "![Math step 3 tablet](math-two-step3-tablet.png)", "", "### Completion", "![Math completion tablet](math-two-complete-tablet.png)", "", "## Mobile — 390 × 844", "", "### Step 1", "![Math step 1 mobile](math-two-step1-mobile.png)", "", "### Step 2", "![Math step 2 mobile](math-two-step2-mobile.png)", "", "### Step 3", "![Math step 3 mobile](math-two-step3-mobile.png)", "", "### Completion", "![Math completion mobile](math-two-complete-mobile.png)", "", "## Automated checks", "", "- Exactly two choices per step; large Arabic-Indic number ٢ is rendered as text.", "- Wrong choices show a gentle hint and allow retry without losing stars.", "- Three correct answers complete the activity with three stars.", "- The existing one-apple WebP loads from its original path without copying it.", "- The uploaded two-apples image loads with non-zero natural dimensions under the GitHub Pages Base Path and hides its temporary symbol.", "- Result is saved in localStorage under sinad.math.two.lastResult.", "- Browser and Console errors: " + errors.length + "."].join("\n") + "\n";
   await writeFile(path.join(output, "README.md"), gallery, "utf8");
   console.log(JSON.stringify({ runUrl, errors: errors.length }, null, 2));
 } finally { if (browser) await browser.close(); server.kill("SIGTERM"); }
