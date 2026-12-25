@@ -2,7 +2,7 @@
 
 لقطات Playwright من production build باستخدام Chromium.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/51660342375
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/51691041165
 
 ## تابلت — 1024 × 768
 
@@ -30,5 +30,6 @@ GitHub Actions: https://github.com/malaktamersaid/special-education-platform/act
 - الإجابة الخاطئة تعرض تلميحاً وتسمح بإعادة المحاولة دون خسارة نجوم.
 - ثلاثة اختيارات صحيحة تُكمل النشاط بثلاث نجوم.
 - حفظ مستقل في localStorage: sinad.alf.ba.lastResult.
-- مسارا صور البطة والسمكة تحت Base Path صحيحان؛ الرموز المؤقتة تظهر قبل رفع الصور.
+- صور البطة والسمكة محملة فعلياً بأبعاد طبيعية غير صفرية تحت Base Path؛ رموز الاحتياط مخفية عند نجاح التحميل.
+- صورة البطة الكبيرة في بطاقة الخطوة الثانية محملة فعلياً تحت Base Path.
 - أخطاء المتصفح وConsole: 0.

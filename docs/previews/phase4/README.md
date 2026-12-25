@@ -2,7 +2,7 @@
 
 Approved user-provided WebP illustrations stored locally in `public/assets/handwashing/`; no external image URLs.
 
-GitHub Actions run: https://github.com/malaktamersaid/special-education-platform/actions/runs/51660342375
+GitHub Actions run: https://github.com/malaktamersaid/special-education-platform/actions/runs/51691041165
 
 ## Tablet — 1024 × 768
 
