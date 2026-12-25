@@ -11,7 +11,7 @@ type Step = { title: string; question: string; prompt: string; hint: string; cho
 const steps: Step[] = [
   { title: "أتعرف على الرقم اثنين", question: "اختر الرقم ٢.", prompt: "هذا هو الرقم اثنان.", hint: "انظر إلى شكل الرقم اثنين. جرّب مرة أخرى.", choices: [{ id: "two-first", label: "٢", correct: true, kind: "number", number: "٢" }, { id: "one", label: "١", correct: false, kind: "number", number: "١" }] },
   { title: "أعدّ التفاحات", question: "اختر صورة التفاحتين.", prompt: "أين توجد تفاحتان؟", hint: "ابحث عن صورة فيها تفاحتان. جرّب مرة أخرى.", choices: [{ id: "two-apples", label: "تفاحتان", correct: true, kind: "image", image: "two-apples" }, { id: "one-apple", label: "تفاحة واحدة", correct: false, kind: "image", image: "one-apple" }] },
-  { title: "أميز الرقم اثنين", question: "اختر الرقم ٢ مرة أخرى.", prompt: "تذكّر شكل الرقم اثنين.", hint: "ابحث عن الرقم اثنين، وليس الرقم اثنين. جرّب مرة أخرى.", choices: [{ id: "one-last", label: "١", correct: false, kind: "number", number: "١" }, { id: "two-last", label: "٢", correct: true, kind: "number", number: "٢" }] }
+  { title: "أميز الرقم اثنين", question: "اختر الرقم ٢ مرة أخرى.", prompt: "تذكّر شكل الرقم اثنين.", hint: "ابحث عن الرقم اثنين، وليس الرقم واحد. جرّب مرة أخرى.", choices: [{ id: "one-last", label: "١", correct: false, kind: "number", number: "١" }, { id: "two-last", label: "٢", correct: true, kind: "number", number: "٢" }] }
 ];
 const base = import.meta.env.BASE_URL;
 const imagePaths = { "one-apple": base + "assets/math/one/one-apple.webp", "two-apples": base + "assets/math/two/two-apples.webp" };
@@ -40,7 +40,7 @@ export function MathTwoActivityPage({ onHome }: MathTwoActivityPageProps) {
     const timer = window.setTimeout(() => {
       if (stepIndex === steps.length - 1) {
         setCompleted(true);
-        try { window.localStorage.setItem("sinad.math.one.lastResult", JSON.stringify({ activityId: "math-two", stars, totalSteps: steps.length, completedAt: new Date().toISOString() })); } catch { /* Storage may be unavailable. */ }
+        try { window.localStorage.setItem("sinad.math.two.lastResult", JSON.stringify({ activityId: "math-two", stars, totalSteps: steps.length, completedAt: new Date().toISOString() })); } catch { /* Storage may be unavailable. */ }
       } else { setStepIndex((current) => current + 1); setFeedback(null); }
     }, 1250);
     return () => window.clearTimeout(timer);
@@ -52,7 +52,7 @@ export function MathTwoActivityPage({ onHome }: MathTwoActivityPageProps) {
   }
   function replay() { setStepIndex(0); setStars(0); setFeedback(null); setCompleted(false); }
   if (completed) return <section className="math-two-page math-two-complete" aria-live="polite">
-    <div className="math-two-complete__art" aria-hidden="true">١ ⭐ ١</div><p className="section-kicker">انتهى النشاط</p>
+    <div className="math-two-complete__art" aria-hidden="true">٢ ⭐ ٢</div><p className="section-kicker">انتهى النشاط</p>
     <h1>أحسنت! تعلمت الرقم اثنين</h1><p className="handwash-complete__copy">أكملت الخطوات الثلاث بنجاح.</p>
     <AudioButton text="أحسنت! تعلمت الرقم اثنين. أكملت الخطوات الثلاث." label="استمع للتهنئة" />
     <StarReward count={stars} label={stars.toLocaleString("ar-EG") + " نجوم"} />
