@@ -44,7 +44,12 @@ async function runViewport(browser, viewport, suffix) {
   await picker.waitFor();
   if (await picker.locator(".activity-picker-card").count() !== 2) throw new Error("Life skills picker must show exactly handwashing and teeth brushing.");
   await page.screenshot({ path: path.join(output, "life-skills-picker-" + suffix + ".png"), fullPage: true, animations: "disabled" });
-  await picker.locator('[data-activity-id="teeth"]').click();
+  await picker.locator('[data-activity-id="handwashing"]').click();
+  await page.locator(".handwash-page").waitFor();
+  if (!page.url().endsWith("#/activities/handwashing")) throw new Error("Handwashing card must open the existing handwashing activity.");
+  await page.goto(origin + basePath + "#/sections/life-skills", { waitUntil: "networkidle" });
+  await page.locator('.activity-section-page[data-section="life-skills"]').waitFor();
+  await page.locator('.activity-section-page[data-section="life-skills"] [data-activity-id="teeth"]').click();
   const activity = page.locator(".teeth-page.handwash-page");
   await activity.waitFor();
   if (!page.url().endsWith("#/activities/teeth")) throw new Error("Teeth card did not open the teeth brushing activity.");
