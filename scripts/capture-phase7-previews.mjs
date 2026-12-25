@@ -47,9 +47,9 @@ async function capture(browser, viewport, suffix) {
   if (!(await page.locator(".star-reward").innerText()).includes("٣")) throw new Error("Completion does not show three stars.");
   await page.screenshot({ path: path.join(output, "math-one-complete-" + suffix + ".png"), fullPage: true, animations: "disabled" });
   await page.locator(".math-one-complete").getByRole("button", { name: "العودة للرئيسية" }).click(); await page.locator(".student-home").waitFor();
-  await page.locator('.student-section-card__action[aria-label="افتح نشاط رقم واحد"]').click();
-  await page.locator(".math-one-page").waitFor();
-  if (!page.url().endsWith("#/activities/math/one")) throw new Error("Math home card did not open the direct activity route.");
+  await page.locator('.student-section-card__action[aria-label="افتح نشاط رقم اثنين"]').click();
+  await page.locator(".math-two-page").waitFor();
+  if (!page.url().endsWith("#/activities/math/two")) throw new Error("Math home card did not open the new number two activity route.");
   await page.close();
 }
 let browser;
