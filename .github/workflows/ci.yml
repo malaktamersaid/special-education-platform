@@ -79,7 +79,8 @@ jobs:
             docs/previews/phase5/
             docs/previews/phase6/
             docs/previews/phase7/
-            docs/previews/phase8/\n            docs/previews/phase9/
+            docs/previews/phase8/
+            docs/previews/phase9/
           if-no-files-found: warn
           retention-days: 14
 
