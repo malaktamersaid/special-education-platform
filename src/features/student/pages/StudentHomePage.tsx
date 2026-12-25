@@ -37,7 +37,7 @@ function SectionIllustration({ kind }: { kind: "hands" | "letter" | "number" | "
 }
 
 const sections = [
-  { id: "life", title: "مهارات حياتية", description: "أتعلم غسل اليدين والعناية بنفسي.", kind: "hands" as const, tone: "mint" },
+  { id: "life", title: "مهارات حياتية", description: "أتعلم غسل اليدين وغسل الأسنان.", kind: "hands" as const, tone: "mint" },
   { id: "arabic", title: "لغة عربية", description: "أتعرف على الحروف والكلمات.", kind: "letter" as const, tone: "blue" },
   { id: "math", title: "رياضيات", description: "أتعرف على الأرقام والأشكال.", kind: "number" as const, tone: "yellow" },
   { id: "aac", title: "بطاقات التواصل", description: "أعبّر عن احتياجاتي ومشاعري.", kind: "talk" as const, tone: "purple" },
