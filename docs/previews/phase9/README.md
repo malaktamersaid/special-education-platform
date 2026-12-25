@@ -2,7 +2,7 @@
 
 Captured in GitHub Actions with Playwright and Chromium from the production build.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/51695251258
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/51696086292
 
 ## Tablet — 1024 × 768
 
@@ -38,6 +38,6 @@ GitHub Actions: https://github.com/malaktamersaid/special-education-platform/act
 - Wrong choices show a gentle hint and allow retry without losing stars.
 - Three correct answers complete the activity with three stars.
 - The existing one-apple WebP loads from its original path without copying it.
-- The two-apples image uses the GitHub Pages Base Path. If uploaded, it must load with non-zero natural dimensions and hide its placeholder; until upload, the temporary symbol must remain visible.
+- The uploaded two-apples image loads with non-zero natural dimensions under the GitHub Pages Base Path and hides its temporary symbol.
 - Result is saved in localStorage under sinad.math.two.lastResult.
 - Browser and Console errors: 0.
