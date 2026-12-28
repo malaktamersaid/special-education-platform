@@ -1883,3 +1883,143 @@ a {
   .aac-card { transition: none; }
   .aac-card.is-selected { transform: none; }
 }
+
+
+/* Phase 12 — unified visual system across adult, student, section, and activity screens. */
+:root {
+  --sinad-radius-card: 28px;
+  --sinad-radius-control: 18px;
+  --sinad-radius-soft: 22px;
+  --sinad-shadow-card: 0 10px 28px rgba(44, 69, 55, .065);
+  --sinad-shadow-raised: 0 14px 34px rgba(44, 69, 55, .09);
+  --sinad-space-section: clamp(18px, 3vw, 30px);
+  --sinad-touch: 72px;
+}
+body { font-size: 18px; line-height: 1.7; }
+button, input, textarea, select { font-family: inherit; }
+.app-shell { overflow-x: clip; }
+.preview-navigation { flex-wrap: wrap; border-radius: var(--sinad-radius-control); box-shadow: 0 3px 12px rgba(44,69,55,.035); }
+.preview-navigation__links { flex-wrap: wrap; overflow: visible; }
+.preview-navigation__links button { min-height: var(--sinad-touch); border-radius: 14px; }
+.big-button, .text-back-button, .role-option, .pin-key, .unlock-tabs button,
+.dashboard-nav button, .role-switch button, .exit-button, .audio-button {
+  min-height: var(--sinad-touch);
+  border-radius: var(--sinad-radius-control);
+}
+.big-button { box-shadow: 0 3px 10px rgba(44,69,55,.045); }
+.text-back-button { padding: 10px 18px; border: 1px solid var(--color-border); background: #fff; box-shadow: 0 3px 10px rgba(44,69,55,.035); }
+.login-card, .unlock-card, .handwash-step-card, .teeth-step-card,
+.activity-picker-card, .student-choice, .visual-card, .aac-card,
+.dashboard-stat, .dashboard-placeholder, .dashboard-content {
+  border-radius: var(--sinad-radius-card);
+  box-shadow: var(--sinad-shadow-card);
+}
+.login-card { gap: 20px; }
+.role-option { border-radius: var(--sinad-radius-control); }
+.flow-page, .unlock-page, .student-home, .adult-dashboard,
+.handwash-page, .teeth-page, .aac-page, .alf-page, .ba-page,
+.math-one-page, .math-two-page, .activity-section-page {
+  padding-block: 12px 34px;
+}
+.page-heading h1, .unlock-profile h1 { line-height: 1.45; }
+.handwash-heading, .teeth-heading { align-items: center; gap: 20px; }
+.handwash-heading h1, .teeth-heading h1 { line-height: 1.4; }
+.handwash-step-card, .teeth-step-card, .alf-step-card, .ba-step-card,
+.math-one-step-card, .math-two-step-card {
+  gap: var(--sinad-space-section);
+  padding: clamp(18px, 3vw, 32px);
+  border-radius: var(--sinad-radius-card);
+  box-shadow: var(--sinad-shadow-card);
+}
+.handwash-step-card__visual, .teeth-step-visual, .alf-step-visual,
+.math-one-step-visual, .math-two-step-visual {
+  min-width: 0;
+  border-radius: var(--sinad-radius-soft);
+}
+.handwash-question, .handwash-choices-title { line-height: 1.5; }
+.handwash-choices, .teeth-choices, .alf-choices, .ba-choices,
+.math-one-choices, .math-two-choices {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(12px, 2vw, 20px);
+}
+.handwash-choice, .teeth-choice, .alf-choice, .ba-choice,
+.math-one-choice, .math-two-choice {
+  display: flex;
+  min-width: 0;
+  min-height: 200px;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--sinad-radius-soft);
+  background: var(--color-surface);
+  box-shadow: 0 4px 14px rgba(44,69,55,.035);
+}
+.handwash-choice:hover:not(:disabled), .teeth-choice:hover:not(:disabled),
+.alf-choice:hover:not(:disabled), .ba-choice:hover:not(:disabled),
+.math-one-choice:hover:not(:disabled), .math-two-choice:hover:not(:disabled) {
+  border-color: #AFC8B8;
+  background: #F7FAF7;
+}
+.handwash-progress, .star-reward { border-radius: var(--sinad-radius-control); }
+.handwash-progress > div { height: 14px; border-radius: 99px; background: #E8EEE9; }
+.handwash-progress > div > span { border-radius: inherit; background: var(--color-primary); }
+.feedback-message { border-radius: var(--sinad-radius-control); padding: 16px 20px; }
+.handwash-complete, .teeth-complete, .alf-complete, .ba-complete,
+.math-one-complete, .math-two-complete {
+  min-height: 500px;
+  padding: clamp(24px, 5vw, 52px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--sinad-radius-card);
+  background: rgba(255,255,255,.86);
+  box-shadow: var(--sinad-shadow-card);
+}
+.handwash-complete__actions { width: min(100%, 420px); }
+.aac-card { min-height: 220px; border-radius: var(--sinad-radius-card); box-shadow: var(--sinad-shadow-card); }
+.activity-picker-card { min-height: 360px; border-radius: var(--sinad-radius-card); }
+.student-choice { border-radius: var(--sinad-radius-card); }
+.dashboard-header, .dashboard-content__heading { gap: 18px; }
+.dashboard-sidebar, .dashboard-content, .dashboard-stat { border-radius: var(--sinad-radius-card); }
+.site-header { gap: 14px; }
+.site-footer { flex-wrap: wrap; }
+img { max-width: 100%; }
+:focus-visible { outline-color: #456F5B; }
+
+@media (max-width: 760px) {
+  .app-shell { padding-inline: 14px; }
+  .site-header { padding: 14px 2px 12px; }
+  .site-brand__text strong { font-size: 16px; }
+  .site-brand__text small, .site-header__tag { font-size: 12px; }
+  .brand-mark { width: 42px; height: 42px; border-radius: 14px; }
+  .preview-navigation { gap: 8px; margin: 12px 0 18px; padding: 9px; }
+  .preview-navigation__links { gap: 6px; }
+  .preview-navigation__links button { min-height: 52px; padding: 7px 10px; font-size: 12px; }
+  .handwash-heading, .teeth-heading { align-items: flex-start; }
+  .handwash-heading h1, .teeth-heading h1 { font-size: 26px; }
+  .handwash-step-card, .teeth-step-card, .alf-step-card,
+  .math-one-step-card, .math-two-step-card { gap: 12px; padding: 14px; }
+  .handwash-step-card__visual, .teeth-step-visual,
+  .alf-step-visual, .math-one-step-visual, .math-two-step-visual { min-height: 180px; }
+  .handwash-choice, .teeth-choice, .alf-choice, .ba-choice,
+  .math-one-choice, .math-two-choice { min-height: 156px; padding: 10px 7px; gap: 8px; border-radius: 18px; }
+  .handwash-choice strong, .teeth-choice strong { font-size: 16px; line-height: 1.5; }
+  .handwash-choices-title { margin: 16px 0 10px; font-size: 20px; }
+  .handwash-complete, .teeth-complete, .alf-complete, .ba-complete,
+  .math-one-complete, .math-two-complete { min-height: 430px; padding: 22px 14px; }
+  .activity-section-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .activity-picker-card { min-height: 270px; }
+  .aac-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .aac-card { min-height: 178px; }
+  .site-footer { font-size: 11px; }
+}
+@media (max-width: 380px) {
+  .app-shell { padding-inline: 10px; }
+  .activity-section-grid { gap: 8px; }
+  .activity-picker-card { padding-inline: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
