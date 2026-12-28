@@ -4,7 +4,7 @@ Playwright Chromium captures from the production build.
 
 Tablet: 1024 × 768. Mobile: 390 × 844.
 
-Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52406721819
+Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52410025750
 
 Each screen has a tablet and mobile full-page capture.
 
@@ -189,6 +189,20 @@ Each screen has a tablet and mobile full-page capture.
 ![نشاط حرف الميم mobile](arabic-meem-mobile.png)
 
 [Open mobile image](arabic-meem-mobile.png)
+
+## نشاط حرف السين
+
+### Tablet
+
+![نشاط حرف السين tablet](arabic-seen-tablet.png)
+
+[Open tablet image](arabic-seen-tablet.png)
+
+### Mobile
+
+![نشاط حرف السين mobile](arabic-seen-mobile.png)
+
+[Open mobile image](arabic-seen-mobile.png)
 
 ## نشاط الرقم ١
 
@@ -428,6 +442,19 @@ Browser page errors: 0. Console errors: 0.
     "issues": []
   },
   {
+    "screen": "نشاط حرف السين",
+    "viewport": "tablet",
+    "viewportWidth": 1024,
+    "documentWidth": 1024,
+    "pageHeight": 1374,
+    "direction": "rtl",
+    "fontLoaded": true,
+    "outside": [],
+    "clipped": [],
+    "smallTargets": [],
+    "issues": []
+  },
+  {
     "screen": "نشاط الرقم ١",
     "viewport": "tablet",
     "viewportWidth": 1024,
@@ -637,6 +664,19 @@ Browser page errors: 0. Console errors: 0.
   },
   {
     "screen": "نشاط حرف الميم",
+    "viewport": "mobile",
+    "viewportWidth": 390,
+    "documentWidth": 390,
+    "pageHeight": 1651,
+    "direction": "rtl",
+    "fontLoaded": true,
+    "outside": [],
+    "clipped": [],
+    "smallTargets": [],
+    "issues": []
+  },
+  {
+    "screen": "نشاط حرف السين",
     "viewport": "mobile",
     "viewportWidth": 390,
     "documentWidth": 390,

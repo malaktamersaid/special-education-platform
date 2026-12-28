@@ -2,7 +2,7 @@
 
 Captured from the production build using Playwright and Chromium.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52406721819
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52410025750
 
 ## Life skills picker
 
