@@ -11,7 +11,7 @@ type Step = { title: string; question: string; prompt: string; hint: string; cho
 const steps: Step[] = [
 {title:"أتعرف على الرقم ثلاثة",question:"اختر الرقم ٣.",prompt:"هذا هو الرقم ثلاثة.",hint:"انظر إلى شكل الرقم ثلاثة. جرّب مرة أخرى.",choices:[{id:"three-first",label:"٣",correct:true,kind:"number",number:"٣"},{id:"two",label:"٢",correct:false,kind:"number",number:"٢"}]},
 {title:"أعدّ التفاحات",question:"اختر صورة الثلاث تفاحات.",prompt:"أين توجد ثلاث تفاحات؟",hint:"ابحث عن صورة فيها ثلاث تفاحات. جرّب مرة أخرى.",choices:[{id:"three-apples",label:"ثلاث تفاحات",correct:true,kind:"image",image:"three-apples"},{id:"two-apples",label:"تفاحتان",correct:false,kind:"image",image:"two-apples"}]},
-{title:"أميز الرقم ثلاثة",question:"اختر الرقم ٣ مرة أخرى.",prompt:"تذكّر شكل الرقم ثلاثة.",hint:"ابحث عن الرقم ثلاثة، وليس الرقم ثلاثة. جرّب مرة أخرى.",choices:[{id:"two-last",label:"٢",correct:false,kind:"number",number:"٢"},{id:"three-last",label:"٣",correct:true,kind:"number",number:"٣"}]}
+{title:"أميز الرقم ثلاثة",question:"اختر الرقم ٣ مرة أخرى.",prompt:"تذكّر شكل الرقم ثلاثة.",hint:"ابحث عن الرقم ثلاثة، وليس الرقم اثنين. جرّب مرة أخرى.",choices:[{id:"two-last",label:"٢",correct:false,kind:"number",number:"٢"},{id:"three-last",label:"٣",correct:true,kind:"number",number:"٣"}]}
 ];
 const base = import.meta.env.BASE_URL;
 const imagePaths = { "three-apples": base + "assets/math/one/three-apples.webp", "two-apples": base + "assets/math/two/two-apples.webp" };
