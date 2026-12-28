@@ -4,7 +4,7 @@ Playwright Chromium captures from the production build.
 
 Tablet: 1024 × 768. Mobile: 390 × 844.
 
-Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52321597478
+Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52403880892
 
 Each screen has a tablet and mobile full-page capture.
 
@@ -176,6 +176,20 @@ Each screen has a tablet and mobile full-page capture.
 
 [Open mobile image](arabic-ba-mobile.png)
 
+## نشاط حرف الميم
+
+### Tablet
+
+![نشاط حرف الميم tablet](arabic-meem-tablet.png)
+
+[Open tablet image](arabic-meem-tablet.png)
+
+### Mobile
+
+![نشاط حرف الميم mobile](arabic-meem-mobile.png)
+
+[Open mobile image](arabic-meem-mobile.png)
+
 ## نشاط الرقم ١
 
 ### Tablet
@@ -313,7 +327,7 @@ Browser page errors: 0. Console errors: 0.
     "viewport": "tablet",
     "viewportWidth": 1024,
     "documentWidth": 1024,
-    "pageHeight": 1208,
+    "pageHeight": 1770,
     "direction": "rtl",
     "fontLoaded": true,
     "outside": [],
@@ -375,6 +389,19 @@ Browser page errors: 0. Console errors: 0.
   },
   {
     "screen": "نشاط حرف الباء",
+    "viewport": "tablet",
+    "viewportWidth": 1024,
+    "documentWidth": 1024,
+    "pageHeight": 1374,
+    "direction": "rtl",
+    "fontLoaded": true,
+    "outside": [],
+    "clipped": [],
+    "smallTargets": [],
+    "issues": []
+  },
+  {
+    "screen": "نشاط حرف الميم",
     "viewport": "tablet",
     "viewportWidth": 1024,
     "documentWidth": 1024,
@@ -508,7 +535,7 @@ Browser page errors: 0. Console errors: 0.
     "viewport": "mobile",
     "viewportWidth": 390,
     "documentWidth": 390,
-    "pageHeight": 1210,
+    "pageHeight": 1575,
     "direction": "rtl",
     "fontLoaded": true,
     "outside": [],
@@ -570,6 +597,19 @@ Browser page errors: 0. Console errors: 0.
   },
   {
     "screen": "نشاط حرف الباء",
+    "viewport": "mobile",
+    "viewportWidth": 390,
+    "documentWidth": 390,
+    "pageHeight": 1651,
+    "direction": "rtl",
+    "fontLoaded": true,
+    "outside": [],
+    "clipped": [],
+    "smallTargets": [],
+    "issues": []
+  },
+  {
+    "screen": "نشاط حرف الميم",
     "viewport": "mobile",
     "viewportWidth": 390,
     "documentWidth": 390,

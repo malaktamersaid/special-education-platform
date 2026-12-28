@@ -2,7 +2,7 @@
 
 Captured with Playwright and Chromium from the production build.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52321597478
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52403880892
 
 ## Math — Tablet 1024 × 768
 
@@ -22,7 +22,7 @@ GitHub Actions: https://github.com/malaktamersaid/special-education-platform/act
 
 ## Automated checks
 
-- Both section pages show exactly two large, touch-friendly activity cards.
-- Math cards open the existing number 1 and number 2 activities; Arabic cards open the existing Alif and Baa activities.
+- The Math picker shows two large, touch-friendly cards; the Arabic picker shows three.
+- Math cards open the existing number 1 and number 2 activities; Arabic cards open the Alif, Baa, and Meem activities.
 - Both pages render RTL and the back button returns to the student home.
 - Browser and Console errors: 0.
