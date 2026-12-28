@@ -42,8 +42,13 @@ async function runViewport(browser, viewport, suffix) {
   await page.locator('.student-section-card__action[aria-label="افتح قسم المهارات الحياتية"]').click();
   const picker = page.locator('.activity-section-page[data-section="life-skills"]');
   await picker.waitFor();
-  if (await picker.locator(".activity-picker-card").count() !== 2) throw new Error("Life skills picker must show exactly handwashing and teeth brushing.");
+  if (await picker.locator(".activity-picker-card").count() !== 3) throw new Error("Life skills picker must show exactly handwashing, teeth brushing, and school bag.");
   await page.screenshot({ path: path.join(output, "life-skills-picker-" + suffix + ".png"), fullPage: true, animations: "disabled" });
+  await picker.locator('[data-activity-id="school-bag"]').click();
+  await page.locator(".bag-page").waitFor();
+  if (!page.url().endsWith("#/activities/school-bag")) throw new Error("School bag card must open its activity.");
+  await page.goto(origin + basePath + "#/sections/life-skills", { waitUntil: "networkidle" });
+  await page.locator('.activity-section-page[data-section="life-skills"]').waitFor();
   await picker.locator('[data-activity-id="handwashing"]').click();
   await page.locator(".handwash-page").waitFor();
   if (!page.url().endsWith("#/activities/handwashing")) throw new Error("Handwashing card must open the existing handwashing activity.");
@@ -103,7 +108,7 @@ try {
     "## Teeth brushing steps — tablet", ...steps.map((_, i) => "![Step " + (i + 1) + " — tablet](teeth-step-" + (i + 1) + "-tablet.png)"),
     "", "## Teeth brushing steps — mobile", ...steps.map((_, i) => "![Step " + (i + 1) + " — mobile](teeth-step-" + (i + 1) + "-mobile.png)"),
     "", "## Completion", "", "![Completion — tablet](teeth-complete-tablet.png)", "", "![Completion — mobile](teeth-complete-mobile.png)", "",
-    "## Automated checks", "", "- Life skills picker contains exactly handwashing and teeth brushing.",
+    "## Automated checks", "", "- Life skills picker contains exactly three cards: handwashing, teeth brushing, and school bag; the school bag card opens its activity.",
     "- The four steps appear in the requested order, each with exactly two choices.",
     "- Wrong answer shows a gentle hint and permits retry; correct answers award four stars and save to sinad.teeth.lastResult.",
     "- All four image paths use /special-education-platform/assets/teeth/ and temporary fallbacks remain visible until each file loads.",
