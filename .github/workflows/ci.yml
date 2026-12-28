@@ -74,6 +74,9 @@ jobs:
       - name: Capture teeth brushing activity tablet and mobile previews
         run: npm run previews:phase11
 
+      - name: Capture unified design system gallery across every screen and viewport
+        run: npm run previews:design-system
+
       - name: Archive screenshots for visual inspection
         if: always()
         uses: actions/upload-artifact@v4
@@ -89,6 +92,7 @@ jobs:
             docs/previews/phase9/
             docs/previews/phase10/
             docs/previews/phase11/
+            docs/previews/design-system/
           if-no-files-found: warn
           retention-days: 14
 
@@ -96,7 +100,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/previews/phase3 docs/previews/phase4 docs/previews/phase5 docs/previews/phase6 docs/previews/phase7 docs/previews/phase8 docs/previews/phase9 docs/previews/phase10 docs/previews/phase11 docs/PROJECT_STATE.md
+          git add docs/previews/design-system docs/previews/phase3 docs/previews/phase4 docs/previews/phase5 docs/previews/phase6 docs/previews/phase7 docs/previews/phase8 docs/previews/phase9 docs/previews/phase10 docs/previews/phase11 docs/PROJECT_STATE.md
           if ! git diff --cached --quiet; then
             git commit -m "docs: add UI screenshots and reports [skip ci]"
             git push origin HEAD:main
