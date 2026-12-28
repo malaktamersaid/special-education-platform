@@ -82,7 +82,7 @@ try {
     "", "## Arabic — Tablet 1024 × 768", "", "![Arabic picker tablet](arabic-picker-tablet.png)",
     "", "## Math — Mobile 390 × 844", "", "![Math picker mobile](math-picker-mobile.png)",
     "", "## Arabic — Mobile 390 × 844", "", "![Arabic picker mobile](arabic-picker-mobile.png)",
-    "", "## Automated checks", "", "- Both section pages show exactly two large, touch-friendly activity cards.",
+    "", "## Automated checks", "", "- The Math picker shows two large, touch-friendly cards; the Arabic picker shows three.",
     "- Math cards open the existing number 1 and number 2 activities; Arabic cards open the Alif, Baa, and Meem activities.",
     "- Both pages render RTL and the back button returns to the student home.", "- Browser and Console errors: " + errors.length + "."
   ].join("\n") + "\n";
