@@ -20,6 +20,7 @@ const screens = [
   { id: "teeth", label: "نشاط غسل الأسنان", hash: "#/activities/teeth", selector: ".teeth-page" },
   { id: "arabic-alf", label: "نشاط حرف الألف", hash: "#/activities/arabic/alf", selector: ".alf-page" },
   { id: "arabic-ba", label: "نشاط حرف الباء", hash: "#/activities/arabic/ba", selector: ".ba-page" },
+  { id: "arabic-meem", label: "نشاط حرف الميم", hash: "#/activities/arabic/meem", selector: ".meem-page" },
   { id: "math-one", label: "نشاط الرقم ١", hash: "#/activities/math/one", selector: ".math-one-page" },
   { id: "math-two", label: "نشاط الرقم ٢", hash: "#/activities/math/two", selector: ".math-two-page" },
   { id: "aac", label: "بطاقات التواصل", hash: "#/aac", selector: ".aac-page" },
