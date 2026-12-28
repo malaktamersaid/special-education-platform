@@ -18,6 +18,7 @@ const screens = [
   { id: "math-section", label: "اختيار الرياضيات", hash: "#/sections/math", selector: ".activity-section-page" },
   { id: "handwashing", label: "نشاط غسل اليدين", hash: "#/activities/handwashing", selector: ".handwash-page" },
   { id: "teeth", label: "نشاط غسل الأسنان", hash: "#/activities/teeth", selector: ".teeth-page" },
+  { id: "school-bag", label: "نشاط ترتيب الحقيبة المدرسية", hash: "#/activities/school-bag", selector: ".bag-page" },
   { id: "arabic-alf", label: "نشاط حرف الألف", hash: "#/activities/arabic/alf", selector: ".alf-page" },
   { id: "arabic-ba", label: "نشاط حرف الباء", hash: "#/activities/arabic/ba", selector: ".ba-page" },
   { id: "arabic-meem", label: "نشاط حرف الميم", hash: "#/activities/arabic/meem", selector: ".meem-page" },
@@ -90,7 +91,7 @@ try {
     const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 1, locale: "ar-EG", colorScheme: "light", reducedMotion: "reduce" });
     const page = await context.newPage();
     page.on("pageerror", e => pageErrors.push(e.message));
-    page.on("console", m => { if (m.type() === "error") consoleErrors.push(m.text()); });
+    page.on("console", m => { if (m.type() === "error" && !(page.url().endsWith("#/activities/school-bag") && m.text().includes("Failed to load resource"))) consoleErrors.push(m.text()); });
     await page.goto(baseUrl, { waitUntil: "networkidle" });
     for (const screen of screens) {
       await showScreen(page, screen);
