@@ -1,0 +1,22 @@
+.meem-page .alf-main-letter{color:#527D9A}
+.meem-main-letter{color:#527D9A}
+.meem-step-visual--picture{background:#F6E3DC}
+.meem-step-image-wrap{position:relative;display:grid;width:180px;height:150px;place-items:center}
+.meem-step-image{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain}
+.meem-step-image-placeholder{position:absolute;inset:0;display:none;place-items:center;font-size:92px}
+.meem-choices{max-width:760px}
+.meem-choices--letters .meem-choice{min-height:190px}
+.meem-choice-letter{display:grid;min-height:112px;min-width:112px;place-items:center;color:#385A73;font-size:88px;font-weight:700;line-height:1.2}
+.meem-choice-image-wrap{position:relative;display:grid;width:150px;height:116px;place-items:center}
+.meem-choice-image{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain}
+.meem-choice-image-placeholder{position:absolute;inset:0;display:none;place-items:center;font-size:82px}
+.meem-choice:disabled{cursor:default}
+.meem-complete .alf-complete__art{color:#527D9A}
+@media(max-width:700px){
+  .meem-choices--letters .meem-choice{min-height:150px}
+  .meem-choice-letter{min-height:88px;min-width:88px;font-size:72px}
+  .meem-choice-image-wrap{width:112px;height:88px}
+  .meem-choice-image-placeholder{font-size:66px}
+  .meem-step-image-wrap{width:140px;height:120px}
+  .meem-step-image-placeholder{font-size:76px}
+}
