@@ -13,6 +13,7 @@ const activities = {
   "life-skills": [
     { id: "handwashing", title: "غسل اليدين", symbol: "🫧", description: "أتعلم خطوات غسل اليدين", href: "/activities/handwashing", image: "assets/handwashing/complete-clean-hands.webp", alt: "يدان نظيفتان" },
     { id: "teeth", title: "غسل الأسنان", symbol: "🪥", description: "أتعلم خطوات غسل الأسنان", href: "/activities/teeth", image: null, alt: "فرشاة أسنان" },
+    { id: "school-bag", title: "ترتيب الحقيبة المدرسية", symbol: "🎒", description: "أرتب أغراضي وأستعد للمدرسة", href: "/activities/school-bag", image: null, alt: "حقيبة مدرسية" },
   ],
   math: [
     { id: "one", title: "رقم ١", symbol: "١", description: "أتعرف على الرقم واحد", href: "/activities/math/one", image: "assets/math/one/one-apple.webp", alt: "تفاحة واحدة" },
