@@ -21,6 +21,7 @@
     "previews:phase9": "node scripts/capture-phase9-previews.mjs",
     "previews:phase10": "node scripts/capture-phase10-previews.mjs",
     "previews:phase11": "node scripts/capture-phase11-previews.mjs",
+    "previews:phase12": "node scripts/capture-phase12-previews.mjs",
     "previews:design-system": "node scripts/capture-design-system.mjs"
   },
   "dependencies": {
