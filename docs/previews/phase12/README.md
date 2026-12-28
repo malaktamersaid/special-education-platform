@@ -2,7 +2,7 @@
 
 لقطات واختبارات Playwright باستخدام Chromium من production build.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52410025750
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52412471958
 
 الصور الفعلية مؤجلة؛ استُخدمت رموز موزة وبرتقالة مؤقتة في اختبار اللقطات مع التحقق من مسارات الصور المعتمدة.
 

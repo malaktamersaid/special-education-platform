@@ -4,7 +4,7 @@ Playwright Chromium captures from the production build.
 
 Tablet: 1024 × 768. Mobile: 390 × 844.
 
-Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52410025750
+Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52412471958
 
 Each screen has a tablet and mobile full-page capture.
 
@@ -147,6 +147,20 @@ Each screen has a tablet and mobile full-page capture.
 ![نشاط غسل الأسنان mobile](teeth-mobile.png)
 
 [Open mobile image](teeth-mobile.png)
+
+## نشاط ترتيب الحقيبة المدرسية
+
+### Tablet
+
+![نشاط ترتيب الحقيبة المدرسية tablet](school-bag-tablet.png)
+
+[Open tablet image](school-bag-tablet.png)
+
+### Mobile
+
+![نشاط ترتيب الحقيبة المدرسية mobile](school-bag-mobile.png)
+
+[Open mobile image](school-bag-mobile.png)
 
 ## نشاط حرف الألف
 
@@ -342,7 +356,7 @@ Browser page errors: 0. Console errors: 0.
     "viewport": "tablet",
     "viewportWidth": 1024,
     "documentWidth": 1024,
-    "pageHeight": 1208,
+    "pageHeight": 1770,
     "direction": "rtl",
     "fontLoaded": true,
     "outside": [],
@@ -391,6 +405,19 @@ Browser page errors: 0. Console errors: 0.
   },
   {
     "screen": "نشاط غسل الأسنان",
+    "viewport": "tablet",
+    "viewportWidth": 1024,
+    "documentWidth": 1024,
+    "pageHeight": 1388,
+    "direction": "rtl",
+    "fontLoaded": true,
+    "outside": [],
+    "clipped": [],
+    "smallTargets": [],
+    "issues": []
+  },
+  {
+    "screen": "نشاط ترتيب الحقيبة المدرسية",
     "viewport": "tablet",
     "viewportWidth": 1024,
     "documentWidth": 1024,
@@ -576,7 +603,7 @@ Browser page errors: 0. Console errors: 0.
     "viewport": "mobile",
     "viewportWidth": 390,
     "documentWidth": 390,
-    "pageHeight": 1210,
+    "pageHeight": 1633,
     "direction": "rtl",
     "fontLoaded": true,
     "outside": [],
@@ -629,6 +656,19 @@ Browser page errors: 0. Console errors: 0.
     "viewportWidth": 390,
     "documentWidth": 390,
     "pageHeight": 1623,
+    "direction": "rtl",
+    "fontLoaded": true,
+    "outside": [],
+    "clipped": [],
+    "smallTargets": [],
+    "issues": []
+  },
+  {
+    "screen": "نشاط ترتيب الحقيبة المدرسية",
+    "viewport": "mobile",
+    "viewportWidth": 390,
+    "documentWidth": 390,
+    "pageHeight": 1690,
     "direction": "rtl",
     "fontLoaded": true,
     "outside": [],

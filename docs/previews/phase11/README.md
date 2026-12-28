@@ -2,7 +2,7 @@
 
 Captured from the production build using Playwright and Chromium.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52410025750
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52412471958
 
 ## Life skills picker
 
@@ -30,7 +30,7 @@ GitHub Actions: https://github.com/malaktamersaid/special-education-platform/act
 
 ## Automated checks
 
-- Life skills picker contains exactly handwashing and teeth brushing.
+- Life skills picker contains exactly three cards: handwashing, teeth brushing, and school bag; the school bag card opens its activity.
 - The four steps appear in the requested order, each with exactly two choices.
 - Wrong answer shows a gentle hint and permits retry; correct answers award four stars and save to sinad.teeth.lastResult.
 - All four image paths use /special-education-platform/assets/teeth/ and temporary fallbacks remain visible until each file loads.
