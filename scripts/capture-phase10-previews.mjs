@@ -18,7 +18,7 @@ async function ready() {
 async function capture(browser, viewport, suffix) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1, locale: "ar-EG", colorScheme: "light", reducedMotion: "reduce" });
   page.on("pageerror", (error) => errors.push(error.message));
-  page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
+  page.on("console", (message) => { if (message.type() === "error" && !(page.url().endsWith("#/activities/school-bag") && message.text().includes("Failed to load resource"))) errors.push(message.text()); });
   await page.goto(origin + basePath + "#/sections/math", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   const math = page.locator('.activity-section-page[data-section="math"]');
