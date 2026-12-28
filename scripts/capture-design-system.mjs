@@ -23,6 +23,7 @@ const screens = [
   { id: "arabic-meem", label: "نشاط حرف الميم", hash: "#/activities/arabic/meem", selector: ".meem-page" },
   { id: "math-one", label: "نشاط الرقم ١", hash: "#/activities/math/one", selector: ".math-one-page" },
   { id: "math-two", label: "نشاط الرقم ٢", hash: "#/activities/math/two", selector: ".math-two-page" },
+  { id: "math-three", label: "نشاط الرقم ٣", hash: "#/activities/math/three", selector: ".math-three-page" },
   { id: "aac", label: "بطاقات التواصل", hash: "#/aac", selector: ".aac-page" },
 ];
 const diagnostics = [];

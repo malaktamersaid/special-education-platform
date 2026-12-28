@@ -23,9 +23,9 @@ async function capture(browser, viewport, suffix) {
   await page.evaluate(() => document.fonts.ready);
   const math = page.locator('.activity-section-page[data-section="math"]');
   await math.waitFor();
-  if (await math.locator(".activity-picker-card").count() !== 2) throw new Error("Math picker must show exactly number one and number two.");
+  if (await math.locator(".activity-picker-card").count() !== 3) throw new Error("Math picker must show exactly number one, number two, and number three.");
   if (await math.evaluate((el) => getComputedStyle(el).direction) !== "rtl") throw new Error("Math picker must be RTL.");
-  for (const id of ["one", "two"]) {
+  for (const id of ["one", "two", "three"]) {
     const card = math.locator('[data-activity-id="' + id + '"]');
     if (!(await card.isVisible())) throw new Error("Math activity card " + id + " must be visible.");
     if (!(await card.locator(".activity-picker-card__symbol").innerText()).trim()) throw new Error("Math card must show a large number.");
@@ -39,6 +39,10 @@ async function capture(browser, viewport, suffix) {
   await page.locator(".math-two-page").waitFor();
   if (!page.url().endsWith("#/activities/math/two")) throw new Error("Number two card must open the existing number two activity.");
 
+  await page.goto(origin + basePath + "#/sections/math", { waitUntil: "networkidle" });
+  await page.locator('.activity-section-page[data-section="math"]').locator('[data-activity-id="three"]').click();
+  await page.locator(".math-three-page").waitFor();
+  if (!page.url().endsWith("#/activities/math/three")) throw new Error("Math picker must open number three.");
   await page.goto(origin + basePath + "#/sections/arabic", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   const arabic = page.locator('.activity-section-page[data-section="arabic"]');
@@ -82,8 +86,8 @@ try {
     "", "## Arabic — Tablet 1024 × 768", "", "![Arabic picker tablet](arabic-picker-tablet.png)",
     "", "## Math — Mobile 390 × 844", "", "![Math picker mobile](math-picker-mobile.png)",
     "", "## Arabic — Mobile 390 × 844", "", "![Arabic picker mobile](arabic-picker-mobile.png)",
-    "", "## Automated checks", "", "- The Math picker shows two large, touch-friendly cards; the Arabic picker shows three.",
-    "- Math cards open the existing number 1 and number 2 activities; Arabic cards open the Alif, Baa, and Meem activities.",
+    "", "## Automated checks", "", "- The Math picker shows three large, touch-friendly cards; the Arabic picker shows three.",
+    "- Math cards open the existing number 1, number 2, and number 3 activities; Arabic cards open the Alif, Baa, and Meem activities.",
     "- Both pages render RTL and the back button returns to the student home.", "- Browser and Console errors: " + errors.length + "."
   ].join("\n") + "\n";
   await writeFile(path.join(output, "README.md"), gallery, "utf8");

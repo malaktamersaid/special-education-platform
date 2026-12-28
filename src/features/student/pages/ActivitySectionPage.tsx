@@ -16,6 +16,7 @@ const activities = {
   math: [
     { id: "one", title: "رقم ١", symbol: "١", description: "أتعرف على الرقم واحد", href: "/activities/math/one", image: "assets/math/one/one-apple.webp", alt: "تفاحة واحدة" },
     { id: "two", title: "رقم ٢", symbol: "٢", description: "أتعرف على الرقم اثنين", href: "/activities/math/two", image: "assets/math/two/two-apples.webp", alt: "تفاحتان" },
+    { id: "three", title: "رقم ٣", symbol: "٣", description: "أتعرف على الرقم ثلاثة", href: "/activities/math/three", image: "assets/math/one/three-apples.webp", alt: "ثلاث تفاحات" },
   ],
 } as const;
 
