@@ -1,0 +1,12 @@
+.seen-page .seen-main-letter,.seen-main-letter{color:#527D9A}
+.seen-step-visual--picture{background:#F6E3DC}
+.seen-step-image-wrap{display:grid;width:180px;height:150px;place-items:center}
+.seen-step-image{display:block;width:100%;height:100%;object-fit:contain}
+.seen-choices{max-width:760px}
+.seen-choices--letters .seen-choice{min-height:190px}
+.seen-choice-letter{display:grid;min-height:112px;min-width:112px;place-items:center;color:#385A73;font-size:88px;font-weight:700;line-height:1.2}
+.seen-choice-image-wrap{display:grid;width:150px;height:116px;place-items:center}
+.seen-choice-image{display:block;width:100%;height:100%;object-fit:contain}
+.seen-choice:disabled{cursor:default}
+.seen-complete .alf-complete__art{color:#527D9A}
+@media(max-width:700px){.seen-choices--letters .seen-choice{min-height:150px}.seen-choice-letter{min-height:88px;min-width:88px;font-size:72px}.seen-choice-image-wrap{width:112px;height:88px}.seen-step-image-wrap{width:140px;height:120px}}
