@@ -74,6 +74,9 @@ jobs:
       - name: Capture teeth brushing activity tablet and mobile previews
         run: npm run previews:phase11
 
+      - name: Capture Arabic Meem activity tablet and mobile previews
+        run: npm run previews:phase12
+
       - name: Capture unified design system gallery across every screen and viewport
         run: npm run previews:design-system
 
@@ -92,6 +95,7 @@ jobs:
             docs/previews/phase9/
             docs/previews/phase10/
             docs/previews/phase11/
+            docs/previews/phase12/
             docs/previews/design-system/
           if-no-files-found: warn
           retention-days: 14
