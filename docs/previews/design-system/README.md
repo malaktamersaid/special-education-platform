@@ -4,7 +4,7 @@ Playwright Chromium captures from the production build.
 
 Tablet: 1024 × 768. Mobile: 390 × 844.
 
-Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52403880892
+Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52406721819
 
 Each screen has a tablet and mobile full-page capture.
 
@@ -218,6 +218,20 @@ Each screen has a tablet and mobile full-page capture.
 
 [Open mobile image](math-two-mobile.png)
 
+## نشاط الرقم ٣
+
+### Tablet
+
+![نشاط الرقم ٣ tablet](math-three-tablet.png)
+
+[Open tablet image](math-three-tablet.png)
+
+### Mobile
+
+![نشاط الرقم ٣ mobile](math-three-mobile.png)
+
+[Open mobile image](math-three-mobile.png)
+
 ## بطاقات التواصل
 
 ### Tablet
@@ -340,7 +354,7 @@ Browser page errors: 0. Console errors: 0.
     "viewport": "tablet",
     "viewportWidth": 1024,
     "documentWidth": 1024,
-    "pageHeight": 1208,
+    "pageHeight": 1770,
     "direction": "rtl",
     "fontLoaded": true,
     "outside": [],
@@ -428,6 +442,19 @@ Browser page errors: 0. Console errors: 0.
   },
   {
     "screen": "نشاط الرقم ٢",
+    "viewport": "tablet",
+    "viewportWidth": 1024,
+    "documentWidth": 1024,
+    "pageHeight": 1406,
+    "direction": "rtl",
+    "fontLoaded": true,
+    "outside": [],
+    "clipped": [],
+    "smallTargets": [],
+    "issues": []
+  },
+  {
+    "screen": "نشاط الرقم ٣",
     "viewport": "tablet",
     "viewportWidth": 1024,
     "documentWidth": 1024,
@@ -548,7 +575,7 @@ Browser page errors: 0. Console errors: 0.
     "viewport": "mobile",
     "viewportWidth": 390,
     "documentWidth": 390,
-    "pageHeight": 1210,
+    "pageHeight": 1575,
     "direction": "rtl",
     "fontLoaded": true,
     "outside": [],
@@ -636,6 +663,19 @@ Browser page errors: 0. Console errors: 0.
   },
   {
     "screen": "نشاط الرقم ٢",
+    "viewport": "mobile",
+    "viewportWidth": 390,
+    "documentWidth": 390,
+    "pageHeight": 1691,
+    "direction": "rtl",
+    "fontLoaded": true,
+    "outside": [],
+    "clipped": [],
+    "smallTargets": [],
+    "issues": []
+  },
+  {
+    "screen": "نشاط الرقم ٣",
     "viewport": "mobile",
     "viewportWidth": 390,
     "documentWidth": 390,

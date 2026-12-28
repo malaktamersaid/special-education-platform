@@ -2,7 +2,7 @@
 
 Captured in GitHub Actions with Playwright and Chromium. The eight approved local WebP images are loaded from the production build using the configured Vite Base Path.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52403880892
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52406721819
 
 ## Tablet — 1024 × 768
 ![AAC tablet](aac-tablet.png)
