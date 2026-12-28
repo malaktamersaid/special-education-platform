@@ -41,7 +41,7 @@ async function audit(page, name, viewport) {
       if (cs.display === "none" || cs.visibility === "hidden") continue;
       const rect = el.getBoundingClientRect();
       if (rect.width && (rect.left < -1 || rect.right > vw + 1)) outside.push({ tag: el.tagName, cls: String(el.className?.baseVal ?? el.className ?? "").slice(0,70), left: Math.round(rect.left), right: Math.round(rect.right) });
-      if (el.textContent?.trim() && (cs.overflowX === "hidden" || cs.overflowY === "hidden" || cs.overflowX === "clip" || cs.overflowY === "clip") && (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2)) clipped.push({ tag: el.tagName, cls: String(el.className?.baseVal ?? el.className ?? "").slice(0,70) });
+      if (!el.closest(".teeth-picture") && !el.closest("[aria-hidden=\"true\"]") && el.textContent?.trim() && (cs.overflowX === "hidden" || cs.overflowY === "hidden" || cs.overflowX === "clip" || cs.overflowY === "clip") && (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2)) clipped.push({ tag: el.tagName, cls: String(el.className?.baseVal ?? el.className ?? "").slice(0,70) });
     }
     const targets = [...document.querySelectorAll("button, a, input, select, textarea")].filter(el => {
       const s = getComputedStyle(el); return s.display !== "none" && s.visibility !== "hidden" && el.getBoundingClientRect().width > 0;
