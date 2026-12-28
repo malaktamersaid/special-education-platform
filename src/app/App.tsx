@@ -7,6 +7,7 @@ import { TeethBrushingActivityPage } from "../features/student/pages/TeethBrushi
 import { AACCardsPage } from "../features/student/pages/AACCardsPage";
 import { ArabicAlifActivityPage } from "../features/student/pages/ArabicAlifActivityPage";
 import { ArabicBaActivityPage } from "../features/student/pages/ArabicBaActivityPage";
+import { ArabicMeemActivityPage } from "../features/student/pages/ArabicMeemActivityPage";
 import { MathOneActivityPage } from "../features/student/pages/MathOneActivityPage";
 import { MathTwoActivityPage } from "../features/student/pages/MathTwoActivityPage";
 import { ActivitySectionPage } from "../features/student/pages/ActivitySectionPage";
@@ -31,9 +32,9 @@ const previewScreens: { id: DemoScreen; label: string }[] = [
 ];
 
 function App() {
-  const [screen, setScreen] = useState<DemoScreen | "handwashing" | "aac" | "arabic-alf" | "math-one" | "arabic-ba" | "math-two" | "arabic-section" | "math-section" | "life-skills-section" | "teeth">(() => window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/activities/teeth" ? "teeth" : window.location.hash === "#/sections/life-skills" ? "life-skills-section" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/arabic/ba" ? "arabic-ba" : window.location.hash === "#/activities/math/one" ? "math-one" : window.location.hash === "#/activities/math/two" ? "math-two" : window.location.hash === "#/sections/arabic" ? "arabic-section" : window.location.hash === "#/sections/math" ? "math-section" : "adult-login");
+  const [screen, setScreen] = useState<DemoScreen | "handwashing" | "aac" | "arabic-alf" | "math-one" | "arabic-ba" | "arabic-meem" | "math-two" | "arabic-section" | "math-section" | "life-skills-section" | "teeth">(() => window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/activities/teeth" ? "teeth" : window.location.hash === "#/sections/life-skills" ? "life-skills-section" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/arabic/ba" ? "arabic-ba" : window.location.hash === "#/activities/arabic/meem" ? "arabic-meem" : window.location.hash === "#/activities/math/one" ? "math-one" : window.location.hash === "#/activities/math/two" ? "math-two" : window.location.hash === "#/sections/arabic" ? "arabic-section" : window.location.hash === "#/sections/math" ? "math-section" : "adult-login");
   useEffect(() => {
-    const syncRoute = () => setScreen(window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/activities/teeth" ? "teeth" : window.location.hash === "#/sections/life-skills" ? "life-skills-section" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/arabic/ba" ? "arabic-ba" : window.location.hash === "#/activities/math/one" ? "math-one" : window.location.hash === "#/activities/math/two" ? "math-two" : window.location.hash === "#/sections/arabic" ? "arabic-section" : window.location.hash === "#/sections/math" ? "math-section" : screen === "handwashing" || screen === "aac" || screen === "arabic-alf" || screen === "arabic-ba" || screen === "math-one" || screen === "math-two" || screen === "arabic-section" || screen === "math-section" || screen === "life-skills-section" || screen === "teeth" ? "student-home" : screen);
+    const syncRoute = () => setScreen(window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/activities/teeth" ? "teeth" : window.location.hash === "#/sections/life-skills" ? "life-skills-section" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/arabic/ba" ? "arabic-ba" : window.location.hash === "#/activities/math/one" ? "math-one" : window.location.hash === "#/activities/math/two" ? "math-two" : window.location.hash === "#/sections/arabic" ? "arabic-section" : window.location.hash === "#/sections/math" ? "math-section" : screen === "handwashing" || screen === "aac" || screen === "arabic-alf" || screen === "arabic-ba" || screen === "arabic-meem" || screen === "math-one" || screen === "math-two" || screen === "arabic-section" || screen === "math-section" || screen === "life-skills-section" || screen === "teeth" ? "student-home" : screen);
     window.addEventListener("hashchange", syncRoute);
     return () => window.removeEventListener("hashchange", syncRoute);
   }, [screen]);
@@ -85,6 +86,7 @@ function App() {
         {screen === "aac" ? <AACCardsPage onHome={returnHome} /> : null}
         {screen === "arabic-alf" ? <ArabicAlifActivityPage onHome={returnHome} /> : null}
         {screen === "arabic-ba" ? <ArabicBaActivityPage onHome={returnHome} /> : null}
+        {screen === "arabic-meem" ? <ArabicMeemActivityPage onHome={returnHome} /> : null}
         {screen === "math-one" ? <MathOneActivityPage onHome={returnHome} /> : null}
         {screen === "math-two" ? <MathTwoActivityPage onHome={returnHome} /> : null}
         {screen === "arabic-section" ? <ActivitySectionPage section="arabic" onBack={returnHome} /> : null}
