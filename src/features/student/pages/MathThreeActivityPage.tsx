@@ -27,7 +27,6 @@ function ChoiceVisual({ choice }: { choice: Choice }) {
   const imageKey = choice.image as "three-apples" | "two-apples";
   return <span className="math-choice-picture">
     <img src={imagePaths[imageKey]} alt={choice.label} data-image-path={imagePaths[imageKey]} onError={(event) => { event.currentTarget.hidden = true; }} />
-    <span className="math-choice-fallback" aria-hidden="true">{imageKey === "three-apples" ? "🍎 🍎 🍎" : "🍎 🍎"}</span>
   </span>;
 }
 interface MathThreeActivityPageProps { onHome: () => void; }
@@ -62,7 +61,7 @@ export function MathThreeActivityPage({ onHome }: MathThreeActivityPageProps) {
     <button type="button" className="text-back-button" onClick={onHome}><Icon name="arrow-left" size={20} /> العودة للرئيسية</button>
     <header className="handwash-heading math-three-heading"><div><p className="section-kicker">رياضيات</p><h1>أتعلم الرقم ثلاثة</h1><p>أتعرف على الرقم وأعدّ التفاحات.</p><AudioButton text={step.prompt} label="استمع" /></div><StarReward count={stars} label={stars.toLocaleString("ar-EG") + " نجوم"} /></header>
     <div className="handwash-progress" aria-label={"الخطوة " + (stepIndex + 1).toLocaleString("ar-EG") + " من ٣"}><span>الخطوة {(stepIndex + 1).toLocaleString("ar-EG")} من ٣</span><div><span style={{ width: (((stepIndex + 1) / steps.length) * 100) + "%" }} /></div></div>
-    <article className="handwash-step-card math-three-step-card"><div className={stepIndex === 1 ? "handwash-step-card__visual math-three-step-visual math-three-step-visual--picture" : "handwash-step-card__visual math-three-step-visual"}>{stepIndex === 1 ? <div className="math-three-step-picture"><img className="math-three-step-apple" src={imagePaths["three-apples"]} alt="ثلاث تفاحات" data-image-path={imagePaths["three-apples"]} onError={(event) => { event.currentTarget.hidden = true; }} /><span className="math-three-step-fallback" aria-hidden="true">🍎 🍎 🍎</span></div> : <span className="math-three-main-number" aria-label="الرقم ثلاثة">٣</span>}</div>
+    <article className="handwash-step-card math-three-step-card"><div className={stepIndex === 1 ? "handwash-step-card__visual math-three-step-visual math-three-step-visual--picture" : "handwash-step-card__visual math-three-step-visual"}>{stepIndex === 1 ? <div className="math-three-step-picture"><img className="math-three-step-apple" src={imagePaths["three-apples"]} alt="ثلاث تفاحات" data-image-path={imagePaths["three-apples"]} onError={(event) => { event.currentTarget.hidden = true; }} /></div> : <span className="math-three-main-number" aria-label="الرقم ثلاثة">٣</span>}</div>
       <div className="handwash-step-card__content"><span className="handwash-step-number">الخطوة {(stepIndex + 1).toLocaleString("ar-EG")}</span><h2>{step.title}</h2><p className="handwash-question">{step.question}</p><AudioButton text={step.question} label="أعد سماع السؤال" /></div></article>
     <h2 className="handwash-choices-title">{stepIndex === 1 ? "اختر الصورة" : "اختر الرقم"}</h2>
     <div className={stepIndex === 1 ? "handwash-choices math-three-choices math-three-choices--pictures" : "handwash-choices math-three-choices math-three-choices--numbers"}>

@@ -8,6 +8,7 @@ const activities = {
     { id: "alif", title: "حرف الألف", symbol: "أ", description: "أتعرف على حرف الألف", href: "/activities/arabic/alf", image: "assets/arabic/alf/lion.webp", alt: "صورة الأسد" },
     { id: "baa", title: "حرف الباء", symbol: "ب", description: "أتعرف على حرف الباء", href: "/activities/arabic/ba", image: "assets/arabic/ba/duck.webp", alt: "صورة البطة" },
     { id: "meem", title: "حرف الميم", symbol: "م", description: "أتعرف على حرف الميم", href: "/activities/arabic/meem", image: null, alt: "صورة الموزة" },
+    { id: "seen", title: "حرف السين", symbol: "س", description: "أتعرف على حرف السين", href: "/activities/arabic/seen", image: "assets/arabic/ba/fish.webp", alt: "صورة السمكة" },
   ],
   "life-skills": [
     { id: "handwashing", title: "غسل اليدين", symbol: "🫧", description: "أتعلم خطوات غسل اليدين", href: "/activities/handwashing", image: "assets/handwashing/complete-clean-hands.webp", alt: "يدان نظيفتان" },

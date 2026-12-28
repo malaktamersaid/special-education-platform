@@ -47,9 +47,9 @@ async function capture(browser, viewport, suffix) {
   await page.evaluate(() => document.fonts.ready);
   const arabic = page.locator('.activity-section-page[data-section="arabic"]');
   await arabic.waitFor();
-  if (await arabic.locator(".activity-picker-card").count() !== 3) throw new Error("Arabic picker must show exactly Alif, Baa, and Meem.");
+  if (await arabic.locator(".activity-picker-card").count() !== 4) throw new Error("Arabic picker must show exactly Alif, Baa, Meem, and Seen.");
   if (await arabic.evaluate((el) => getComputedStyle(el).direction) !== "rtl") throw new Error("Arabic picker must be RTL.");
-  for (const id of ["alif", "baa", "meem"]) {
+  for (const id of ["alif", "baa", "meem", "seen"]) {
     const card = arabic.locator('[data-activity-id="' + id + '"]');
     if (!(await card.isVisible())) throw new Error("Arabic activity card " + id + " must be visible.");
     if (!(await card.locator(".activity-picker-card__symbol").innerText()).trim()) throw new Error("Arabic card must show a large letter.");
@@ -62,6 +62,11 @@ async function capture(browser, viewport, suffix) {
   await page.locator('.activity-section-page[data-section="arabic"]').locator('[data-activity-id="baa"]').click();
   await page.locator(".ba-page").waitFor();
   if (!page.url().endsWith("#/activities/arabic/ba")) throw new Error("Baa card must open the existing Baa activity.");
+
+  await page.goto(origin + basePath + "#/sections/arabic", { waitUntil: "networkidle" });
+  await page.locator('.activity-section-page[data-section="arabic"]').locator('[data-activity-id="seen"]').click();
+  await page.locator(".seen-page").waitFor();
+  if (!page.url().endsWith("#/activities/arabic/seen")) throw new Error("Seen card must open the Seen activity.");
 
   await page.goto(origin + basePath + "#/sections/math", { waitUntil: "networkidle" });
   await page.locator('.activity-section-page[data-section="math"] .activity-section-back').click();
@@ -86,8 +91,8 @@ try {
     "", "## Arabic — Tablet 1024 × 768", "", "![Arabic picker tablet](arabic-picker-tablet.png)",
     "", "## Math — Mobile 390 × 844", "", "![Math picker mobile](math-picker-mobile.png)",
     "", "## Arabic — Mobile 390 × 844", "", "![Arabic picker mobile](arabic-picker-mobile.png)",
-    "", "## Automated checks", "", "- The Math picker shows three large, touch-friendly cards; the Arabic picker shows three.",
-    "- Math cards open the existing number 1, number 2, and number 3 activities; Arabic cards open the Alif, Baa, and Meem activities.",
+    "", "## Automated checks", "", "- The Math picker shows three large, touch-friendly cards; the Arabic picker shows four.",
+    "- Math cards open the existing number 1, number 2, and number 3 activities; Arabic cards open the Alif, Baa, Meem, and Seen activities.",
     "- Both pages render RTL and the back button returns to the student home.", "- Browser and Console errors: " + errors.length + "."
   ].join("\n") + "\n";
   await writeFile(path.join(output, "README.md"), gallery, "utf8");
