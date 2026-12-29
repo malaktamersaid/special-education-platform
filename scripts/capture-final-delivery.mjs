@@ -116,6 +116,32 @@ try{
   await page.locator(".student-home").waitFor({timeout:5000});
   if(!page.url().endsWith("#/home"))throw Error("Back/home action did not navigate to student home from "+route.hash);
  }
+ const liveOrigin="https://malaktamersaid.github.io";
+ const liveErrors=[];
+ const livePage=await browser.newPage({viewport:{width:1024,height:768},locale:"ar-EG",reducedMotion:"reduce"});
+ livePage.on("pageerror",e=>liveErrors.push(e.message));
+ livePage.on("console",m=>{if(m.type()==="error")liveErrors.push(m.text())});
+ await livePage.goto(liveOrigin+base,{waitUntil:"networkidle",timeout:60000});
+ const liveAssetAudit=await livePage.evaluate(async ({base,assets})=>Promise.all(assets.map(asset=>new Promise(resolve=>{
+  const image=new Image();
+  image.onload=()=>resolve({asset,loaded:image.complete&&image.naturalWidth>0});
+  image.onerror=()=>resolve({asset,loaded:false});
+  image.src=base+asset;
+ }))),{base,assets:expectedAssets});
+ const liveFailedAssets=liveAssetAudit.filter(item=>!item.loaded);
+ if(liveFailedAssets.length)throw Error("Published site failed to load assets under Base Path: "+JSON.stringify(liveFailedAssets));
+ for(const route of routes){
+  await livePage.goto(liveOrigin+base+route.hash,{waitUntil:"networkidle",timeout:60000});
+  await livePage.locator(route.selector).waitFor({state:"visible",timeout:15000});
+  const imageAudit=await livePage.locator("main img").evaluateAll(xs=>xs.filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.getAttribute("src")));
+  if(imageAudit.length)throw Error("Published site has broken activity images on "+route.hash+": "+imageAudit.join(", "));
+  if(route.hash.startsWith("#/activities/")||route.hash==="#/aac"){
+   const fallbackCount=await livePage.locator(route.selector+" [class*='fallback'], "+route.selector+" [class*='placeholder']").evaluateAll(xs=>xs.filter(x=>{const s=getComputedStyle(x);return s.display!=="none"&&s.visibility!=="hidden"&&x.getBoundingClientRect().width>0&&x.getBoundingClientRect().height>0}).length);
+   if(fallbackCount)throw Error("Published site shows an image fallback on "+route.hash+": "+fallbackCount);
+  }
+ }
+ if(liveErrors.length)throw Error("Published-site browser errors: "+liveErrors.join(" | "));
+ await livePage.close();
  if(errors.length)throw Error("Browser errors: "+errors.join(" | "));
- console.log(JSON.stringify({verifiedAssets:expectedAssets.length,browserLoadedAssets:browserAssetAudit.length,verifiedActivityImages,verifiedRoutes:routes.length,studentProgressNoResults:"0/10",studentProgressAfterSavedResult:"1/10",studentProgressAfterReload:"1/10",progressScreenshots:["student-home-progress-empty-tablet.png","student-home-progress-saved-tablet.png"],dashboardEmptyAndRealData:"passed",activityImages:"all loaded; no visible fallback placeholders",visibleTextFindings,adultStudentFlow:"passed",backHome:"passed",browserErrors:errors.length},null,2));
+ console.log(JSON.stringify({verifiedAssets:expectedAssets.length,browserLoadedAssets:browserAssetAudit.length,verifiedActivityImages,verifiedRoutes:routes.length,studentProgressNoResults:"0/10",studentProgressAfterSavedResult:"1/10",studentProgressAfterReload:"1/10",progressScreenshots:["student-home-progress-empty-tablet.png","student-home-progress-saved-tablet.png"],dashboardEmptyAndRealData:"passed",activityImages:"all loaded; no visible fallback placeholders",visibleTextFindings,adultStudentFlow:"passed",backHome:"passed",browserErrors:errors.length,liveSiteUrl:liveOrigin+base,liveBrowserLoadedAssets:liveAssetAudit.length,liveVerifiedRoutes:routes.length,liveBrowserErrors:liveErrors.length},null,2));
 }finally{if(browser)await browser.close();server.kill("SIGTERM")}
