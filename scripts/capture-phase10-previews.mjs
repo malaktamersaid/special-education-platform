@@ -76,7 +76,7 @@ async function capture(browser, viewport, suffix) {
   await page.goto(origin + basePath + "#/sections/math", { waitUntil: "networkidle" });
   await page.locator('.activity-section-page[data-section="math"] .activity-section-back').click();
   await page.locator(".student-home").waitFor();
-  if (await page.evaluate(() => window.location.hash !== "")) throw new Error("Back button must return to the student home.");
+  if (await page.evaluate(() => window.location.hash !== "#/home")) throw new Error("Back button must return to the student home.");
   await page.goto(origin + basePath + "#/sections/life-skills", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   const lifeSkills = page.locator('.activity-section-page[data-section="life-skills"]');

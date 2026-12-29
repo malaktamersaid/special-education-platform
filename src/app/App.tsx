@@ -90,8 +90,8 @@ function App() {
         </div>
         <span className="site-header__tag">رحلة تعلّم تفاعلية</span>
       </header>
-      <nav className="preview-navigation" aria-label="التنقل بين شاشات المعاينة">
-        <span className="preview-navigation__label">معاينة الشاشات</span>
+      <nav className="preview-navigation" aria-label="التنقل السريع في العرض">
+        <span className="preview-navigation__label">التنقل السريع</span>
         <div className="preview-navigation__links">
           {previewScreens.map((item, index) => (
             <button type="button" key={item.id} className={screen === item.id ? "is-active" : ""} aria-pressed={screen === item.id} onClick={() => setScreen(item.id)}>

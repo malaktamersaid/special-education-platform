@@ -65,7 +65,7 @@ async function audit(page, name, viewport) {
 
 async function showScreen(page, screen) {
   if (screen.nav !== undefined) {
-    await page.locator('nav[aria-label="التنقل بين شاشات المعاينة"] button').nth(screen.nav).click();
+    await page.locator('nav[aria-label="التنقل السريع في العرض"] button').nth(screen.nav).click();
   } else {
     await page.evaluate((hash) => { window.location.hash = hash; }, screen.hash);
   }
