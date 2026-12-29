@@ -137,6 +137,7 @@ try{
  for(const route of routes){
   await livePage.goto(liveOrigin+base+route.hash,{waitUntil:"networkidle",timeout:60000});
   await livePage.locator(route.selector).waitFor({state:"visible",timeout:15000});
+  await livePage.waitForFunction(()=>[...document.querySelectorAll("main img")].every(img=>img.complete),{timeout:15000}).catch(()=>{});
   const imageAudit=await livePage.locator("main img").evaluateAll(xs=>xs.filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.getAttribute("src")));
   if(imageAudit.length)throw Error("Published site has broken activity images on "+route.hash+": "+imageAudit.join(", ")+"; image response="+JSON.stringify(liveImageResponses));
   if(route.hash.startsWith("#/activities/")||route.hash==="#/aac"){
