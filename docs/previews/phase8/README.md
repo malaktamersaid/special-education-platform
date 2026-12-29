@@ -2,7 +2,7 @@
 
 لقطات Playwright من production build باستخدام Chromium.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52422501623
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52554255937
 
 ## تابلت — 1024 × 768
 

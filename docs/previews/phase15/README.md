@@ -1,10 +1,10 @@
-# المرحلة 16 — نشاط ترتيب الحقيبة المدرسية
+# تجهيز العرض — نشاط ترتيب الحقيبة المدرسية
 
 Playwright: tablet 1024×768 and mobile 390×844.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52422501623
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52554255937
 
-الصور الأربع مؤجلة لمرحلة الصور النهائية؛ تظهر رموز مؤقتة والمسارات النهائية مرتبطة داخل النشاط.
+الصور الأربع محمّلة فعلياً من المسارات النهائية تحت Base Path، ولا تظهر رموز بديلة.
 
 ## تابلت — 1024 × 768
 
@@ -32,5 +32,5 @@ GitHub Actions: https://github.com/malaktamersaid/special-education-platform/act
 
 - خياران فقط؛ مشتت من خطوة أخرى؛ ترتيب الإجابة الصحيحة يتناوب.
 - تلميح دون خصم، أربع نجوم، حفظ مستقل.
-- مسارات الصور الأربع مرتبطة والرموز المؤقتة تعمل.
+- الصور الأربع محمّلة بأبعاد طبيعية، ولا تظهر رموز بديلة.
 - أخطاء المتصفح غير المتوقعة: 0

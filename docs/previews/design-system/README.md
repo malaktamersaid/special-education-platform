@@ -4,7 +4,7 @@ Playwright Chromium captures from the production build.
 
 Tablet: 1024 × 768. Mobile: 390 × 844.
 
-Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52422501623
+Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52554255937
 
 Each screen has a tablet and mobile full-page capture.
 
@@ -343,7 +343,7 @@ Browser page errors: 0. Console errors: 0.
     "viewport": "tablet",
     "viewportWidth": 1024,
     "documentWidth": 1024,
-    "pageHeight": 1381,
+    "pageHeight": 1299,
     "direction": "rtl",
     "fontLoaded": true,
     "outside": [],
@@ -538,7 +538,7 @@ Browser page errors: 0. Console errors: 0.
     "viewport": "mobile",
     "viewportWidth": 390,
     "documentWidth": 390,
-    "pageHeight": 1840,
+    "pageHeight": 1846,
     "direction": "rtl",
     "fontLoaded": true,
     "outside": [],
@@ -590,7 +590,7 @@ Browser page errors: 0. Console errors: 0.
     "viewport": "mobile",
     "viewportWidth": 390,
     "documentWidth": 390,
-    "pageHeight": 2593,
+    "pageHeight": 1867,
     "direction": "rtl",
     "fontLoaded": true,
     "outside": [],
