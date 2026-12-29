@@ -1,4 +1,4 @@
-# المرحلة 16 — نشاط حرف الميم
+# المرحلة 17 — نشاط حرف الميم
 
 لقطات واختبارات Playwright باستخدام Chromium من production build.
 
@@ -33,5 +33,5 @@ GitHub Actions: https://github.com/malaktamersaid/special-education-platform/act
 - الخطوة الثالثة تعرض ب ثم م بترتيب مختلف.
 - ثلاث إجابات صحيحة تُكمل النشاط بثلاث نجوم.
 - حفظ مستقل في localStorage: sinad.arabic.meem.lastResult.
-- التحقق من مساري banana.webp وorange.webp وصورة الموزة الكبيرة؛ رموز مؤقتة مستخدمة في الاختبار فقط.
-- أخطاء المتصفح وConsole: 0.
+- التحقق من المسارين والصورة الكبيرة، وإظهار الرموز 🍌 و🍊 فعلياً عند فشل تحميل الصور.
+- أخطاء المتصفح وConsole غير المتوقعة: 0.
