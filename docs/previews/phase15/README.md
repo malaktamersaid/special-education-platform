@@ -2,7 +2,7 @@
 
 Playwright: tablet 1024×768 and mobile 390×844.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52559816045
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52561645990
 
 الصور الأربع محمّلة فعلياً من المسارات النهائية تحت Base Path، ولا تظهر رموز بديلة.
 

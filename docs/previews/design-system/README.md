@@ -4,7 +4,7 @@ Playwright Chromium captures from the production build.
 
 Tablet: 1024 × 768. Mobile: 390 × 844.
 
-Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52559816045
+Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52561645990
 
 Each screen has a tablet and mobile full-page capture.
 
@@ -599,7 +599,7 @@ Progress verification screenshots:
     "viewport": "tablet",
     "viewportWidth": 1024,
     "documentWidth": 1024,
-    "pageHeight": 1770,
+    "pageHeight": 1414,
     "direction": "rtl",
     "fontLoaded": true,
     "outside": [],
@@ -612,7 +612,7 @@ Progress verification screenshots:
     "viewport": "tablet",
     "viewportWidth": 1024,
     "documentWidth": 1024,
-    "pageHeight": 1770,
+    "pageHeight": 1414,
     "direction": "rtl",
     "fontLoaded": true,
     "outside": [],
@@ -625,7 +625,7 @@ Progress verification screenshots:
     "viewport": "tablet",
     "viewportWidth": 1024,
     "documentWidth": 1024,
-    "pageHeight": 1770,
+    "pageHeight": 1414,
     "direction": "rtl",
     "fontLoaded": true,
     "outside": [],
@@ -846,7 +846,7 @@ Progress verification screenshots:
     "viewport": "mobile",
     "viewportWidth": 390,
     "documentWidth": 390,
-    "pageHeight": 1633,
+    "pageHeight": 1449,
     "direction": "rtl",
     "fontLoaded": true,
     "outside": [],
@@ -859,7 +859,7 @@ Progress verification screenshots:
     "viewport": "mobile",
     "viewportWidth": 390,
     "documentWidth": 390,
-    "pageHeight": 1575,
+    "pageHeight": 1408,
     "direction": "rtl",
     "fontLoaded": true,
     "outside": [],
@@ -872,7 +872,7 @@ Progress verification screenshots:
     "viewport": "mobile",
     "viewportWidth": 390,
     "documentWidth": 390,
-    "pageHeight": 1575,
+    "pageHeight": 1408,
     "direction": "rtl",
     "fontLoaded": true,
     "outside": [],
