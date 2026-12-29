@@ -55,7 +55,7 @@ try{
  await page.getByRole("button",{name:"الانتقال إلى الأنشطة"}).click();
  await page.locator(".student-home").waitFor();
  await page.evaluate(()=>localStorage.setItem("sinad.teeth.lastResult",JSON.stringify({activityId:"teeth-brushing",stars:4,totalSteps:4,completedAt:"2026-12-29T10:00:00.000Z"})));
- await page.locator('nav[aria-label="التنقل السريع في العرض"] button').nth(4).click();
+ await page.locator('nav[aria-label="التنقل بين شاشات المعاينة"] button').nth(4).click();
  await page.locator(".dashboard-results__table").waitFor();
  if(!(await page.locator(".dashboard-results__table").innerText()).includes("غسل الأسنان"))throw Error("Dashboard does not show the saved activity title");
  if(!(await page.locator(".dashboard-results__table").innerText()).includes("٤"))throw Error("Dashboard does not show saved stars");
