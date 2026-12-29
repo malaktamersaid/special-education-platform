@@ -64,6 +64,11 @@ async function capture(browser, viewport, suffix) {
   if (!page.url().endsWith("#/activities/arabic/ba")) throw new Error("Baa card must open the existing Baa activity.");
 
   await page.goto(origin + basePath + "#/sections/arabic", { waitUntil: "networkidle" });
+  await page.locator('.activity-section-page[data-section="arabic"]').locator('[data-activity-id="meem"]').click();
+  await page.locator(".meem-page").waitFor();
+  if (!page.url().endsWith("#/activities/arabic/meem")) throw new Error("Meem card must open the Meem activity.");
+
+  await page.goto(origin + basePath + "#/sections/arabic", { waitUntil: "networkidle" });
   await page.locator('.activity-section-page[data-section="arabic"]').locator('[data-activity-id="seen"]').click();
   await page.locator(".seen-page").waitFor();
   if (!page.url().endsWith("#/activities/arabic/seen")) throw new Error("Seen card must open the Seen activity.");
@@ -105,7 +110,7 @@ try {
     "", "## Math — Mobile 390 × 844", "", "![Math picker mobile](math-picker-mobile.png)",
     "", "## Arabic — Mobile 390 × 844", "", "![Arabic picker mobile](arabic-picker-mobile.png)",
     "", "## Automated checks", "", "- The Math picker shows three large, touch-friendly cards; the Arabic picker shows four.",
-    "- Math cards open the existing number 1, number 2, and number 3 activities; Arabic cards open the Alif, Baa, Meem, and Seen activities.",
+    "- Math cards open the existing number 1, number 2, and number 3 activities; Arabic cards open the Alif, Baa, Meem, and Seen activities; the Meem card is explicitly tested.",
     "- Both pages render RTL and the back button returns to the student home.", "- Browser and Console errors: " + errors.length + "."
   ].join("\n") + "\n";
   await writeFile(path.join(output, "README.md"), gallery, "utf8");
