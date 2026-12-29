@@ -1,8 +1,9 @@
+import { useEffect, useState } from "react";
 import type { DemoStudent } from "../../../types/ui";
+import { activityResultSources, readActivityResults } from "../../../lib/activityProgress";
 import { BigButton } from "../../../components/ui/BigButton";
 import { Icon } from "../../../components/ui/Icon";
 import { ProgressBar } from "../../../components/ui/ProgressBar";
-import { StarReward } from "../../../components/ui/StarReward";
 import { StudentAvatar } from "../../../components/ui/StudentAvatar";
 import { VisualCard } from "../../../components/ui/VisualCard";
 
@@ -44,6 +45,20 @@ const sections = [
 ];
 
 export function StudentHomePage({ student, onExit, onOpenLifeSkills, onOpenAAC, onOpenArabic, onOpenMath }: StudentHomePageProps) {
+  const [completedCount, setCompletedCount] = useState(() => readActivityResults().length);
+  useEffect(() => {
+    const refresh = () => setCompletedCount(readActivityResults().length);
+    window.addEventListener("storage", refresh);
+    window.addEventListener("focus", refresh);
+    window.addEventListener("pageshow", refresh);
+    return () => {
+      window.removeEventListener("storage", refresh);
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("pageshow", refresh);
+    };
+  }, []);
+  const totalActivities = activityResultSources.length;
+  const progress = totalActivities ? Math.round((completedCount / totalActivities) * 100) : 0;
   return (
     <section className="student-home">
       <header className="student-welcome">
@@ -55,9 +70,14 @@ export function StudentHomePage({ student, onExit, onOpenLifeSkills, onOpenAAC, 
           </div>
         </div>
         <div className="student-welcome__tools">
-          <div className="student-quick-progress" aria-label="تقدم تجريبي">
-            <StarReward count={3} label="٣ من ٥" className="student-quick-stars" />
-            <ProgressBar value={40} label="التقدم" className="student-quick-bar" />
+          <div className="student-quick-progress" aria-label="تقدم الأنشطة" data-testid="student-progress">
+            <ProgressBar
+              value={progress}
+              label="التقدم"
+              caption={`${completedCount.toLocaleString("ar-EG")} من ${totalActivities.toLocaleString("ar-EG")} أنشطة مكتملة`}
+              className="student-quick-bar"
+            />
+            <span className="sr-only" data-testid="student-progress-count">{completedCount.toLocaleString("ar-EG")} من {totalActivities.toLocaleString("ar-EG")}</span>
           </div>
           <BigButton variant="quiet" className="exit-button" onClick={onExit} leadingIcon={<Icon name="log-out" size={20} />}>خروج</BigButton>
         </div>

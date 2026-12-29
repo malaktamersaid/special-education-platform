@@ -24,7 +24,7 @@ const routes=[
  {hash:"#/activities/math/three",selector:".math-three-page"},
  {hash:"#/aac",selector:".aac-page"},
 ];
-const errors=[],server=spawn(process.execPath,["node_modules/vite/bin/vite.js","preview","--host","127.0.0.1"],{stdio:"inherit"});
+const errors=[],visibleTextFindings=[],server=spawn(process.execPath,["node_modules/vite/bin/vite.js","preview","--host","127.0.0.1"],{stdio:"inherit"});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function ready(){const end=Date.now()+45000;while(Date.now()<end){try{if((await fetch(origin+base)).ok)return}catch{}await wait(400)}throw Error("Production preview did not start");}
 let browser;
@@ -33,6 +33,7 @@ try{
  const page=await browser.newPage({viewport:{width:1024,height:768},locale:"ar-EG",reducedMotion:"reduce"});
  page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
  await page.goto(origin+base,{waitUntil:"networkidle"});
+ await page.evaluate(()=>localStorage.clear());
  for(const asset of expectedAssets){
   const response=await page.request.get(origin+base+asset);
   if(!response.ok()||!response.headers()["content-type"]?.includes("image/webp"))throw Error("Asset missing or not served as WebP: "+asset+" status="+response.status());
@@ -45,8 +46,17 @@ try{
  for(const digit of ["١","٢","٣","٤"])await page.locator('.pin-key[aria-label="'+digit+'"]').click();
  await page.locator(".unlock-submit").click();
  await page.locator(".student-home").waitFor();
+ const progressCount=page.locator('[data-testid="student-progress-count"]');
+ if(await progressCount.innerText()!=="٠ من ١٠")throw Error("Student home progress is not 0/10 when no results exist");
+ await page.evaluate(()=>{localStorage.setItem("sinad.teeth.lastResult",JSON.stringify({activityId:"teeth-brushing",stars:4,totalSteps:4,completedAt:"2026-12-29T10:00:00.000Z"}));window.dispatchEvent(new Event("storage"));});
+ await page.waitForFunction(()=>document.querySelector('[data-testid="student-progress-count"]')?.textContent==="١ من ١٠");
+ await page.reload({waitUntil:"networkidle"});
+ await page.locator('nav[aria-label="التنقل بين شاشات المعاينة"] button').nth(3).click();
+ await page.locator(".student-home").waitFor();
+ if(await progressCount.innerText()!=="١ من ١٠")throw Error("Student home progress did not persist after page reload");
  // Dashboard empty state and real local result rendering.
  await page.goto(origin+base,{waitUntil:"networkidle"});
+ await page.evaluate(()=>localStorage.clear());
  // Select admin role from the login screen.
  await page.goto(origin+base,{waitUntil:"networkidle"});
  await page.locator('.role-option').filter({hasText:"مدير المدرسة"}).click();
@@ -66,6 +76,17 @@ try{
   await page.locator(route.selector).waitFor({state:"visible",timeout:10000});
   const visible=await page.locator(route.selector).evaluate(el=>({text:el.innerText.trim(),direction:getComputedStyle(el).direction}));
   if(!visible.text||visible.direction!=="rtl")throw Error("Empty or non-RTL page: "+route.hash);
+  const visibleLines=(await page.locator("body").innerText()).split("\\n").map(x=>x.trim()).filter(Boolean);
+  for(const term of ["مؤقت","وهمي","تجريبي","placeholder","TODO"]){
+   for(const line of visibleLines.filter(x=>x.toLowerCase().includes(term.toLowerCase())))visibleTextFindings.push({screen:route.hash,term,text:line});
+  }
+  if(route.hash.startsWith("#/activities/")||route.hash==="#/aac"){
+   await page.waitForFunction(()=>[...document.querySelectorAll("main img")].every(img=>img.complete&&img.naturalWidth>0),{timeout:10000}).catch(()=>{});
+   const imageAudit=await page.locator("main img").evaluateAll(xs=>({count:xs.length,broken:xs.filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.getAttribute("src"))}));
+   if(imageAudit.broken.length)throw Error("Activity image failed to load on "+route.hash+": "+imageAudit.broken.join(", "));
+   const fallbackCount=await page.locator(route.selector+" [class*='fallback'], "+route.selector+" [class*='placeholder']").evaluateAll(xs=>xs.filter(x=>{const s=getComputedStyle(x);return s.display!=="none"&&s.visibility!=="hidden"&&x.getBoundingClientRect().width>0&&x.getBoundingClientRect().height>0}).length);
+   if(fallbackCount)throw Error("Visible image fallback/placeholder on "+route.hash+": "+fallbackCount);
+  }
   const unnamed=await page.locator(route.selector+" button").evaluateAll(xs=>xs.filter(x=>!x.disabled&&!((x.innerText||"").trim()||x.getAttribute("aria-label")||x.getAttribute("title"))).length);
   if(unnamed)throw Error("Unnamed interactive controls on "+route.hash+": "+unnamed);
   const forbidden=await page.locator("body").innerText();
@@ -83,5 +104,5 @@ try{
   if(!page.url().endsWith("#/home"))throw Error("Back/home action did not navigate to student home from "+route.hash);
  }
  if(errors.length)throw Error("Browser errors: "+errors.join(" | "));
- console.log(JSON.stringify({verifiedAssets:expectedAssets.length,verifiedRoutes:routes.length,adultStudentFlow:"passed",dashboardEmptyAndRealData:"passed",backHome:"passed",browserErrors:errors.length},null,2));
+ console.log(JSON.stringify({verifiedAssets:expectedAssets.length,verifiedRoutes:routes.length,studentProgressNoResults:"0/10",studentProgressAfterSavedResult:"1/10",studentProgressAfterReload:"1/10",dashboardEmptyAndRealData:"passed",activityImages:"all loaded; no visible fallback placeholders",visibleTextFindings,adultStudentFlow:"passed",backHome:"passed",browserErrors:errors.length},null,2));
 }finally{if(browser)await browser.close();server.kill("SIGTERM")}
