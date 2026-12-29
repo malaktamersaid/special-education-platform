@@ -40,7 +40,7 @@ export function ActivitySectionPage({ section, onBack }: { section: Section; onB
         {items.map((item) => (
           <button key={item.id} type="button" className="activity-picker-card" data-activity-id={item.id} onClick={() => { window.location.hash = item.href; }}>
             <span className="activity-picker-card__visual">
-              {item.image ? <img src={import.meta.env.BASE_URL + item.image} alt={item.alt} onError={(event) => { event.currentTarget.hidden = true; }} /> : <span className="activity-picker-card__emoji" aria-label={item.alt}>{item.symbol}</span>}
+              <img src={import.meta.env.BASE_URL + item.image} alt={item.alt} onError={(event) => { event.currentTarget.hidden = true; }} />
             </span>
             <strong>{item.title}</strong>
             <span className="activity-picker-card__description">{item.description}</span>
