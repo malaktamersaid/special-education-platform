@@ -2,7 +2,7 @@
 
 Playwright production captures: tablet 1024×768 and mobile 390×844.
 
-Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52557304584
+Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52559816045
 
 Both apple images are real files in main and must load with non-zero natural dimensions; no temporary symbols are used.
 

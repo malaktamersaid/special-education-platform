@@ -4,7 +4,7 @@ Playwright Chromium captures from the production build.
 
 Tablet: 1024 × 768. Mobile: 390 × 844.
 
-Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52557304584
+Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52559816045
 
 Each screen has a tablet and mobile full-page capture.
 
