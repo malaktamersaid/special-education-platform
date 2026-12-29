@@ -36,17 +36,17 @@ Each screen has a tablet and mobile full-page capture.
 
 [Open mobile image](student-picker-mobile.png)
 
-## فتح الطالب PIN
+## فتح الطالب
 
 ### Tablet
 
-![فتح الطالب PIN tablet](student-unlock-tablet.png)
+![فتح الطالب tablet](student-unlock-tablet.png)
 
 [Open tablet image](student-unlock-tablet.png)
 
 ### Mobile
 
-![فتح الطالب PIN mobile](student-unlock-mobile.png)
+![فتح الطالب mobile](student-unlock-mobile.png)
 
 [Open mobile image](student-unlock-mobile.png)
 
@@ -313,7 +313,7 @@ Browser page errors: 0. Console errors: 0.
     "issues": []
   },
   {
-    "screen": "فتح الطالب PIN",
+    "screen": "فتح الطالب",
     "viewport": "tablet",
     "viewportWidth": 1024,
     "documentWidth": 1024,
@@ -560,7 +560,7 @@ Browser page errors: 0. Console errors: 0.
     "issues": []
   },
   {
-    "screen": "فتح الطالب PIN",
+    "screen": "فتح الطالب",
     "viewport": "mobile",
     "viewportWidth": 390,
     "documentWidth": 390,

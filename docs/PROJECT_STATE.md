@@ -70,8 +70,8 @@
 
 ## نتائج الفحص النهائي — مكتمل
 
-- CI النهائي: [run 52554255937](https://github.com/malaktamersaid/special-education-platform/actions/runs/52554255937) — نجاح كامل، بما يشمل TypeScript والبناء واختبارات Playwright لجميع الأنشطة.
-- نشر GitHub Pages: [run 52554255944](https://github.com/malaktamersaid/special-education-platform/actions/runs/52554255944) — نجاح على commit التسليم نفسه.
+- CI النهائي: [run 52555049137](https://github.com/malaktamersaid/special-education-platform/actions/runs/52555049137) — نجاح كامل، بما يشمل TypeScript والبناء واختبارات Playwright لجميع الأنشطة.
+- نشر GitHub Pages: [run 52555048781](https://github.com/malaktamersaid/special-education-platform/actions/runs/52555048781) — نجاح على commit التسليم نفسه.
 - اختبار الأصول العشر: ١٠/١٠ استجابات WebP ناجحة، واختبارات نشاط الأسنان والميم والحقيبة تحققت من الصور الحقيقية وإخفاء الرموز البديلة.
 - اختبار التدفق: دخول بالغ ← اختيار طالب ← فتح الملف بالرمز ← الصفحة الرئيسية، نجاح.
 - اختبار لوحة البالغين: الحالة الفارغة وزر الانتقال، ثم عرض نتيجة محلية فعلية بالاسم والنجوم ووقت الإتمام، نجاح.
