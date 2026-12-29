@@ -2,7 +2,7 @@
 
 Playwright: tablet 1024×768 and mobile 390×844.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52412471958
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52422501623
 
 الصور الأربع مؤجلة لمرحلة الصور النهائية؛ تظهر رموز مؤقتة والمسارات النهائية مرتبطة داخل النشاط.
 
