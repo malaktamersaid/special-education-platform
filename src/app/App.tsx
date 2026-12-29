@@ -22,14 +22,14 @@ import { Icon } from "../components/ui/Icon";
 import type { AdultRole, DemoScreen, DemoStudent } from "../types/ui";
 
 const demoStudents: DemoStudent[] = [
-  { id: "demo-student-1", displayName: "طالب تجريبي ١", gradeLabel: "الصف الأول الابتدائي — بيانات افتراضية", avatarTone: "mint" },
-  { id: "demo-student-2", displayName: "طالب تجريبي ٢", gradeLabel: "الصف الأول الابتدائي — بيانات افتراضية", avatarTone: "blue" },
+  { id: "demo-student-1", displayName: "طالب توضيحي ١", gradeLabel: "الصف الأول الابتدائي — ملف توضيحي", avatarTone: "mint" },
+  { id: "demo-student-2", displayName: "طالب توضيحي ٢", gradeLabel: "الصف الأول الابتدائي — ملف توضيحي", avatarTone: "blue" },
 ];
 
 const previewScreens: { id: DemoScreen; label: string }[] = [
   { id: "adult-login", label: "دخول البالغين" },
   { id: "student-picker", label: "اختيار الطالب" },
-  { id: "student-unlock", label: "PIN / صورة" },
+  { id: "student-unlock", label: "فتح الطالب" },
   { id: "student-home", label: "واجهة الطالب" },
   { id: "adult-dashboard", label: "لوحة البالغين" },
 ];
