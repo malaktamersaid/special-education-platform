@@ -34,7 +34,6 @@ const previewScreens: { id: DemoScreen; label: string }[] = [
   { id: "adult-dashboard", label: "لوحة البالغين" },
 ];
 
-function App() {
 function resolveScreen(hash: string): string {
   const routes: Record<string, string> = {
     "#/home": "student-home",
