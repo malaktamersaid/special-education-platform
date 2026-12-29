@@ -88,10 +88,12 @@ try{
   await page.locator(route.selector).waitFor({state:"visible",timeout:10000});
   const visible=await page.locator(route.selector).evaluate(el=>({text:el.innerText.trim(),direction:getComputedStyle(el).direction}));
   if(!visible.text||visible.direction!=="rtl")throw Error("Empty or non-RTL page: "+route.hash);
-  const visibleLines=(await page.locator("body").innerText()).split("\\n").map(x=>x.trim()).filter(Boolean);
+  const visibleLines=(await page.locator("body").innerText()).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   for(const term of ["مؤقت","وهمي","تجريبي","placeholder","TODO"]){
    for(const line of visibleLines.filter(x=>x.toLowerCase().includes(term.toLowerCase())))visibleTextFindings.push({screen:route.hash,term,text:line});
   }
+  const routeImageAudit=await page.locator("main img").evaluateAll(xs=>xs.filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.getAttribute("src")));
+  if(routeImageAudit.length)throw Error("Broken image on local route "+route.hash+": "+routeImageAudit.join(", "));
   if(route.hash.startsWith("#/activities/")||route.hash==="#/aac"){
    await page.waitForFunction(()=>[...document.querySelectorAll("main img")].every(img=>img.complete&&img.naturalWidth>0),{timeout:10000}).catch(()=>{});
    const imageAudit=await page.locator("main img").evaluateAll(xs=>({count:xs.length,broken:xs.filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.getAttribute("src"))}));
@@ -117,10 +119,12 @@ try{
   if(!page.url().endsWith("#/home"))throw Error("Back/home action did not navigate to student home from "+route.hash);
  }
  const liveOrigin="https://malaktamersaid.github.io";
- const liveErrors=[];
+ const liveErrors=[],liveImageResponses=[];
  const livePage=await browser.newPage({viewport:{width:1024,height:768},locale:"ar-EG",reducedMotion:"reduce"});
  livePage.on("pageerror",e=>liveErrors.push(e.message));
  livePage.on("console",m=>{if(m.type()==="error")liveErrors.push(m.text())});
+ livePage.on("response",response=>{if(response.url().includes("complete-clean-hands.webp"))liveImageResponses.push({status:response.status(),contentType:response.headers()["content-type"],url:response.url()})});
+ livePage.on("requestfailed",request=>{if(request.url().includes("complete-clean-hands.webp"))liveImageResponses.push({failure:request.failure()?.errorText,url:request.url()})});
  await livePage.goto(liveOrigin+base,{waitUntil:"networkidle",timeout:60000});
  const liveAssetAudit=await livePage.evaluate(async ({base,assets})=>Promise.all(assets.map(asset=>new Promise(resolve=>{
   const image=new Image();
@@ -134,7 +138,7 @@ try{
   await livePage.goto(liveOrigin+base+route.hash,{waitUntil:"networkidle",timeout:60000});
   await livePage.locator(route.selector).waitFor({state:"visible",timeout:15000});
   const imageAudit=await livePage.locator("main img").evaluateAll(xs=>xs.filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.getAttribute("src")));
-  if(imageAudit.length)throw Error("Published site has broken activity images on "+route.hash+": "+imageAudit.join(", "));
+  if(imageAudit.length)throw Error("Published site has broken activity images on "+route.hash+": "+imageAudit.join(", ")+"; image response="+JSON.stringify(liveImageResponses));
   if(route.hash.startsWith("#/activities/")||route.hash==="#/aac"){
    const fallbackCount=await livePage.locator(route.selector+" [class*='fallback'], "+route.selector+" [class*='placeholder']").evaluateAll(xs=>xs.filter(x=>{const s=getComputedStyle(x);return s.display!=="none"&&s.visibility!=="hidden"&&x.getBoundingClientRect().width>0&&x.getBoundingClientRect().height>0}).length);
    if(fallbackCount)throw Error("Published site shows an image fallback on "+route.hash+": "+fallbackCount);
