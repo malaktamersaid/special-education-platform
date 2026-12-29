@@ -171,7 +171,7 @@ try {
   });
   const tabletPage = await tabletContext.newPage();
   await preparePage(tabletPage);
-  const tabletNav = tabletPage.locator('nav[aria-label="التنقل السريع في العرض"]');
+  const tabletNav = tabletPage.locator('nav[aria-label="التنقل بين شاشات المعاينة"]');
 
   await capture(tabletPage, tabletNav, 1, ".flow-page",
     "student-picker-tablet.png", "Student picker — tablet", { studentChoice: 280 });
@@ -190,7 +190,7 @@ try {
   });
   const mobilePage = await mobileContext.newPage();
   await preparePage(mobilePage);
-  const mobileNav = mobilePage.locator('nav[aria-label="التنقل السريع في العرض"]');
+  const mobileNav = mobilePage.locator('nav[aria-label="التنقل بين شاشات المعاينة"]');
 
   await mobileNav.locator("button").nth(1).click();
   await mobilePage.locator(".flow-page").waitFor({ state: "visible" });
