@@ -4,7 +4,7 @@ Playwright Chromium captures from the production build.
 
 Tablet: 1024 × 768. Mobile: 390 × 844.
 
-Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52555049137
+Workflow: https://github.com/malaktamersaid/special-education-platform/actions/runs/52556339734
 
 Each screen has a tablet and mobile full-page capture.
 
@@ -36,17 +36,17 @@ Each screen has a tablet and mobile full-page capture.
 
 [Open mobile image](student-picker-mobile.png)
 
-## فتح الطالب
+## فتح الطالب PIN
 
 ### Tablet
 
-![فتح الطالب tablet](student-unlock-tablet.png)
+![فتح الطالب PIN tablet](student-unlock-tablet.png)
 
 [Open tablet image](student-unlock-tablet.png)
 
 ### Mobile
 
-![فتح الطالب mobile](student-unlock-mobile.png)
+![فتح الطالب PIN mobile](student-unlock-mobile.png)
 
 [Open mobile image](student-unlock-mobile.png)
 
@@ -313,7 +313,7 @@ Browser page errors: 0. Console errors: 0.
     "issues": []
   },
   {
-    "screen": "فتح الطالب",
+    "screen": "فتح الطالب PIN",
     "viewport": "tablet",
     "viewportWidth": 1024,
     "documentWidth": 1024,
@@ -560,7 +560,7 @@ Browser page errors: 0. Console errors: 0.
     "issues": []
   },
   {
-    "screen": "فتح الطالب",
+    "screen": "فتح الطالب PIN",
     "viewport": "mobile",
     "viewportWidth": 390,
     "documentWidth": 390,
@@ -577,7 +577,7 @@ Browser page errors: 0. Console errors: 0.
     "viewport": "mobile",
     "viewportWidth": 390,
     "documentWidth": 390,
-    "pageHeight": 1180,
+    "pageHeight": 1257,
     "direction": "rtl",
     "fontLoaded": true,
     "outside": [],
