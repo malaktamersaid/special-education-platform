@@ -29,6 +29,7 @@ const screens = [
   { id: "aac", label: "بطاقات التواصل", hash: "#/aac", selector: ".aac-page" },
 ];
 const diagnostics = [];
+const visibleTextFindings = [];
 const pageErrors = [];
 const consoleErrors = [];
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -96,6 +97,14 @@ try {
     for (const screen of screens) {
       await showScreen(page, screen);
       await audit(page, screen.label, viewport);
+      if (viewport.id === "tablet") {
+        const lines = (await page.locator("body").innerText()).split(/\\r?\\n/).map(line => line.trim()).filter(Boolean);
+        for (const term of ["مؤقت", "وهمي", "تجريبي", "placeholder", "TODO"]) {
+          for (const line of lines) {
+            if (line.toLowerCase().includes(term.toLowerCase())) visibleTextFindings.push({ screen: screen.label, term, text: line });
+          }
+        }
+      }
       await page.screenshot({ path: path.join(output, screen.id + "-" + viewport.id + ".png"), fullPage: true, animations: "disabled" });
     }
     await context.close();
@@ -104,7 +113,7 @@ try {
   const warnings = diagnostics.flatMap(d => d.smallTargets.length ? [d.screen + " / " + d.viewport + ": " + d.smallTargets.length + " control(s) below 44px"] : []);
   const runId = process.env.GITHUB_RUN_ID || "local";
   const runUrl = runId === "local" ? "local run" : "https://github.com/" + (process.env.GITHUB_REPOSITORY || "malaktamersaid/special-education-platform") + "/actions/runs/" + runId;
-  const gallery = ["# Sinad — unified design system gallery", "", "Playwright Chromium captures from the production build.", "", "Tablet: 1024 × 768. Mobile: 390 × 844.", "", "Workflow: " + runUrl, "", "Each screen has a tablet and mobile full-page capture.", "", ...screens.flatMap(s => ["## " + s.label, "", "### Tablet", "", "![" + s.label + " tablet](" + s.id + "-tablet.png)", "", "[Open tablet image](" + s.id + "-tablet.png)", "", "### Mobile", "", "![" + s.label + " mobile](" + s.id + "-mobile.png)", "", "[Open mobile image](" + s.id + "-mobile.png)", ""]), "## Automated layout audit", "", "All screens checked for RTL direction, horizontal overflow, viewport-edge overflow, clipped text containers, and local Arabic font readiness.", "", warnings.length ? warnings.join("\n") : "No undersized interactive targets below 44px detected.", "", "Browser page errors: " + pageErrors.length + ". Console errors: " + consoleErrors.length + ".", "", "## Diagnostics", "", "```json", JSON.stringify(diagnostics, null, 2), "```", ""].join("\n");
+  const gallery = ["# Sinad — unified design system gallery", "", "Playwright Chromium captures from the production build.", "", "Tablet: 1024 × 768. Mobile: 390 × 844.", "", "Workflow: " + runUrl, "", "Each screen has a tablet and mobile full-page capture.", "", ...screens.flatMap(s => ["## " + s.label, "", "### Tablet", "", "![" + s.label + " tablet](" + s.id + "-tablet.png)", "", "[Open tablet image](" + s.id + "-tablet.png)", "", "### Mobile", "", "![" + s.label + " mobile](" + s.id + "-mobile.png)", "", "[Open mobile image](" + s.id + "-mobile.png)", ""]), "## Automated layout audit", "", "All screens checked for RTL direction, horizontal overflow, viewport-edge overflow, clipped text containers, and local Arabic font readiness.", "", warnings.length ? warnings.join("\n") : "No undersized interactive targets below 44px detected.", "", "Browser page errors: " + pageErrors.length + ". Console errors: " + consoleErrors.length + ".", "", "## Visible UI text audit", "", "Terms scanned on all 19 screens: مؤقت، وهمي، تجريبي، placeholder، TODO.", "", visibleTextFindings.length ? JSON.stringify(visibleTextFindings, null, 2) : "No matches found.", "", "Progress verification screenshots:", "", "![الرئيسية دون نتائج](student-home-progress-empty-tablet.png)", "", "![الرئيسية بعد حفظ نتيجة](student-home-progress-saved-tablet.png)", "", "## Diagnostics", "", "```json", JSON.stringify(diagnostics, null, 2), "```", ""].join("\n");
   await writeFile(path.join(output, "README.md"), gallery, "utf8");
   console.log(JSON.stringify({ captured: screens.length * viewports.length, diagnostics, pageErrors, consoleErrors }, null, 2));
 } finally {
