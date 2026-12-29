@@ -23,18 +23,11 @@ async function ready() {
 async function capture(browser, viewport, suffix) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1, locale: "ar-EG", colorScheme: "light", reducedMotion: "reduce" });
   page.on("pageerror", (error) => errors.push(error.message));
-  page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
+  page.on("console", (message) => { if (message.type() === "error" && !message.location().url.includes("/assets/arabic/meem/")) errors.push(message.text()); });
 
-  // The real banana/orange files are intentionally deferred. Supply temporary
-  // emoji SVGs in this test run so the app can verify image paths without 404s.
-  await page.route("**/assets/arabic/meem/banana.webp", (route) => route.fulfill({
-    status: 200, contentType: "image/svg+xml",
-    body: '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120"><text x="50%" y="55%" text-anchor="middle" font-size="78">🍌</text></svg>',
-  }));
-  await page.route("**/assets/arabic/meem/orange.webp", (route) => route.fulfill({
-    status: 200, contentType: "image/svg+xml",
-    body: '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120"><text x="50%" y="55%" text-anchor="middle" font-size="78">🍊</text></svg>',
-  }));
+  // The real images are deferred. Abort their requests to verify the visible UI fallbacks.
+  await page.route("**/assets/arabic/meem/banana.webp", (route) => route.abort());
+  await page.route("**/assets/arabic/meem/orange.webp", (route) => route.abort());
 
   await page.goto(url, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
@@ -54,13 +47,21 @@ async function capture(browser, viewport, suffix) {
   if (await page.locator(".meem-choice").count() !== 2) throw new Error("Meem step 2 must show exactly two picture choices.");
 
   const choiceImages = await page.locator(".meem-choice-image").evaluateAll((items) => items.map((img) => ({
-    src: img.getAttribute("src"), path: img.getAttribute("data-image-path"), complete: img.complete, width: img.naturalWidth,
+    src: img.getAttribute("src"), path: img.getAttribute("data-image-path"), hidden: getComputedStyle(img).display === "none",
+    fallback: img.nextElementSibling?.textContent?.trim(), fallbackVisible: !!img.nextElementSibling && getComputedStyle(img.nextElementSibling).display !== "none",
   })));
-  if (choiceImages.length !== 2 || choiceImages.some((img) => !img.src?.startsWith(basePath + "assets/arabic/meem/") || img.path !== img.src || !img.complete || img.width <= 0)) {
-    throw new Error("Banana and orange must use their deferred asset paths and render the temporary Playwright symbols.");
+  if (choiceImages.length !== 2 || choiceImages[0].src !== basePath + "assets/arabic/meem/banana.webp" || choiceImages[1].src !== basePath + "assets/arabic/meem/orange.webp" ||
+      choiceImages.some((img) => img.path !== img.src || !img.hidden || !img.fallbackVisible) ||
+      !choiceImages[0].fallback?.includes("🍌") || !choiceImages[1].fallback?.includes("🍊")) {
+    throw new Error("Banana and orange must use the exact deferred paths and show visible emoji fallbacks when unavailable.");
   }
-  const heroImage = await page.locator(".meem-step-image").evaluate((img) => ({ src: img.getAttribute("src"), complete: img.complete, width: img.naturalWidth }));
-  if (!heroImage.src?.endsWith("assets/arabic/meem/banana.webp") || !heroImage.complete || heroImage.width <= 0) throw new Error("The large banana illustration must use the deferred banana asset path.");
+  const heroImage = await page.locator(".meem-step-image").evaluate((img) => ({
+    src: img.getAttribute("src"), hidden: getComputedStyle(img).display === "none",
+    fallback: img.nextElementSibling?.textContent?.trim(), fallbackVisible: !!img.nextElementSibling && getComputedStyle(img.nextElementSibling).display !== "none",
+  }));
+  if (heroImage.src !== basePath + "assets/arabic/meem/banana.webp" || !heroImage.hidden || !heroImage.fallbackVisible || !heroImage.fallback?.includes("🍌")) {
+    throw new Error("The large banana illustration must show its fallback while using the exact deferred asset path.");
+  }
   await page.screenshot({ path: path.join(output, "meem-step2-" + suffix + ".png"), fullPage: true, animations: "disabled" });
 
   await page.locator('[data-choice-id="orange"]').click();
@@ -96,7 +97,7 @@ try {
   const repository = process.env.GITHUB_REPOSITORY || "malaktamersaid/special-education-platform";
   const runUrl = runId === "local" ? "not available outside GitHub Actions" : "https://github.com/" + repository + "/actions/runs/" + runId;
   const gallery = [
-    "# المرحلة 13 — نشاط حرف الميم", "", "لقطات واختبارات Playwright باستخدام Chromium من production build.",
+    "# المرحلة 16 — نشاط حرف الميم", "", "لقطات واختبارات Playwright باستخدام Chromium من production build.",
     "", "GitHub Actions: " + runUrl, "", "الصور الفعلية مؤجلة؛ استُخدمت رموز موزة وبرتقالة مؤقتة في اختبار اللقطات مع التحقق من مسارات الصور المعتمدة.",
     "", "## تابلت — 1024 × 768", "", "![الخطوة الأولى — تابلت](meem-step1-tablet.png)", "", "![الخطوة الثانية — تابلت](meem-step2-tablet.png)", "", "![الخطوة الثالثة — تابلت](meem-step3-tablet.png)", "", "![الإتمام — تابلت](meem-complete-tablet.png)",
     "", "## موبايل — 390 × 844", "", "![الخطوة الأولى — موبايل](meem-step1-mobile.png)", "", "![الخطوة الثانية — موبايل](meem-step2-mobile.png)", "", "![الخطوة الثالثة — موبايل](meem-step3-mobile.png)", "", "![الإتمام — موبايل](meem-complete-mobile.png)",
