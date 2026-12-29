@@ -2,7 +2,7 @@
 
 لقطات واختبارات Playwright باستخدام Chromium من production build.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52554255937
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52555049137
 
 تم تحميل صور الموزة والبرتقالة الفعلية من المسارات المنشورة.
 
