@@ -94,6 +94,12 @@ try{
   }
   const routeImageAudit=await page.locator("main img").evaluateAll(xs=>xs.filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.getAttribute("src")));
   if(routeImageAudit.length)throw Error("Broken image on local route "+route.hash+": "+routeImageAudit.join(", "));
+  if(route.hash.startsWith("#/sections/")){
+   const cards=await page.locator(".activity-picker-card").evaluateAll(xs=>xs.map(card=>({id:card.getAttribute("data-activity-id"),image:card.querySelector(".activity-picker-card__visual img")?.getAttribute("src")||null})));
+   if(cards.some(card=>!card.image))throw Error("Activity selector card has no real image on "+route.hash+": "+JSON.stringify(cards));
+   const symbols=await page.locator(".activity-picker-card__symbol,.activity-picker-card__emoji").count();
+   if(symbols)throw Error("Activity selector still shows symbol fallback on "+route.hash+": "+symbols);
+  }
   if(route.hash.startsWith("#/activities/")||route.hash==="#/aac"){
    await page.waitForFunction(()=>[...document.querySelectorAll("main img")].every(img=>img.complete&&img.naturalWidth>0),{timeout:10000}).catch(()=>{});
    const imageAudit=await page.locator("main img").evaluateAll(xs=>({count:xs.length,broken:xs.filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.getAttribute("src"))}));
@@ -140,6 +146,12 @@ try{
   await livePage.waitForFunction(()=>[...document.querySelectorAll("main img")].every(img=>img.complete),{timeout:15000}).catch(()=>{});
   const imageAudit=await livePage.locator("main img").evaluateAll(xs=>xs.filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.getAttribute("src")));
   if(imageAudit.length)throw Error("Published site has broken activity images on "+route.hash+": "+imageAudit.join(", ")+"; image response="+JSON.stringify(liveImageResponses));
+  if(route.hash.startsWith("#/sections/")){
+   const cards=await livePage.locator(".activity-picker-card").evaluateAll(xs=>xs.map(card=>({id:card.getAttribute("data-activity-id"),image:card.querySelector(".activity-picker-card__visual img")?.getAttribute("src")||null})));
+   if(cards.some(card=>!card.image))throw Error("Published activity selector card has no real image on "+route.hash+": "+JSON.stringify(cards));
+   const symbols=await livePage.locator(".activity-picker-card__symbol,.activity-picker-card__emoji").count();
+   if(symbols)throw Error("Published activity selector shows symbol fallback on "+route.hash+": "+symbols);
+  }
   if(route.hash.startsWith("#/activities/")||route.hash==="#/aac"){
    const fallbackCount=await livePage.locator(route.selector+" [class*='fallback'], "+route.selector+" [class*='placeholder']").evaluateAll(xs=>xs.filter(x=>{const s=getComputedStyle(x);return s.display!=="none"&&s.visibility!=="hidden"&&x.getBoundingClientRect().width>0&&x.getBoundingClientRect().height>0}).length);
    if(fallbackCount)throw Error("Published site shows an image fallback on "+route.hash+": "+fallbackCount);
