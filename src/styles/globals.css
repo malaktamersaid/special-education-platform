@@ -2023,3 +2023,19 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+
+/* Final presentation: real local learning-result summary. */
+.dashboard-results,.dashboard-empty{margin-top:22px;padding:clamp(18px,3vw,28px);border:1px solid var(--color-border);border-radius:var(--sinad-radius-card);background:var(--color-surface);box-shadow:var(--sinad-shadow-card)}
+.dashboard-results h3,.dashboard-empty h3{margin:0 0 14px;font-size:22px}
+.dashboard-results__table-wrap{width:100%;overflow-x:auto}
+.dashboard-results__table{width:100%;border-collapse:collapse;text-align:right}
+.dashboard-results__table th,.dashboard-results__table td{padding:13px 12px;border-bottom:1px solid var(--color-border);vertical-align:middle}
+.dashboard-results__table thead th{color:var(--color-muted);font-size:14px}
+.dashboard-results__table tbody th{font-weight:700}
+.dashboard-result-stars{color:#755D24;font-weight:700;white-space:nowrap}
+.dashboard-empty{display:grid;justify-items:center;gap:10px;text-align:center;padding-block:36px}
+.dashboard-empty p{max-width:620px;margin:0 0 8px;color:var(--color-muted)}
+.dashboard-empty .big-button{width:min(100%,360px)}
+.dashboard-disclaimer{display:flex;align-items:flex-start;gap:9px;margin:18px 0 0;color:var(--color-muted);font-size:13px;line-height:1.8}
+.dashboard-disclaimer svg{flex:0 0 auto;margin-top:3px}

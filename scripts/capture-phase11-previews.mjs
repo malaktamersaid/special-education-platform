@@ -24,8 +24,8 @@ async function checkImages(page) {
   })));
   for (const image of images) {
     if (!image.src?.startsWith(basePath + "assets/teeth/")) throw new Error("Teeth image URL does not honor Base Path: " + JSON.stringify(image));
-    if (image.loaded && image.fallbackVisible) throw new Error("Fallback remained visible after image load: " + image.file);
-    if (!image.loaded && !image.fallbackVisible) throw new Error("Missing image has no temporary fallback: " + image.file);
+    if (!image.loaded) throw new Error("Required teeth image did not load: " + image.file + " (" + image.src + ")");
+    if (image.fallbackVisible) throw new Error("An emoji fallback is still visible: " + image.file);
   }
   return images;
 }
@@ -95,14 +95,14 @@ try {
   const filesSeen = [...new Set([...tablet.seen, ...mobile.seen])];
   const loadedFiles = [...new Set([...tablet.loaded, ...mobile.loaded])];
   const missing = expected.filter((file) => !filesSeen.includes(file));
-  if (loadedFiles.length > 0 && loadedFiles.length !== expected.length) throw new Error("Only some teeth images loaded; upload all four WebP files before image approval. Loaded: " + loadedFiles.join(", "));
+  if (loadedFiles.length !== expected.length) throw new Error("All four uploaded teeth images must load. Loaded: " + loadedFiles.join(", "));
   if (missing.length) throw new Error("Some configured image paths were not exercised: " + missing.join(", "));
   if (errors.length) throw new Error("Browser/console errors: " + errors.join(" | "));
   const runId = process.env.GITHUB_RUN_ID || "local";
   const repository = process.env.GITHUB_REPOSITORY || "malaktamersaid/special-education-platform";
   const runUrl = runId === "local" ? "not available outside GitHub Actions" : "https://github.com/" + repository + "/actions/runs/" + runId;
   const gallery = [
-    "# Phase 11 — Teeth brushing activity", "", "Captured from the production build using Playwright and Chromium.",
+    "# تجهيز العرض — نشاط غسل الأسنان", "", "Captured from the production build using Playwright and Chromium.",
     "", "GitHub Actions: " + runUrl, "", "## Life skills picker", "",
     "![Life skills picker — tablet](life-skills-picker-tablet.png)", "", "![Life skills picker — mobile](life-skills-picker-mobile.png)", "",
     "## Teeth brushing steps — tablet", ...steps.map((_, i) => "![Step " + (i + 1) + " — tablet](teeth-step-" + (i + 1) + "-tablet.png)"),
@@ -111,12 +111,11 @@ try {
     "## Automated checks", "", "- Life skills picker contains exactly three cards: handwashing, teeth brushing, and school bag; the school bag card opens its activity.",
     "- The four steps appear in the requested order, each with exactly two choices.",
     "- Wrong answer shows a gentle hint and permits retry; correct answers award four stars and save to sinad.teeth.lastResult.",
-    "- All four image paths use /special-education-platform/assets/teeth/ and temporary fallbacks remain visible until each file loads.",
-    "- If no image files have been uploaded yet, temporary fallbacks are verified; if any image is present, all four must load successfully and hide their fallbacks.",
+    "- All four uploaded images load from /special-education-platform/assets/teeth/; no fallback symbol remains visible.",
     "- Browser/Console errors: " + errors.length + ".", ""
   ].join("\n");
   await writeFile(path.join(output, "README.md"), gallery, "utf8");
-  console.log(JSON.stringify({ runUrl, expectedAssets: expected, loadedAssets: loadedFiles, temporaryFallbacks: expected.length - loadedFiles.length, errors: errors.length }, null, 2));
+  console.log(JSON.stringify({ runUrl, expectedAssets: expected, loadedAssets: loadedFiles, visibleFallbacks: 0, errors: errors.length }, null, 2));
 } finally {
   if (browser) await browser.close();
   server.kill("SIGTERM");

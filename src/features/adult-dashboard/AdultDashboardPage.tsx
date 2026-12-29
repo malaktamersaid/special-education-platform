@@ -1,144 +1,42 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BigButton } from "../../components/ui/BigButton";
-import { FeedbackMessage } from "../../components/ui/FeedbackMessage";
 import { Icon } from "../../components/ui/Icon";
-import { VisualCard } from "../../components/ui/VisualCard";
 import type { AdultRole } from "../../types/ui";
-
-interface AdultDashboardPageProps {
-  role: AdultRole;
-  onRoleChange: (role: AdultRole) => void;
-  onExit: () => void;
+interface Props { role: AdultRole; onRoleChange: (role: AdultRole) => void; onExit: () => void; onViewActivities: () => void; }
+type Result = { key: string; title: string; stars: number; totalSteps: number; completedAt: string };
+const roles: Record<AdultRole,string> = { admin:"مدير المدرسة", teacher:"المعلم", parent:"ولي الأمر" };
+const sources = [
+ {key:"sinad.handwashing.lastResult",title:"غسل اليدين"},{key:"sinad.teeth.lastResult",title:"غسل الأسنان"},
+ {key:"sinad.schoolBag.lastResult",title:"ترتيب الحقيبة المدرسية"},{key:"sinad.alf.lastResult",title:"حرف الألف"},
+ {key:"sinad.alf.ba.lastResult",title:"حرف الباء"},{key:"sinad.arabic.meem.lastResult",title:"حرف الميم"},
+ {key:"sinad.arabic.seen.lastResult",title:"حرف السين"},{key:"sinad.math.one.lastResult",title:"رقم ١"},
+ {key:"sinad.math.two.lastResult",title:"رقم ٢"},{key:"sinad.math.three.lastResult",title:"رقم ٣"},
+] as const;
+function readResults(): Result[] {
+ try { return sources.flatMap(source => {
+  const raw=localStorage.getItem(source.key); if(!raw)return [];
+  const value=JSON.parse(raw) as {stars?:unknown;totalSteps?:unknown;completedAt?:unknown};
+  if(typeof value.stars!=="number"||typeof value.completedAt!=="string"||Number.isNaN(Date.parse(value.completedAt)))return [];
+  return [{key:source.key,title:source.title,stars:value.stars,totalSteps:typeof value.totalSteps==="number"?value.totalSteps:0,completedAt:new Date(value.completedAt).toISOString()}];
+ }).sort((a,b)=>b.completedAt.localeCompare(a.completedAt)); } catch { return []; }
 }
-
-const roleLabels: Record<AdultRole, string> = {
-  admin: "مدير المدرسة",
-  teacher: "المعلم",
-  parent: "ولي الأمر",
-};
-
-const navigation: Record<AdultRole, { label: string; icon: "home" | "users" | "school" | "book" | "user" }[]> = {
-  admin: [
-    { label: "نظرة عامة", icon: "home" },
-    { label: "الطلاب", icon: "users" },
-    { label: "المدرسون", icon: "school" },
-    { label: "الفصول", icon: "book" },
-  ],
-  teacher: [
-    { label: "نظرة عامة", icon: "home" },
-    { label: "طلابي", icon: "users" },
-    { label: "فصلي", icon: "school" },
-    { label: "الأنشطة المسندة", icon: "book" },
-  ],
-  parent: [
-    { label: "نظرة عامة", icon: "home" },
-    { label: "ملف الابن", icon: "user" },
-    { label: "التدريب المنزلي", icon: "book" },
-  ],
-};
-
-export function AdultDashboardPage({ role, onRoleChange, onExit }: AdultDashboardPageProps) {
-  const [activeItem, setActiveItem] = useState("نظرة عامة");
-  const [notice, setNotice] = useState("");
-
-  const roleStats = role === "parent"
-    ? [
-        { label: "أنشطة منزلية", value: "٣", hint: "أمثلة افتراضية" },
-        { label: "بانتظار المراجعة", value: "١", hint: "قيمة توضيحية" },
-      ]
-    : [
-        { label: "طلاب تجريبيون", value: "٨", hint: "رقم افتراضي" },
-        { label: "فصول نموذجية", value: "٣", hint: "رقم افتراضي" },
-        { label: "أقسام المنصة", value: "٤", hint: "تصنيف الواجهة" },
-      ];
-
-  return (
-    <section className="adult-dashboard">
-      <header className="dashboard-header">
-        <div>
-          <span className="section-kicker">الهيكل العام للوحة</span>
-          <h1>لوحة {roleLabels[role]}</h1>
-          <p>تخطيط أولي للواجهة، دون بيانات أو تقارير حقيقية.</p>
-        </div>
-        <BigButton variant="quiet" onClick={onExit} leadingIcon={<Icon name="log-out" size={20} />}>عودة للدخول</BigButton>
-      </header>
-
-      <div className="role-switch" role="group" aria-label="معاينة لوحات الأدوار">
-        {(["admin", "teacher", "parent"] as AdultRole[]).map((item) => (
-          <button
-            type="button"
-            key={item}
-            className={role === item ? "is-active" : ""}
-            aria-pressed={role === item}
-            onClick={() => { onRoleChange(item); setActiveItem("نظرة عامة"); setNotice(""); }}
-          >
-            {roleLabels[item]}
-          </button>
-        ))}
-      </div>
-
-      <div className="dashboard-layout">
-        <aside className="dashboard-sidebar" aria-label="قائمة اللوحة التجريبية">
-          <div className="dashboard-sidebar__brand">
-            <span className="brand-mark"><Icon name="school" size={23} /></span>
-            <strong>مساحة المدرسة</strong>
-          </div>
-          <nav className="dashboard-nav">
-            {navigation[role].map((item) => (
-              <button
-                type="button"
-                key={item.label}
-                className={activeItem === item.label ? "is-active" : ""}
-                aria-current={activeItem === item.label ? "page" : undefined}
-                onClick={() => { setActiveItem(item.label); setNotice(item.label === "نظرة عامة" ? "" : "هذه الوجهة مجرد هيكل تجريبي، وسيتم تصميم تفاصيلها في مرحلة لاحقة."); }}
-              >
-                <Icon name={item.icon} size={21} />
-                <span>{item.label}</span>
-                <Icon name="chevron-left" size={17} />
-              </button>
-            ))}
-          </nav>
-          <div className="dashboard-sidebar__foot">
-            <Icon name="shield" size={18} />
-            <span>وضع المعاينة التجريبية</span>
-          </div>
-        </aside>
-
-        <div className="dashboard-content">
-          <div className="dashboard-content__heading">
-            <div>
-              <span className="section-kicker">مرحباً بك</span>
-              <h2>{activeItem}</h2>
-            </div>
-            <span className="demo-pill">بيانات افتراضية</span>
-          </div>
-
-          <div className="dashboard-stats">
-            {roleStats.map((stat) => (
-              <div className="dashboard-stat" key={stat.label}>
-                <span>{stat.label}</span>
-                <strong>{stat.value}</strong>
-                <small>{stat.hint}</small>
-              </div>
-            ))}
-          </div>
-
-          <div className="dashboard-placeholder">
-            <span className="dashboard-placeholder__icon"><Icon name="sparkles" size={38} /></span>
-            <h3>مساحة {activeItem}</h3>
-            <p>ستظهر هنا عناصر الواجهة المناسبة لدور {roleLabels[role]} بعد اعتماد تصميم هذه المرحلة.</p>
-            <div className="dashboard-placeholder__tiles">
-              <VisualCard type="static" title="بطاقة معلومات" description="عنصر واجهة تجريبي" icon={<Icon name="image" size={27} />} />
-              <VisualCard type="static" title="بطاقة متابعة" description="عنصر واجهة تجريبي" icon={<Icon name="users" size={27} />} />
-            </div>
-          </div>
-
-          {notice ? <FeedbackMessage variant="info">{notice}</FeedbackMessage> : null}
-          <FeedbackMessage variant="gentle">
-            لا توجد هنا إدارة فعلية أو تقارير تفصيلية أو بيانات مرتبطة بطلاب حقيقيين.
-          </FeedbackMessage>
-        </div>
-      </div>
-    </section>
-  );
+const dateLabel=(value:string)=>new Intl.DateTimeFormat("ar-EG",{dateStyle:"medium",timeStyle:"short"}).format(new Date(value));
+export function AdultDashboardPage({role,onRoleChange,onExit,onViewActivities}:Props) {
+ const [results,setResults]=useState<Result[]>(readResults);
+ useEffect(()=>{const refresh=()=>setResults(readResults());window.addEventListener("storage",refresh);window.addEventListener("focus",refresh);return()=>{window.removeEventListener("storage",refresh);window.removeEventListener("focus",refresh)}},[]);
+ const latest=results[0],stars=results.reduce((sum,item)=>sum+item.stars,0);
+ return <section className="adult-dashboard">
+  <header className="dashboard-header"><div><span className="section-kicker">ملخص التعلّم</span><h1>لوحة {roles[role]}</h1><p>نتائج الأنشطة المكتملة على هذا الجهاز في النسخة التجريبية.</p></div><BigButton variant="quiet" onClick={onExit} leadingIcon={<Icon name="log-out" size={20}/>}>العودة إلى الدخول</BigButton></header>
+  <div className="role-switch" role="group" aria-label="اختيار دور العرض">{(["admin","teacher","parent"] as AdultRole[]).map(item=><button type="button" key={item} className={role===item?"is-active":""} aria-pressed={role===item} onClick={()=>onRoleChange(item)}>{roles[item]}</button>)}</div>
+  <div className="dashboard-content">
+   <div className="dashboard-content__heading"><div><span className="section-kicker">متابعة الأنشطة</span><h2>النتائج المحفوظة محلياً</h2></div><span className="demo-pill">نسخة تجريبية للعرض</span></div>
+   <div className="dashboard-stats">
+    <div className="dashboard-stat"><span>أنشطة مكتملة</span><strong>{results.length.toLocaleString("ar-EG")}</strong><small>نتائج مسجلة على هذا الجهاز</small></div>
+    <div className="dashboard-stat"><span>مجموع النجوم</span><strong>{stars.toLocaleString("ar-EG")}</strong><small>من الأنشطة المكتملة</small></div>
+    <div className="dashboard-stat"><span>آخر إتمام</span><strong>{latest?dateLabel(latest.completedAt):"—"}</strong><small>{latest?.title??"لا توجد نتائج بعد"}</small></div>
+   </div>
+   {results.length ? <div className="dashboard-results"><h3>سجل الإتمام</h3><div className="dashboard-results__table-wrap"><table className="dashboard-results__table"><thead><tr><th>النشاط</th><th>النجوم</th><th>آخر إتمام</th></tr></thead><tbody>{results.map(item=><tr key={item.key}><th scope="row">{item.title}</th><td><span className="dashboard-result-stars">★ {item.stars.toLocaleString("ar-EG")} / {item.totalSteps.toLocaleString("ar-EG")}</span></td><td><time dateTime={item.completedAt}>{dateLabel(item.completedAt)}</time></td></tr>)}</tbody></table></div></div> : <div className="dashboard-empty" role="status"><span className="dashboard-placeholder__icon"><Icon name="book-open" size={36}/></span><h3>لم تُسجّل نتائج بعد</h3><p>جرّب أحد الأنشطة التعليمية، وستظهر هنا أسماء الأنشطة والنجوم ووقت آخر إتمام.</p><BigButton onClick={onViewActivities} leadingIcon={<Icon name="graduation-cap" size={20}/>}>الانتقال إلى الأنشطة</BigButton></div>}
+   <p className="dashboard-disclaimer"><Icon name="info" size={18}/> هذه لوحة متابعة تجريبية؛ تقرأ النتائج من المتصفح الحالي فقط، ولا تمثل سجلاً مدرسياً مركزياً.</p>
+  </div>
+ </section>;
 }

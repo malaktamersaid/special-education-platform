@@ -1,0 +1,87 @@
+import { spawn } from "node:child_process";
+import { chromium } from "playwright";
+import process from "node:process";
+
+const base="/special-education-platform/",origin="http://127.0.0.1:4173";
+const expectedAssets=[
+ "assets/teeth/step-1-toothpaste.webp","assets/teeth/step-2-brushing.webp","assets/teeth/step-3-rinsing.webp","assets/teeth/step-4-smile.webp",
+ "assets/arabic/meem/banana.webp","assets/arabic/meem/orange.webp",
+ "assets/school-bag/step-1-book.webp","assets/school-bag/step-2-pencil-case.webp","assets/school-bag/step-3-bottle.webp","assets/school-bag/step-4-ready.webp",
+];
+const routes=[
+ {hash:"#/sections/life-skills",selector:".activity-section-page[data-section='life-skills']",back:".activity-section-back"},
+ {hash:"#/sections/arabic",selector:".activity-section-page[data-section='arabic']",back:".activity-section-back"},
+ {hash:"#/sections/math",selector:".activity-section-page[data-section='math']",back:".activity-section-back"},
+ {hash:"#/activities/handwashing",selector:".handwash-page"},
+ {hash:"#/activities/teeth",selector:".teeth-page"},
+ {hash:"#/activities/school-bag",selector:".bag-page"},
+ {hash:"#/activities/arabic/alf",selector:".alf-page"},
+ {hash:"#/activities/arabic/ba",selector:".ba-page"},
+ {hash:"#/activities/arabic/meem",selector:".meem-page"},
+ {hash:"#/activities/arabic/seen",selector:".seen-page"},
+ {hash:"#/activities/math/one",selector:".math-one-page"},
+ {hash:"#/activities/math/two",selector:".math-two-page"},
+ {hash:"#/activities/math/three",selector:".math-three-page"},
+ {hash:"#/aac",selector:".aac-page"},
+];
+const errors=[],server=spawn(process.execPath,["node_modules/vite/bin/vite.js","preview","--host","127.0.0.1"],{stdio:"inherit"});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function ready(){const end=Date.now()+45000;while(Date.now()<end){try{if((await fetch(origin+base)).ok)return}catch{}await wait(400)}throw Error("Production preview did not start");}
+let browser;
+try{
+ await ready();browser=await chromium.launch({headless:true});
+ const page=await browser.newPage({viewport:{width:1024,height:768},locale:"ar-EG",reducedMotion:"reduce"});
+ page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
+ await page.goto(origin+base,{waitUntil:"networkidle"});
+ for(const asset of expectedAssets){
+  const response=await page.request.get(origin+base+asset);
+  if(!response.ok()||!response.headers()["content-type"]?.includes("image/webp"))throw Error("Asset missing or not served as WebP: "+asset+" status="+response.status());
+ }
+ // Complete the adult-to-student path through the presentation PIN.
+ await page.getByRole("button",{name:"متابعة إلى مساحة العرض"}).click();
+ await page.locator(".flow-page").waitFor();
+ await page.locator(".student-choice").first().click();
+ await page.locator(".unlock-page").waitFor();
+ for(const digit of ["١","٢","٣","٤"])await page.locator('.pin-key[aria-label="'+digit+'"]').click();
+ await page.locator(".unlock-submit").click();
+ await page.locator(".student-home").waitFor();
+ // Dashboard empty state and real local result rendering.
+ await page.goto(origin+base,{waitUntil:"networkidle"});
+ // Select admin role from the login screen.
+ await page.goto(origin+base,{waitUntil:"networkidle"});
+ await page.locator('.role-option').filter({hasText:"مدير المدرسة"}).click();
+ await page.getByRole("button",{name:"متابعة إلى مساحة العرض"}).click();
+ await page.locator(".dashboard-empty").waitFor();
+ await page.getByRole("button",{name:"الانتقال إلى الأنشطة"}).click();
+ await page.locator(".student-home").waitFor();
+ await page.evaluate(()=>localStorage.setItem("sinad.teeth.lastResult",JSON.stringify({activityId:"teeth-brushing",stars:4,totalSteps:4,completedAt:"2026-12-29T10:00:00.000Z"})));
+ await page.locator('nav[aria-label="التنقل السريع في العرض"] button').nth(4).click();
+ await page.locator(".dashboard-results__table").waitFor();
+ if(!(await page.locator(".dashboard-results__table").innerText()).includes("غسل الأسنان"))throw Error("Dashboard does not show the saved activity title");
+ if(!(await page.locator(".dashboard-results__table").innerText()).includes("٤"))throw Error("Dashboard does not show saved stars");
+ if(await page.locator(".dashboard-results__table time").getAttribute("datetime")!=="2026-12-29T10:00:00.000Z")throw Error("Dashboard does not show the saved completion date");
+ // Direct-load every content route, ensure its page is real, controls are named, and back/home works.
+ for(const route of routes){
+  await page.goto(origin+base+route.hash,{waitUntil:"networkidle"});
+  await page.locator(route.selector).waitFor({state:"visible",timeout:10000});
+  const visible=await page.locator(route.selector).evaluate(el=>({text:el.innerText.trim(),direction:getComputedStyle(el).direction}));
+  if(!visible.text||visible.direction!=="rtl")throw Error("Empty or non-RTL page: "+route.hash);
+  const unnamed=await page.locator(route.selector+" button").evaluateAll(xs=>xs.filter(x=>!x.disabled&&!((x.innerText||"").trim()||x.getAttribute("aria-label")||x.getAttribute("title"))).length);
+  if(unnamed)throw Error("Unnamed interactive controls on "+route.hash+": "+unnamed);
+  const forbidden=await page.locator("body").innerText();
+  if(/Firebase|localStorage|sinad\.|\.webp|وهمي|مؤقت/.test(forbidden))throw Error("Technical or internal wording visible on "+route.hash);
+  if(route.hash==="#/activities/teeth"||route.hash==="#/activities/school-bag"||route.hash==="#/activities/arabic/meem"){
+   await page.waitForFunction(()=>[...document.querySelectorAll("main img")].every(img=>img.complete&&img.naturalWidth>0),{timeout:10000}).catch(()=>{});
+   const broken=await page.locator("main img").evaluateAll(xs=>xs.filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.getAttribute("src")));
+   if(broken.length)throw Error("Broken visible image on "+route.hash+": "+broken.join(", "));
+   const fallbacks=await page.locator(".teeth-picture__fallback,.meem-choice-image-placeholder,.meem-step-image-placeholder").evaluateAll(xs=>xs.filter(x=>getComputedStyle(x).display!=="none").length);
+   if(fallbacks)throw Error("Temporary visual fallback still visible on "+route.hash);
+  }
+  const back=route.back?route.back:".text-back-button";
+  await page.locator(back).first().click();
+  await page.locator(".student-home").waitFor({timeout:5000});
+  if(!page.url().endsWith("#/home"))throw Error("Back/home action did not navigate to student home from "+route.hash);
+ }
+ if(errors.length)throw Error("Browser errors: "+errors.join(" | "));
+ console.log(JSON.stringify({verifiedAssets:expectedAssets.length,verifiedRoutes:routes.length,adultStudentFlow:"passed",dashboardEmptyAndRealData:"passed",backHome:"passed",browserErrors:errors.length},null,2));
+}finally{if(browser)await browser.close();server.kill("SIGTERM")}

@@ -86,6 +86,9 @@ jobs:
       - name: Capture school bag activity tablet and mobile previews
         run: npm run previews:phase15
 
+      - name: Verify uploaded assets, complete adult/student flow, real dashboard data, routes, and back/home navigation
+        run: npm run previews:final-delivery
+
       - name: Capture unified design system gallery across every screen and viewport
         run: npm run previews:design-system
 

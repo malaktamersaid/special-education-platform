@@ -25,7 +25,8 @@
     "previews:phase13": "node scripts/capture-phase13-previews.mjs",
     "previews:design-system": "node scripts/capture-design-system.mjs",
     "previews:phase14": "node scripts/capture-phase14-previews.mjs",
-    "previews:phase15": "node scripts/capture-phase15-previews.mjs"
+    "previews:phase15": "node scripts/capture-phase15-previews.mjs",
+    "previews:final-delivery": "node scripts/capture-final-delivery.mjs"
   },
   "dependencies": {
     "@fontsource/noto-sans-arabic": "5.3.1",

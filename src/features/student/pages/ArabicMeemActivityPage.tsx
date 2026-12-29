@@ -102,7 +102,7 @@ export function ArabicMeemActivityPage({ onHome }: ArabicMeemActivityPageProps) 
     <button type="button" className="text-back-button" onClick={onHome}><Icon name="arrow-left" size={20} /> العودة للرئيسية</button>
     <header className="handwash-heading alf-heading">
       <div>
-        <p className="section-kicker">لغة عربية — اختيار مؤقت</p>
+        <p className="section-kicker">لغة عربية — نشاط تعليمي</p>
         <h1>أتعلم حرف الميم</h1>
         <p>أتعرف على الحرف وأسمع صوته.</p>
         <AudioButton text={stepIndex === 0 ? "هذا حرف الميم. اسمه ميم." : step.prompt} label="استمع" />

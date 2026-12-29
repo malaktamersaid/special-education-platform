@@ -18,7 +18,7 @@ export function StudentPickerPage({ students, selectedStudentId, onSelect, onBac
       <div className="page-heading">
         <span className="section-kicker">اختيار الملف</span>
         <h1>من سيتعلّم اليوم؟</h1>
-        <p>اضغط على بطاقة الطالب لفتحها مباشرة.</p>
+        <p>اختر بطاقة الطالب للانتقال إلى خطوات المتابعة.</p>
       </div>
       <div className="student-picker-grid">
         {students.map((student) => (
@@ -38,7 +38,7 @@ export function StudentPickerPage({ students, selectedStudentId, onSelect, onBac
       </div>
       <div className="quiet-note">
         <Icon name="shield" size={20} />
-        <span>هذه بطاقات توضيحية بأسماء افتراضية وليست ملفات طلاب فعلية.</span>
+        <span>الملفات المعروضة توضيحية ضمن النسخة التجريبية للعرض.</span>
       </div>
     </section>
   );

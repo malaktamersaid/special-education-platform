@@ -35,17 +35,39 @@ const previewScreens: { id: DemoScreen; label: string }[] = [
 ];
 
 function App() {
-  const [screen, setScreen] = useState<DemoScreen | "handwashing" | "aac" | "arabic-alf" | "math-one" | "arabic-ba" | "arabic-meem" | "arabic-seen" | "math-two" | "math-three" | "arabic-section" | "math-section" | "life-skills-section" | "teeth" | "school-bag">(() => window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/activities/teeth" ? "teeth" : window.location.hash === "#/activities/school-bag" ? "school-bag" : window.location.hash === "#/sections/life-skills" ? "life-skills-section" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/arabic/ba" ? "arabic-ba" : window.location.hash === "#/activities/arabic/meem" ? "arabic-meem" : window.location.hash === "#/activities/arabic/seen" ? "arabic-seen" : window.location.hash === "#/activities/math/one" ? "math-one" : window.location.hash === "#/activities/math/two" ? "math-two" : window.location.hash === "#/activities/math/three" ? "math-three" : window.location.hash === "#/sections/arabic" ? "arabic-section" : window.location.hash === "#/sections/math" ? "math-section" : "adult-login");
+function resolveScreen(hash: string): string {
+  const routes: Record<string, string> = {
+    "#/home": "student-home",
+    "#/activities/handwashing": "handwashing",
+    "#/activities/teeth": "teeth",
+    "#/activities/school-bag": "school-bag",
+    "#/sections/life-skills": "life-skills-section",
+    "#/aac": "aac",
+    "#/activities/arabic/alf": "arabic-alf",
+    "#/activities/arabic/ba": "arabic-ba",
+    "#/activities/arabic/meem": "arabic-meem",
+    "#/activities/arabic/seen": "arabic-seen",
+    "#/activities/math/one": "math-one",
+    "#/activities/math/two": "math-two",
+    "#/activities/math/three": "math-three",
+    "#/sections/arabic": "arabic-section",
+    "#/sections/math": "math-section",
+  };
+  return routes[hash] ?? "adult-login";
+}
+
+function App() {
+  const [screen, setScreen] = useState<string>(() => resolveScreen(window.location.hash));
   useEffect(() => {
-    const syncRoute = () => setScreen(window.location.hash === "#/activities/handwashing" ? "handwashing" : window.location.hash === "#/activities/teeth" ? "teeth" : window.location.hash === "#/activities/school-bag" ? "school-bag" : window.location.hash === "#/sections/life-skills" ? "life-skills-section" : window.location.hash === "#/aac" ? "aac" : window.location.hash === "#/activities/arabic/alf" ? "arabic-alf" : window.location.hash === "#/activities/arabic/ba" ? "arabic-ba" : window.location.hash === "#/activities/arabic/meem" ? "arabic-meem" : window.location.hash === "#/activities/arabic/seen" ? "arabic-seen" : window.location.hash === "#/activities/math/one" ? "math-one" : window.location.hash === "#/activities/math/two" ? "math-two" : window.location.hash === "#/activities/math/three" ? "math-three" : window.location.hash === "#/sections/arabic" ? "arabic-section" : window.location.hash === "#/sections/math" ? "math-section" : screen === "handwashing" || screen === "aac" || screen === "arabic-alf" || screen === "arabic-ba" || screen === "arabic-meem" || screen === "arabic-seen" || screen === "math-one" || screen === "math-two" || screen === "math-three" || screen === "arabic-section" || screen === "math-section" || screen === "life-skills-section" || screen === "teeth" || screen === "school-bag" ? "student-home" : screen);
+    const syncRoute = () => setScreen(resolveScreen(window.location.hash));
     window.addEventListener("hashchange", syncRoute);
     return () => window.removeEventListener("hashchange", syncRoute);
-  }, [screen]);
+  }, []);
   function openLifeSkills() { window.location.hash = "/sections/life-skills"; }
   function openAAC() { window.location.hash = "/aac"; }
   function openArabicSection() { window.location.hash = "/sections/arabic"; }
   function openMathSection() { window.location.hash = "/sections/math"; }
-  function returnHome() { window.location.hash = ""; setScreen("student-home"); }
+  function returnHome() { window.location.hash = "/home"; setScreen("student-home"); }
   const [adultRole, setAdultRole] = useState<AdultRole>("teacher");
   const [selectedStudentId, setSelectedStudentId] = useState(demoStudents[0].id);
   const selectedStudent = demoStudents.find((student) => student.id === selectedStudentId) ?? demoStudents[0];
@@ -67,7 +89,7 @@ function App() {
           <span className="brand-mark"><Icon name="school" size={24} /></span>
           <span className="site-brand__text"><strong>منصة سِناد التعليمية</strong><small>واجهة عربية مبسطة</small></span>
         </div>
-        <span className="site-header__tag">نشاط تجريبي — حفظ محلي فقط</span>
+        <span className="site-header__tag">رحلة تعلّم تفاعلية</span>
       </header>
       <nav className="preview-navigation" aria-label="التنقل بين شاشات المعاينة">
         <span className="preview-navigation__label">معاينة الشاشات</span>
@@ -98,9 +120,9 @@ function App() {
         {screen === "arabic-section" ? <ActivitySectionPage section="arabic" onBack={returnHome} /> : null}
         {screen === "math-section" ? <ActivitySectionPage section="math" onBack={returnHome} /> : null}
         {screen === "life-skills-section" ? <ActivitySectionPage section="life-skills" onBack={returnHome} /> : null}
-        {screen === "adult-dashboard" ? <AdultDashboardPage role={adultRole} onRoleChange={setAdultRole} onExit={() => setScreen("adult-login")} /> : null}
+        {screen === "adult-dashboard" ? <AdultDashboardPage role={adultRole} onRoleChange={setAdultRole} onExit={() => setScreen("adult-login")} onViewActivities={() => setScreen("student-home")} /> : null}
       </main>
-      <footer className="site-footer"><span>تصميم تجريبي للمراجعة فقط</span><span>لا يوجد اتصال بـ Firebase أو حسابات حقيقية</span></footer>
+      <footer className="site-footer"><span>منصة سِناد التعليمية</span><span>نسخة تجريبية للعرض — تُحفظ النتائج على هذا الجهاز</span></footer>
     </div>
   );
 }
