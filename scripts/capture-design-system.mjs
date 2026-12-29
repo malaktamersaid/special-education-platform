@@ -98,7 +98,9 @@ try {
       await showScreen(page, screen);
       await audit(page, screen.label, viewport);
       if (viewport.id === "tablet") {
-        const lines = (await page.locator("body").innerText()).split(/\\r?\\n/).map(line => line.trim()).filter(Boolean);
+        const lines = (await page.locator("body").innerText()).split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+        const placeholders = await page.locator("input, textarea").evaluateAll(elements => elements.map(element => element.getAttribute("placeholder") || "").filter(Boolean));
+        lines.push(...placeholders);
         for (const term of ["مؤقت", "وهمي", "تجريبي", "placeholder", "TODO"]) {
           for (const line of lines) {
             if (line.toLowerCase().includes(term.toLowerCase())) visibleTextFindings.push({ screen: screen.label, term, text: line });
