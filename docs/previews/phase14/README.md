@@ -2,7 +2,7 @@
 
 Playwright production captures: tablet 1024×768 and mobile 390×844.
 
-GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52556339734
+GitHub Actions: https://github.com/malaktamersaid/special-education-platform/actions/runs/52557304584
 
 تُستخدم صورتا fish.webp وduck.webp الأصليتان من public/assets/arabic/ba/ مباشرة دون نسخ أو رموز مؤقتة.
 
