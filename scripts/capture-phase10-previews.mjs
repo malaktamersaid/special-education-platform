@@ -15,6 +15,13 @@ async function ready() {
   while (Date.now() < deadline) { try { if ((await fetch(origin + basePath)).ok) return; } catch {} await wait(400); }
   throw new Error("Vite preview did not start.");
 }
+async function assertCardImage(card, label) {
+  const image = card.locator(".activity-picker-card__visual img");
+  await image.waitFor({ state: "visible" });
+  const loaded = await image.evaluate((img) => img.complete && img.naturalWidth > 0);
+  if (!loaded) throw new Error("Activity card image failed to load: " + label);
+  if (await card.locator(".activity-picker-card__emoji,.activity-picker-card__symbol").count()) throw new Error("Activity card still shows an emoji/symbol fallback: " + label);
+}
 async function capture(browser, viewport, suffix) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1, locale: "ar-EG", colorScheme: "light", reducedMotion: "reduce" });
   page.on("pageerror", (error) => errors.push(error.message));
@@ -28,7 +35,7 @@ async function capture(browser, viewport, suffix) {
   for (const id of ["one", "two", "three"]) {
     const card = math.locator('[data-activity-id="' + id + '"]');
     if (!(await card.isVisible())) throw new Error("Math activity card " + id + " must be visible.");
-    if (!(await card.locator(".activity-picker-card__symbol").innerText()).trim()) throw new Error("Math card must show a large number.");
+    await assertCardImage(card, "math/" + id);
   }
   await page.screenshot({ path: path.join(output, "math-picker-" + suffix + ".png"), fullPage: true, animations: "disabled" });
   await math.locator('[data-activity-id="one"]').click();
@@ -52,7 +59,7 @@ async function capture(browser, viewport, suffix) {
   for (const id of ["alif", "baa", "meem", "seen"]) {
     const card = arabic.locator('[data-activity-id="' + id + '"]');
     if (!(await card.isVisible())) throw new Error("Arabic activity card " + id + " must be visible.");
-    if (!(await card.locator(".activity-picker-card__symbol").innerText()).trim()) throw new Error("Arabic card must show a large letter.");
+    await assertCardImage(card, "arabic/" + id);
   }
   await page.screenshot({ path: path.join(output, "arabic-picker-" + suffix + ".png"), fullPage: true, animations: "disabled" });
   await arabic.locator('[data-activity-id="alif"]').click();
@@ -84,7 +91,9 @@ async function capture(browser, viewport, suffix) {
   if (await lifeSkills.locator(".activity-picker-card").count() !== 3) throw new Error("Life skills picker must show exactly three cards.");
   if (await lifeSkills.evaluate(el => getComputedStyle(el).direction) !== "rtl") throw new Error("Life skills picker must be RTL.");
   for (const id of ["handwashing", "teeth", "school-bag"]) {
-    if (!(await lifeSkills.locator('[data-activity-id="' + id + '"]').isVisible())) throw new Error("Life skills card missing: " + id);
+    const card = lifeSkills.locator('[data-activity-id="' + id + '"]');
+    if (!(await card.isVisible())) throw new Error("Life skills card missing: " + id);
+    await assertCardImage(card, "life-skills/" + id);
   }
   await page.screenshot({ path: path.join(output, "life-skills-picker-" + suffix + ".png"), fullPage: true, animations: "disabled" });
   await lifeSkills.locator('[data-activity-id="school-bag"]').click();
