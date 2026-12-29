@@ -357,3 +357,15 @@
 - اللقطات والتقرير: [docs/previews/phase15/README.md](previews/phase15/README.md). لقطتا معرض التصميم: `school-bag-tablet.png` و`school-bag-mobile.png`.
 - رابط النشاط المنشور: https://malaktamersaid.github.io/special-education-platform/#/activities/school-bag
 - الصور الأربع لا تزال مؤجلة لمرحلة الصور النهائية وتظهر الرموز المؤقتة حالياً. Firebase مؤجل، ولم تُضف أنشطة أخرى.
+
+
+### نتيجة التنفيذ والتحقق — المرحلة 17
+- CI النهائي: [run 52422501623](https://github.com/malaktamersaid/special-education-platform/actions/runs/52422501623) — نجاح إجمالي؛ TypeScript والبناء الإنتاجي واختبارات Playwright لجميع الأنشطة واختبار صفحة الاختيار ومعرض التصميم الموحد وأرشفة اللقطات وحفظها في المستودع نجحت.
+- GitHub Pages deploy: [run 52422501557](https://github.com/malaktamersaid/special-education-platform/actions/runs/52422501557) — نجاح، على نفس commit الذي اجتاز CI.
+- اختبار حرف الميم: ٨ لقطات، الخطوات الثلاث وشاشة الإتمام على تابلت 1024×768 وموبايل 390×844. اختبر خيارين فقط بكل خطوة، والتلميح دون خصم، والنجوم الثلاث، ومفتاح الحفظ المستقل، وترتيب ب ثم م في الخطوة الثالثة.
+- اختبار الصور المؤجلة: تعذر تحميل banana.webp وorange.webp عمداً في Playwright؛ وتأكد ظهور رمزي الموزة والبرتقالة الفعليين في مواضع الصور، مع صحة المسارات تحت Base Path.
+- اختبار صفحة اختيار العربية تحقق من أربع بطاقات (الألف والباء والميم والسين) ومن فتح بطاقة الميم لمسار النشاط.
+- معرض التصميم الموحد: ٣٨ لقطة (١٩ شاشة × تابلت وموبايل)، ويتضمن نشاط الميم. جميع خطوات التدقيق الآلي اجتازت: RTL، الخط المحلي، عدم وجود تمرير أفقي أو عناصر خارج الإطار أو قص مرصود؛ أخطاء المتصفح وConsole غير المتوقعة: صفر.
+- تقرير النشاط واللقطات: [docs/previews/phase12/README.md](previews/phase12/README.md). لقطات معرض التصميم: `arabic-meem-tablet.png` و`arabic-meem-mobile.png`.
+- رابط النشاط المنشور: https://malaktamersaid.github.io/special-education-platform/#/activities/arabic/meem
+- الصور الفعلية للموزة والبرتقالة ما زالت مؤجلة بقرار المستخدم إلى مرحلة الصور النهائية. حرف الميم مؤقت حتى مراجعة توزيع المنهج الرسمي. Firebase مؤجل ولم تُضف أنشطة أخرى.
