@@ -36,7 +36,7 @@ function ChoiceVisual({ choice }: { choice: Choice }) {
   const image = choice.image === "banana" ? "banana" : "orange";
   const alt = image === "banana" ? "موزة" : "برتقالة";
   return <span className="meem-choice-image-wrap">
-    <img className="meem-choice-image" src={imagePaths[image]} alt={alt} data-image-path={imagePaths[image]} onError={(event) => { event.currentTarget.style.display = "none"; const placeholder = event.currentTarget.nextElementSibling as HTMLElement | null; if (placeholder) placeholder.style.display = "grid"; }} />
+    <img className="meem-choice-image" src={imagePaths[image]} alt={alt} data-image-path={imagePaths[image]} onLoad={(event) => { const placeholder = event.currentTarget.nextElementSibling as HTMLElement | null; if (placeholder) placeholder.style.display = "none"; }} onError={(event) => { event.currentTarget.style.display = "none"; const placeholder = event.currentTarget.nextElementSibling as HTMLElement | null; if (placeholder) placeholder.style.display = "grid"; }} />
     <span className="meem-choice-image-placeholder" aria-hidden="true">{image === "banana" ? "🍌" : "🍊"}</span>
   </span>;
 }
@@ -116,7 +116,7 @@ export function ArabicMeemActivityPage({ onHome }: ArabicMeemActivityPageProps) 
     <article className="handwash-step-card alf-step-card">
       <div className={stepIndex === 1 ? "handwash-step-card__visual alf-step-visual meem-step-visual--picture" : "handwash-step-card__visual alf-step-visual"}>
         {stepIndex === 1 ? <span className="meem-step-image-wrap">
-          <img className="meem-step-image" src={imagePaths.banana} alt="موزة" data-image-path={imagePaths.banana} onError={(event) => { event.currentTarget.style.display = "none"; const placeholder = event.currentTarget.nextElementSibling as HTMLElement | null; if (placeholder) placeholder.style.display = "grid"; }} />
+          <img className="meem-step-image" src={imagePaths.banana} alt="موزة" data-image-path={imagePaths.banana} onLoad={(event) => { const placeholder = event.currentTarget.nextElementSibling as HTMLElement | null; if (placeholder) placeholder.style.display = "none"; }} onError={(event) => { event.currentTarget.style.display = "none"; const placeholder = event.currentTarget.nextElementSibling as HTMLElement | null; if (placeholder) placeholder.style.display = "grid"; }} />
           <span className="meem-step-image-placeholder" aria-hidden="true">🍌</span>
         </span> : <span className="alf-main-letter meem-main-letter" aria-label="حرف الميم">م</span>}
       </div>
